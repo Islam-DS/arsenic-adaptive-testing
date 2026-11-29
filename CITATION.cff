@@ -17,6 +17,13 @@ authors:
 license: MIT
 version: 1.3.2
 doi: 10.5281/zenodo.24566074
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24566074
+    description: "Concept DOI: all versions; resolves to the latest release"
+  - type: doi
+    value: 10.5281/zenodo.24630138
+    description: "Version DOI of v1.3.2, the release cited in the article"
 repository-code: "https://github.com/Islam-DS/arsenic-adaptive-testing"
 date-released: 2026-11-28
 keywords: [arsenic, groundwater, tube wells, adaptive sampling, active learning, Gaussian process, Bangladesh, SDG 6.1]

@@ -2,6 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24630138.svg)](https://doi.org/10.5281/zenodo.24630138)
 
+The article cites release v1.3.2 by its version DOI, [10.5281/zenodo.24630138](https://doi.org/10.5281/zenodo.24630138).
+The concept DOI [10.5281/zenodo.24566074](https://doi.org/10.5281/zenodo.24566074) (in `CITATION.cff`) covers all versions and
+resolves to the latest release.
+
 Code and results for the article
 
 > Islam, M.M.; Yerkos, A.; Kunicina, N. Learning Where to Test: Adaptive Arsenic Testing of Tube Wells Could Protect
@@ -33,7 +37,7 @@ See [`data/README.md`](data/README.md) for sources, licences and checksums:
 | `experiment4.py` | runs campaigns with cross-fitting over repeated random splits; options for the sensitivity analyses (zero readings, kit-error nugget, bootstrap of the kit-laboratory pairs, spatial exclusion buffer) |
 | `select_lambda.py` | selection of the look-ahead weights from the development run |
 | `figures6.py` | primary endpoint (Holm-adjusted), Tables S1-S3 and Figures 2-6 |
-| `inference.py` | permutation and Wilcoxon tests, confirmatory blocks, super-blocks, Monte Carlo error, costings, sensitivity and bootstrap analyses (Tables S5-S8, A10) and Figure S1 |
+| `inference.py` | permutation and Wilcoxon tests, confirmatory blocks, super-blocks, Monte Carlo error, costings, sensitivity and bootstrap analyses (Tables S5-S8, S10) and Figure S1 |
 | `calibration.py` | calibration of the predicted probabilities on held-out blocks (Table S9, Figure S2) |
 | `figures.py` | Figure 1 (map) |
 | `audit.py` | independent recomputation of every cell of Table 2 and Tables S1-S10 and of the numbers in the abstract and selected sentences (Table S9 from the saved per-well predictions; the Gaussian-process predictions are checked against scikit-learn in the tests); exits with an error if any value differs beyond rounding (`results/f1_v6_audit.csv`). Checks that need the raw data are marked SKIPPED when the data are absent, so a pass without the data means that every check that could be run passed; with the data, 3,655 checks pass and none is skipped. |
@@ -62,7 +66,7 @@ python -X utf8 src/verify_data.py       # input files present and unchanged (see
 bash results/run_dev_v6.sh              # development-stage tuning of the look-ahead weights (5 census blocks)
 bash results/run_v6.sh                  # all campaigns used in the article (about 1.5 hours on 14 cores)
 python -X utf8 src/f1/figures6.py       # primary endpoint, Tables S1-S3, Figures 2-6
-python -X utf8 src/f1/inference.py      # further tests, costings, sensitivity and bootstrap, Tables S5-S8, A10, Figure S1
+python -X utf8 src/f1/inference.py      # further tests, costings, sensitivity and bootstrap, Tables S5-S8, S10, Figure S1
 python -X utf8 src/f1/calibration.py    # Table S9, Figure S2
 python -X utf8 -c "import sys; sys.path.insert(0, 'src/f1'); import figures; figures.fig_map()"   # Figure 1
 python -X utf8 manuscript/make_supplementary.py  # Supplementary Materials (Figures S1-S2, Tables S1-S10) from the results
