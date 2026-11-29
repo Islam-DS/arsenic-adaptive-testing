@@ -223,14 +223,14 @@ if __name__ == "__main__":
                                          horizon="10 days", comparator=b, **r))
     S1 = pd.DataFrame(rows)
     S1_out = S1.assign(comparator=S1.comparator.map(lambda c: ARMS.get(c, (c,))[0]))
-    S1_out.to_csv(RES / "f1_v6_table_A1.csv", index=False)
+    S1_out.to_csv(RES / "f1_v6_table_S1.csv", index=False)
     print("overlap blocks", len(ov))
     # ---- learners
     try:
         L = load("v6_learners"); eL = effort(L)
         S2 = pd.DataFrame([dict(thr=t, comparator=b, **compare(eL[eL.thr == t], HEAD, b))
                            for t in (50, 10) for b in ("learning:rf", "learning:lgbm", "learning:knn")])
-        S2.assign(comparator=S2.comparator.map(lambda c: ARMS[c][0])).to_csv(RES / "f1_v6_table_A2.csv", index=False); print("LEARNERS\n", S2.round(3).to_string())
+        S2.assign(comparator=S2.comparator.map(lambda c: ARMS[c][0])).to_csv(RES / "f1_v6_table_S2.csv", index=False); print("LEARNERS\n", S2.round(3).to_string())
     except FileNotFoundError:
         pass
     # ---- equity
@@ -243,7 +243,7 @@ if __name__ == "__main__":
                     r = compare(s, HEAD, b, f"prot_t{t}_share")
                     if r:
                         eq.append(dict(survey=lab, thr=thr, tertile=["fewest safe", "middle", "most safe"][t], comparator=b, **r))
-    S3 = pd.DataFrame(eq); S3.assign(comparator=S3.comparator.map(lambda c: ARMS[c][0])).to_csv(RES / "f1_v6_table_A3.csv", index=False); print("EQUITY\n", S3.round(2).to_string())
+    S3 = pd.DataFrame(eq); S3.assign(comparator=S3.comparator.map(lambda c: ARMS[c][0])).to_csv(RES / "f1_v6_table_S3.csv", index=False); print("EQUITY\n", S3.round(2).to_string())
     # ---- harm, misled split, false alarms, tests/day, cost
     for lab, d in (("census", main), ("upazila", bd)):
         s = d[(d.thr == 50) & (d.days == 10)]

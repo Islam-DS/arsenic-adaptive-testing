@@ -1,6 +1,6 @@
 # Design log
 
-The design history is summarised in Table A4 of the article. This file records the settings of each version.
+The design history is summarised in Table S4 of the article. This file records the settings of each version.
 
 ## v1-v2 (2026-11-19, fixed on development blocks before any test-block run)
 - Simulator: src/f1/sim2.py; 3 km/h walking, detour factor 1.3, 360 min per team-day.
@@ -45,17 +45,17 @@ The design history is summarised in Table A4 of the article. This file records t
 ## Additional analyses (2026-11-27, no new simulation runs)
 - src/f1/inference.py on the v6 results: sign-flip permutation (exact for 10 census blocks) and Wilcoxon tests of the
   primary family, Holm-adjusted; the five confirmatory census blocks reported as rows of Table 2; leave-one-block-out
-  range; 17 upazila super-blocks of 4 km; Monte Carlo SE of block means against the SD between blocks; Figure A1.
+  range; 17 upazila super-blocks of 4 km; Monte Carlo SE of block means against the SD between blocks; Figure S1.
 - Costing clarified: time-based (US$28.80 per team-day = 12 tests x US$2.40 all-in), time plus kit (US$0.17 per test)
-  and per test (US$2.40 x tests performed); tests per day from the runs (Table A6).
+  and per test (US$2.40 x tests performed); tests per day from the runs (Table S6).
 
 ## Sensitivity analyses (2026-11-28)
 - experiment4.py --zero_as 5: kit readings of 0 set to 5 ug/L before log10 (fitting data and campaign observations),
   census and upazila survey (v6_zero5, v6_bd2012_zero5). --kit_nugget: kit-error variance of the 944 pairs (0.113)
-  added to the GP nugget in the census (v6_kitnug). Defaults reproduce v6_main exactly. Table A7 (inference.py).
+  added to the GP nugget in the census (v6_kitnug). Defaults reproduce v6_main exactly. Table S7 (inference.py).
 
 ## Reproducibility audit (2026-11-28)
-- src/f1/audit.py recomputes Table 2, Holm, permutation/Wilcoxon (Table A5), costs (Table A6), Table A7 and the
+- src/f1/audit.py recomputes Table 2, Holm, permutation/Wilcoxon (Table S5), costs (Table S6), Table S7 and the
   kit-error variance independently from the campaign results; 116/116 checks match (results/f1_v6_audit.csv).
 
 ## Corrections and checks after the fifth review (2026-11-28)
@@ -70,13 +70,13 @@ The design history is summarised in Table A4 of the article. This file records t
   buffer), v6_t29 and v6_bd2012_t29 (29 min per test, about 12 tests per day). calibration.py: probability calibration.
 - Development tuning: results/run_dev_v6.sh; the rerun with the final code (f1_dev6_lam_rerun.csv) selects the same weights
   as the original f1_dev6_lam.csv (earlier development version of the simulator).
-- audit.py rewritten: every cell of Table 2 and Tables A1-A8, A10 plus abstract and selected text numbers; rounding-only
+- audit.py rewritten: every cell of Table 2 and Tables S1-S8, A10 plus abstract and selected text numbers; rounding-only
   tolerance; exits with status 1 on any mismatch (3,495 checks OK, 2 skipped). Tests: tests/test_sim4.py, test_inference_audit.py.
 - Pinned environment (requirements.txt), src/verify_data.py, CI workflow, CC BY licence file, S->A table naming.
 
 ## Final verification (2026-11-28, sixth review)
-- audit.py also recomputes Table A9 from the saved per-well calibration predictions (results/f1_v6_calibration_predictions.csv.gz)
-  and the Table A8 share of safe wells from the saved bootstrap draws (results/f1_v6_boot_truth.csv); 3,655 checks, none skipped
+- audit.py also recomputes Table S9 from the saved per-well calibration predictions (results/f1_v6_calibration_predictions.csv.gz)
+  and the Table S8 share of safe wells from the saved bootstrap draws (results/f1_v6_boot_truth.csv); 3,655 checks, none skipped
   with the data present. The audit found one wrong number in the text (under-prediction 0.15 -> 0.22), now corrected.
 - Tests: GP probabilities equal scikit-learn's GaussianProcessRegressor with the same fixed kernel; counts at 360/720/1,080 min
   with and without daily return; hand-computed walk-home case (50 vs 52 wells). 29 tests.

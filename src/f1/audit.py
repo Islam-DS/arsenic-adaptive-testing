@@ -2,15 +2,15 @@
 
 Written separately from figures6.py and inference.py (own interpolation to the primary effort, scipy.stats.ttest_rel and
 t.interval, Holm correction from statsmodels, scipy.stats.permutation_test). It recomputes every cell of Table 2 and of
-Appendix Tables A1-A10, and the numbers in the abstract and in selected sentences of the text, and compares them with
-what the manuscript prints (manuscript/manuscript.md and manuscript/appendix.md). Table A9 and the calibration
+Supplementary Tables S1-S10, and the numbers in the abstract and in selected sentences of the text, and compares them with
+what the manuscript prints (manuscript/manuscript.md and manuscript/supplementary.md). Table S9 and the calibration
 statements are recomputed from the saved per-well predictions (results/f1_v6_calibration_predictions.csv.gz); the
 Gaussian-process predictions themselves are checked against scikit-learn in tests/test_sim4.py. The share of wells truly
-safe in Table A8 is recomputed from the 200 saved bootstrap draws (results/f1_v6_boot_truth.csv).
+safe in Table S8 is recomputed from the 200 saved bootstrap draws (results/f1_v6_boot_truth.csv).
 
 Tolerance: a printed value passes if it equals the recomputed value up to rounding (half a unit of its last printed
 digit); Monte Carlo permutation p-values may also differ by three Monte Carlo standard errors. Checks that need the raw
-data, which are not redistributed (Table A10, the kit-error variance and the Table A1 rows for the blocks outside the
+data, which are not redistributed (Table S10, the kit-error variance and the Table S1 rows for the blocks outside the
 census area), are reported as SKIPPED when the data are absent, so a passing run without the data means that every
 check that could be run passed. With the data present nothing is skipped. The script exits with status 1 if any check
 fails. Results: results/f1_v6_audit.csv.
@@ -163,10 +163,10 @@ def table2(md, eff):
     return adj
 
 
-# ---------------------------------------------------------------- Table A1 (all comparisons)
+# ---------------------------------------------------------------- Table S1 (all comparisons)
 def label_maps():
     sys.path.insert(0, str(ROOT / "manuscript"))
-    from make_appendix import ANALYSIS
+    from make_supplementary import ANALYSIS
     return ANALYSIS
 
 
@@ -188,7 +188,7 @@ def overlap_blocks():
 
 def table_a1(app):
     ANALYSIS = label_maps()
-    head, body = md_table(app, "**Table A1.**")
+    head, body = md_table(app, "**Table S1.**")
     ov = overlap_blocks()
     bd = load("v6_bd2012")
     sets = {"2000-01 census": load("v6_main"), "2012-13 upazila survey": bd,
@@ -210,7 +210,7 @@ def table_a1(app):
             if setting.endswith("; outcome " + o):
                 setting, outcome = setting.replace("; outcome " + o, ""), o
         d = sets.get(setting)
-        name = f"Table A1 {cells['Analysis']} | {cells['Setting']} | {cells['Effort']} | {cells['Comparator']}"
+        name = f"Table S1 {cells['Analysis']} | {cells['Setting']} | {cells['Effort']} | {cells['Comparator']}"
         if d is None:
             check(name, cells["Learning (%)"], None); continue
         m = re.match(r"(\d+) µg/L, (\d+) m(?:, (\d+)% of wells)?", cells["Setting"])
@@ -226,19 +226,19 @@ def table_a1(app):
 
 
 def table_a2(app):
-    head, body = md_table(app, "**Table A2.**")
+    head, body = md_table(app, "**Table S2.**")
     d = load("v6_learners")
     short_inv = {v: k for k, v in SHORT.items()}
     for row in body:
         cells = dict(zip(head, row))
         e = at_effort(d[d.thr == float(cells["Threshold (µg/L)"])])
         r = paired(e, LEARN, short_inv[cells["Learner compared"]])
-        compare_row(f"Table A2 {cells['Threshold (µg/L)']} vs {cells['Learner compared']}", cells, r,
+        compare_row(f"Table S2 {cells['Threshold (µg/L)']} vs {cells['Learner compared']}", cells, r,
                     {"Gaussian process (%)": "a", "Other learner (%)": "b", "Difference (95% CI)": "ci", "*p*": "p", "Blocks": "blocks"})
 
 
 def table_a3(app):
-    head, body = md_table(app, "**Table A3.**")
+    head, body = md_table(app, "**Table S3.**")
     data = {"2000-01 census": load("v6_main"), "2012-13 upazila survey": load("v6_bd2012")}
     tert = {"fewest safe": 0, "middle": 1, "most safe": 2}
     short_inv = {v: k for k, v in SHORT.items()}
@@ -247,7 +247,7 @@ def table_a3(app):
         d = data[cells["Survey"]]
         e = at_day(d[d.thr == float(cells["Threshold (µg/L)"])], 10, f"prot_t{tert[cells['Tertile']]}_share")
         r = paired(e, LEARN, short_inv[cells["Comparator"]])
-        compare_row(f"Table A3 {cells['Survey']} {cells['Threshold (µg/L)']} {cells['Tertile']} vs {cells['Comparator']}",
+        compare_row(f"Table S3 {cells['Survey']} {cells['Threshold (µg/L)']} {cells['Tertile']} vs {cells['Comparator']}",
                     cells, r, {"Learning (%)": "a", "Comparator (%)": "b", "Difference (95% CI)": "ci", "*p*": "p", "Blocks": "blocks"})
 
 
@@ -262,7 +262,7 @@ def sign_flip_p(d, n_mc=200_000):
 
 
 def table_a5(app, eff):
-    head, body = md_table(app, "**Table A5.**")
+    head, body = md_table(app, "**Table S5.**")
     comps = {"Door-to-door": "sweep|-", "Static plan": "static|-", "Adaptive": "adaptive|-"}
     surveys = {"2000-01 census": "census", "2012-13 upazila survey": "upazila"}
     t_p, perm, perm_se, wil, rows = [], [], [], [], []
@@ -275,7 +275,7 @@ def table_a5(app, eff):
         rows.append((cells, r, e))
     holm = [multipletests(x, method="holm")[1] for x in (t_p, perm, wil)]
     for k, (cells, r, e) in enumerate(rows):
-        name = f"Table A5 {cells['Survey']} vs {cells['Comparator']}"
+        name = f"Table S5 {cells['Survey']} vs {cells['Comparator']}"
         check(f"{name}: blocks", cells["Blocks"], r["n"])
         check(f"{name}: median difference", cells["Median difference"], float(np.median(r["d"])))
         pt, pp, pw = [s.strip() for s in cells["Holm *p*: *t*; permutation; Wilcoxon"].split(";")]
@@ -326,7 +326,7 @@ def cost_table(tag):
 
 
 def table_a6(app):
-    head, body = md_table(app, "**Table A6.**")
+    head, body = md_table(app, "**Table S6.**")
     tags = {"2000-01 census": "v6_main", "2012-13 upazila survey": "v6_bd2012", "Census, field realism": "v6_field",
             "Census, about 12 tests per day": "v6_t29", "2012-13, about 12 tests per day": "v6_bd2012_t29"}
     pol = {"Door-to-door": "sweep|-", "Static plan": "static|-", "Adaptive": "adaptive|-", "Learning": "learning|gp"}
@@ -336,7 +336,7 @@ def table_a6(app):
         tag = tags[cells["Survey"]]
         cache.setdefault(tag, cost_table(tag))
         c = cache[tag][pol[cells["Policy"]]]
-        name = f"Table A6 {cells['Survey']} {cells['Policy']}"
+        name = f"Table S6 {cells['Survey']} {cells['Policy']}"
         check(f"{name}: tests per team-day", cells["Tests per team-day"], c["tpd"])
         check(f"{name}: time-based", cells["Time-based (US$)"], c["time"])
         check(f"{name}: time plus kit", cells["Time plus kit (US$)"], c["mixed"])
@@ -349,7 +349,7 @@ def table_a6(app):
 
 
 def table_a7(app):
-    head, body = md_table(app, "**Table A7.**")
+    head, body = md_table(app, "**Table S7.**")
     tags = {("2000-01 census", "kit reading 0 set to 5 µg/L"): ("v6_main", "v6_zero5"),
             ("2012-13 upazila survey", "kit reading 0 set to 5 µg/L"): ("v6_bd2012", "v6_bd2012_zero5"),
             ("2000-01 census", "kit-error variance added to nugget"): ("v6_main", "v6_kitnug"),
@@ -368,7 +368,7 @@ def table_a7(app):
                 cache[(t, thr)] = at_effort(d[d.thr == thr])
         rs = paired(cache[(tag, thr)], LEARN, short_inv[cells["Comparator"]])
         rb = paired(cache[(base, thr)], LEARN, short_inv[cells["Comparator"]])
-        name = f"Table A7 {cells['Survey']} | {cells['Analysis']} | {cells['Threshold (µg/L)']} | {cells['Comparator']}"
+        name = f"Table S7 {cells['Survey']} | {cells['Analysis']} | {cells['Threshold (µg/L)']} | {cells['Comparator']}"
         check(f"{name}: learning, main analysis", cells["Learning, main analysis (%)"], rb["a"])
         compare_row(name, cells, rs, {"Learning (%)": "a", "Comparator (%)": "b", "Difference (95% CI)": "ci", "*p*": "p",
                                       "Blocks": "blocks"})
@@ -378,7 +378,7 @@ def table_a7(app):
 
 
 def table_a8(app):
-    head, body = md_table(app, "**Table A8.**")
+    head, body = md_table(app, "**Table S8.**")
     d = load("v6_bd2012_boot")
     d = d[d.thr == 50]
     reps = {}
@@ -397,16 +397,16 @@ def table_a8(app):
         if q not in R:          # share of wells truly safe: checked from the saved draws in boot_truth_rows
             continue
         v = R[q].to_numpy()
-        check(f"Table A8 {q}: replicates", cells["Replicates"], len(v))
-        check(f"Table A8 {q}: mean", cells["Mean"], v.mean())
+        check(f"Table S8 {q}: replicates", cells["Replicates"], len(v))
+        check(f"Table S8 {q}: mean", cells["Mean"], v.mean())
         lo, hi = cells["2.5-97.5 percentile"].split(" to ")
-        check(f"Table A8 {q}: 2.5 percentile", lo, np.percentile(v, 2.5)); check(f"Table A8 {q}: 97.5 percentile", hi, np.percentile(v, 97.5))
-        check(f"Table A8 {q}: replicates positive", cells["Replicates positive"], int((v > 0).sum()))
+        check(f"Table S8 {q}: 2.5 percentile", lo, np.percentile(v, 2.5)); check(f"Table S8 {q}: 97.5 percentile", hi, np.percentile(v, 97.5))
+        check(f"Table S8 {q}: replicates positive", cells["Replicates positive"], int((v > 0).sum()))
 
 
 def table_a9(app, md):
     """Brier score, log loss, counts and share safe from the saved per-well predictions (results of calibration.py)."""
-    head, body = md_table(app, "**Table A9.**")
+    head, body = md_table(app, "**Table S9.**")
     P = pd.read_csv(RES / "f1_v6_calibration_predictions.csv.gz")
     area = {"2000-01 census": "census", "2012-13 upazila survey": "upazila"}
     for row in body:
@@ -416,7 +416,7 @@ def table_a9(app, md):
         if cells["Layer"] != "all":
             g = g[g.layer == cells["Layer"]]
         y = g.y.to_numpy(float)
-        name = f"Table A9 {cells['Survey']} {cells['Threshold (µg/L)']} {cells['Wells tested (%)']}% {cells['Layer']}"
+        name = f"Table S9 {cells['Survey']} {cells['Threshold (µg/L)']} {cells['Wells tested (%)']}% {cells['Layer']}"
         check(f"{name}: predictions", cells["Predictions"], len(g))
         check(f"{name}: truly safe", cells["Truly safe (%)"], 100 * y.mean())
         for m, lab in (("gp", "GP"), ("prior", "prior")):
@@ -443,8 +443,8 @@ def table_a9(app, md):
 
 
 def boot_truth_rows(app):
-    """Rows of Table A8 for the share of wells truly safe, from the 200 saved bootstrap draws."""
-    head, body = md_table(app, "**Table A8.**")
+    """Rows of Table S8 for the share of wells truly safe, from the 200 saved bootstrap draws."""
+    head, body = md_table(app, "**Table S8.**")
     draws = pd.read_csv(RES / "f1_v6_boot_truth.csv")
     cols = {"truly safe at 50 µg/L (%)": "truly_safe_50_pct", "truly safe at 10 µg/L (%)": "truly_safe_10_pct"}
     for row in body:
@@ -454,16 +454,16 @@ def boot_truth_rows(app):
         v = draws[cols[cells["Quantity"]]].to_numpy()
         lo, hi = cells["2.5-97.5 percentile"].split(" to ")
         q = cells["Quantity"]
-        check(f"Table A8 {q}: replicates", cells["Replicates"], len(v)); check(f"Table A8 {q}: mean", cells["Mean"], v.mean())
-        check(f"Table A8 {q}: 2.5 percentile", lo, np.percentile(v, 2.5)); check(f"Table A8 {q}: 97.5 percentile", hi, np.percentile(v, 97.5))
-        check(f"Table A8 {q}: replicates positive", cells["Replicates positive"], int((v > 0).sum()))
+        check(f"Table S8 {q}: replicates", cells["Replicates"], len(v)); check(f"Table S8 {q}: mean", cells["Mean"], v.mean())
+        check(f"Table S8 {q}: 2.5 percentile", lo, np.percentile(v, 2.5)); check(f"Table S8 {q}: 97.5 percentile", hi, np.percentile(v, 97.5))
+        check(f"Table S8 {q}: replicates positive", cells["Replicates positive"], int((v > 0).sum()))
 
 
 def table_a10(app):
-    head, body = md_table(app, "**Table A10.**")
+    head, body = md_table(app, "**Table S10.**")
     if not DATA_OK:
         for row in body:
-            check(f"Table A10 kit {row[0]}", row[1], None)
+            check(f"Table S10 kit {row[0]}", row[1], None)
         return
     sys.path.insert(0, str(HERE))
     from data import load_kit
@@ -471,7 +471,7 @@ def table_a10(app):
     for row in body:
         cells = dict(zip(head, row))
         g = k[k.kit == float(cells["Kit reading (µg/L)"])].lab
-        name = f"Table A10 kit {cells['Kit reading (µg/L)']}"
+        name = f"Table S10 kit {cells['Kit reading (µg/L)']}"
         check(f"{name}: pairs", cells["Pairs"], len(g)); check(f"{name}: median", cells["Median laboratory value (µg/L)"], g.median())
         check(f"{name}: safe 10", cells["Laboratory ≤10 µg/L (%)"], 100 * (g <= 10).mean())
         check(f"{name}: safe 50", cells["Laboratory ≤50 µg/L (%)"], 100 * (g <= 50).mean())
@@ -493,13 +493,13 @@ def text_claims(md, eff, holm_primary, holm_a5, a7):
     allp = max(np.max(holm_a5[1]), np.max(holm_a5[2]))
     check("Results: permutation and Wilcoxon Holm p bound", re.search(r"Permutation and Wilcoxon tests agreed \(Holm-adjusted \*p\* ≤ ([\d.]+)\)", md).group(1), allp)
     if a7["level"]:
-        check("Results: largest change in learning protection (Table A7)", re.search(r"protection at the primary effort by at most ([\d.]+) points", md).group(1), max(a7["level"]))
-        check("Results: largest change in gains (Table A7)", re.search(r"gains over the three comparators by at most ([\d.]+) points", md).group(1), max(a7["gain"]))
+        check("Results: largest change in learning protection (Table S7)", re.search(r"protection at the primary effort by at most ([\d.]+) points", md).group(1), max(a7["level"]))
+        check("Results: largest change in gains (Table S7)", re.search(r"gains over the three comparators by at most ([\d.]+) points", md).group(1), max(a7["gain"]))
 
 
 def main():
     md = (ROOT / "manuscript" / "manuscript.md").read_text(encoding="utf-8")
-    app = (ROOT / "manuscript" / "appendix.md").read_text(encoding="utf-8")
+    app = (ROOT / "manuscript" / "supplementary.md").read_text(encoding="utf-8")
     eff = {"census": at_effort(load("v6_main").query("thr == 50")), "upazila": at_effort(load("v6_bd2012").query("thr == 50"))}
     holm_primary = table2(md, eff)
     table_a1(app); table_a2(app); table_a3(app)

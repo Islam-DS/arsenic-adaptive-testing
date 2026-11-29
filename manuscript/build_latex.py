@@ -86,7 +86,7 @@ def body_to_tex(md, label_prefix=""):
             i += 1
             continue
         if ln.startswith("# "):
-            title = re.sub(r"^#\s+(\d+\.|Appendix [A-Z]\.)\s*", "", ln).strip()
+            title = re.sub(r"^#\s+(\d+\.\s*|Appendix [A-Z]\.\s*)?", "", ln).strip()
             out.append(f"\\section{{{inline(title)}}}")
         elif ln.startswith("## "):
             title = re.sub(r"^##\s+(\d+\.\d+\.\s*)?", "", ln).strip()
@@ -95,7 +95,7 @@ def body_to_tex(md, label_prefix=""):
             m = re.match(r"!\[(.*)\]\((.*)\)", ln)
             fig_n += 1
             cap = re.sub(r"^\*\*Figure [A-Z]?\d+\.\*\*\s*", "", m.group(1))
-            out.append("\\begin{figure}[!htbp]\n\\centering\n"
+            out.append(("\\begin{figure}[H]\n" if label_prefix else "\\begin{figure}[!htbp]\n") + "\\centering\n"
                        f"\\includegraphics[width=\\textwidth]{{{m.group(2)}}}\n"
                        f"\\caption{{{inline(cap)}}}\n\\label{{{label_prefix}fig{fig_n}}}\n\\end{{figure}}")
         elif ln.startswith("**Table"):
@@ -126,7 +126,7 @@ def body_to_tex(md, label_prefix=""):
                            f"\\multicolumn{{{ncol}}}{{l}}{{\\textit{{Table \\thetable{{}} (continued)}}}}\\\\\n\\toprule\n{head}\n\\midrule\n\\endhead\n"
                            "\\bottomrule\n\\endlastfoot\n" + "\n".join(data) + "\n\\end{longtable}}")
             else:
-                place = "H" if label_prefix else "!htbp"     # appendix tables stay in order, before the references
+                place = "H" if label_prefix else "!htbp"     # supplementary tables stay in order
                 out.append(f"\\begin{{table}}[{place}]\n" f"\\caption{{{inline(cap)}}}\n\\label{{{label}}}\n"
                            f"{size}\n\\begin{{adjustwidth}}{{-\\extralength}}{{0cm}}\\centering\n"
                            f"\\begin{{tabular}}{{{spec}}}\n\\toprule\n{head}\n\\midrule\n" + "\n".join(data) +
@@ -171,15 +171,14 @@ def section_text(md, name):
 
 
 def make_tex():
-    """The LaTeX source generated from manuscript.md, appendix.md and references.bib."""
+    """The LaTeX source generated from manuscript.md and references.bib (Supplementary Materials: build_supplementary.py)."""
     src = (M / "manuscript.md").read_text(encoding="utf-8")
     fm = re.match(r"---\n(.*?)\n---\n", src, re.S)
     meta = dict(re.findall(r'(\w+): "?(.*?)"?$', fm.group(1), re.M))
     md = src[fm.end():]
-    appendix_md = (M / "appendix.md").read_text(encoding="utf-8") if (M / "appendix.md").exists() else ""
     bib = parse_bib((M / "references.bib").read_text(encoding="utf-8"))
     order = []
-    for m in re.finditer(r"\[@([^\]]+)\]", md + appendix_md):
+    for m in re.finditer(r"\[@([^\]]+)\]", md):
         for k in m.group(1).split(";"):
             k = k.strip().lstrip("@")
             if k not in order:
@@ -190,9 +189,9 @@ def make_tex():
     abstract = section_text(md, "Abstract")
     kw = re.search(r"\*\*Keywords:\*\*\s*(.*)", abstract).group(1)
     abstract = abstract.split("**Keywords:**")[0].strip()
-    b0 = md.index("# 1. Introduction"); b1 = md.index("# Author Contributions")
+    b0 = md.index("# 1. Introduction")
+    b1 = md.index("# Supplementary Materials") if "# Supplementary Materials" in md else md.index("# Author Contributions")
     body = body_to_tex(md[b0:b1].strip())
-    appendix = body_to_tex(appendix_md.strip(), label_prefix="app") if appendix_md else ""
     back = {k: inline(section_text(md, v)) for k, v in (
         ("supp", "Supplementary Materials"), ("contrib", "Author Contributions"), ("funding", "Funding"),
         ("irb", "Institutional Review Board Statement"), ("consent", "Informed Consent Statement"),
@@ -202,8 +201,8 @@ def make_tex():
     refs = "\n".join(f"\\bibitem{{{k}}}\n{ref_tex(bib[k])}\n" for k in order)
     title = meta["title"]
 
-    supp_tex = ("\\supplementary{" + back["supp"] + "}\n\n") if back["supp"] else ""
-    app_tex = ("\\appendixtitles{yes}\n\\appendixstart\n\\appendix\n" + appendix + "\n") if appendix else ""
+    supp = back["supp"].replace("https://www.mdpi.com/xxx/s1", "\\linksupplementary{s1}")   # MDPI fills in the article DOI
+    supp_tex = ("\\supplementary{" + supp + "}\n\n") if supp else ""
     tex = rf"""\documentclass[sustainability,article,submit,pdftex,moreauthors]{{Definitions/mdpi}}
 \usepackage{{longtable}}
 \newcolumntype{{L}}[1]{{>{{\raggedright\arraybackslash}}p{{#1}}}}
@@ -272,7 +271,6 @@ The following abbreviations are used in this manuscript:\\
 \end{{tabular}}
 }}
 
-{app_tex}
 \begin{{adjustwidth}}{{-\extralength}}{{0cm}}
 \reftitle{{References}}
 \begin{{thebibliography}}{{999}}

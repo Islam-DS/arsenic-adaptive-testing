@@ -39,3 +39,6 @@ __pycache__/
 /manuscript/latex/*.bbl
 /manuscript/latex/*.blg
 /manuscript/latex/*-eps-converted-to.pdf
+/manuscript/supplementary/*.aux
+/manuscript/supplementary/*.log
+/manuscript/supplementary/*.out

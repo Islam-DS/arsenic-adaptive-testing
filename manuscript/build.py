@@ -1,5 +1,5 @@
-"""Build manuscript.docx and manuscript.pdf (MDPI numbered citations) from manuscript.md + references.bib,
-with Appendices A-B from appendix.md (written by make_appendix.py).
+"""Build manuscript.docx and manuscript.pdf (MDPI numbered citations) from manuscript.md + references.bib.
+The Supplementary Materials are a separate file (build_supplementary.py).
 
     python -X utf8 manuscript/build.py
 """
@@ -98,7 +98,7 @@ def number_citations(md, bib):
 def number_figures(md):
     n = [0]
     def repl(m):
-        if m.group(1).startswith("**Figure"):       # appendix figures carry their own label (Figure A1)
+        if m.group(1).startswith("**Figure"):       # supplementary figures carry their own label (Figure S1)
             return m.group(0)
         n[0] += 1
         return f"![**Figure {n[0]}.** {m.group(1)}]({m.group(2)})"
@@ -242,12 +242,9 @@ if __name__ == "__main__":
     fm = re.match(r"---\n(.*?)\n---\n", src, re.S)
     meta = dict(re.findall(r'(\w+): "?(.*?)"?$', fm.group(1), re.M))
     md = src[fm.end():]
-    app = M / "appendix.md"
-    if app.exists():                                  # Appendices A-B go after the back matter, before the references
-        md = md.replace("\n# References", "\n" + app.read_text(encoding="utf-8") + "\n\n# References")
     bib = parse_bib((M / "references.bib").read_text(encoding="utf-8"))
     md = number_figures(md).replace("US$", "US" + DOLLAR)   # keep currency out of the $math$ regex
     md, refs = number_citations(md, bib)
     write_docx(md, refs, M / "manuscript.docx", meta["title"], meta["author"])
     write_pdf(md, refs, meta["title"], meta["author"], M / "manuscript.pdf")
-    print(len(refs), "references; built manuscript.docx and manuscript.pdf (appendices included)")
+    print(len(refs), "references; built manuscript.docx and manuscript.pdf (Supplementary Materials are built by build_supplementary.py)")

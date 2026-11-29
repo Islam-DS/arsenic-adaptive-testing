@@ -7,7 +7,7 @@
 * spatial dependence: upazila blocks aggregated into 4 km x 4 km super-blocks;
 * Monte Carlo error of block means (runs and splits) against the spread between blocks;
 * cost per person protected under three costings;
-* Figure A1: paired difference in every block.
+* Figure S1: paired difference in every block.
 """
 import itertools, pathlib, sys
 import numpy as np, pandas as pd
@@ -107,7 +107,7 @@ def fig_blocks(diffs):
 
 
 def bootstrap_truth(n_boot=200, seed=0):
-    """Table A8 and A10: uncertainty of the imputed 2012-13 laboratory truth.
+    """Table S8 and A10: uncertainty of the imputed 2012-13 laboratory truth.
     (a) Kit categories of the 944 pairs: n, median laboratory value, share safe at 10 and 50 ug/L.
     (b) Share of the 46,976 wells truly safe, imputing from n_boot bootstrap samples of the 944 pairs.
     (c) Primary comparisons in each of 20 bootstrap replicates of the policy runs (v6_bd2012_boot; one bootstrap
@@ -119,7 +119,7 @@ def bootstrap_truth(n_boot=200, seed=0):
     k = load_kit()
     cat = k.groupby("kit").lab.agg(n="size", median="median", safe10=lambda s: (s <= 10).mean(),
                                    safe50=lambda s: (s <= 50).mean()).reset_index()
-    cat.to_csv(RES / "f1_v6_table_A10.csv", index=False)
+    cat.to_csv(RES / "f1_v6_table_S10.csv", index=False)
     kits = load_bd2012().as_ppb.to_numpy()
     rng = np.random.default_rng(seed)
     share = []
@@ -151,13 +151,13 @@ def bootstrap_truth(n_boot=200, seed=0):
     A8 = pd.DataFrame([dict(quantity=q, replicates=len(v), mean=np.mean(v), lo=np.percentile(v, 2.5),
                             hi=np.percentile(v, 97.5), min=np.min(v), positive=int((v > 0).sum()))
                        for q, v in summ.items()])
-    A8.to_csv(RES / "f1_v6_table_A8.csv", index=False)
+    A8.to_csv(RES / "f1_v6_table_S8.csv", index=False)
     R.to_csv(RES / "f1_v6_boot_replicates.csv", index=False)
     print(A8.round(3).to_string())
 
 
 def sensitivity():
-    """Table A7: measurement assumptions of the Gaussian process (kit readings of 0; kit error in the nugget)."""
+    """Table S7: measurement assumptions of the Gaussian process (kit readings of 0; kit error in the nugget)."""
     from figures6 import compare
     rows = []
     for lab, base, tag in (("2000-01 census", "v6_main", "v6_zero5"), ("2012-13 upazila survey", "v6_bd2012", "v6_bd2012_zero5"),
@@ -178,7 +178,7 @@ def sensitivity():
             for c in COMPARATORS:
                 r = compare(ss, HEAD, c)
                 rows.append(dict(survey=lab, analysis=name, thr=thr, comparator=ARMS[c][0], learning_base=base_learn, **r))
-    S7 = pd.DataFrame(rows); S7.to_csv(RES / "f1_v6_table_A7.csv", index=False)
+    S7 = pd.DataFrame(rows); S7.to_csv(RES / "f1_v6_table_S7.csv", index=False)
     print(S7[["survey", "analysis", "thr", "comparator", "learning_base", "a_pct", "b_pct", "diff", "lo", "hi", "p",
               "units_positive", "rel_pooled"]].round(3).to_string())
 
@@ -211,7 +211,7 @@ if __name__ == "__main__":
     T = pd.DataFrame(rows)
     for c in ("p_t", "p_perm", "p_wilcoxon"):
         T[c + "_holm"] = holm(T[c])
-    T.to_csv(RES / "f1_v6_table_A5.csv", index=False)
+    T.to_csv(RES / "f1_v6_table_S5.csv", index=False)
     print(T.round(4).T.to_string())
     fig_blocks(diffs)
     for survey, tag in (("2000-01 census", "v6_main"), ("2012-13 upazila survey", "v6_bd2012")):
