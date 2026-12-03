@@ -14,7 +14,7 @@ import build_latex
 import build
 
 S = M / "supplementary"
-TITLE = "Learning Where to Test: Adaptive Arsenic Testing of Tube Wells Could Protect More Exposed Households for the Same Field Effort in Bangladesh"
+TITLE = "Stretching Limited Budgets for Safe Drinking Water: Adaptive Arsenic Testing of Tube Wells in Bangladesh"
 AUTHORS = "Md. Mahbubul Islam, Ainur Yerkos and Nadezhda Kunicina"
 
 PREAMBLE = r"""\documentclass[10pt]{article}

@@ -8,8 +8,7 @@ resolves to the latest release.
 
 Code and results for the article
 
-> Islam, M.M.; Yerkos, A.; Kunicina, N. Learning Where to Test: Adaptive Arsenic Testing of Tube Wells Could Protect
-> More Exposed Households for the Same Field Effort in Bangladesh. Submitted to *Sustainability* (MDPI), 2026.
+> Islam, M.M.; Yerkos, A.; Kunicina, N. Stretching Limited Budgets for Safe Drinking Water: Adaptive Arsenic Testing of Tube Wells in Bangladesh. Submitted to *Sustainability* (MDPI), 2026.
 
 The study replays well-testing campaigns on two open surveys of tube wells in Araihazar upazila, Bangladesh, and compares
 door-to-door testing, a depth-based advance plan and adaptive policies that choose the next well to test after every
