@@ -113,7 +113,7 @@ def body_to_tex(md, label_prefix=""):
             if spec_hint:
                 spec, size = spec_hint, "\\scriptsize\\setlength{\\tabcolsep}{3pt}"
             else:
-                spec, size = ("p{3.4cm}p{5.2cm}p{5.2cm}" if ncol == 3 else "p{2.5cm}p{2.6cm}" + "c" * (ncol - 2)), "\\footnotesize"
+                spec, size = ("L{3.4cm}L{5.2cm}L{5.2cm}" if ncol == 3 else "L{2.5cm}L{2.6cm}" + "c" * (ncol - 2)), "\\footnotesize"
             spec_hint = None
             head = " & ".join(f"\\textbf{{{inline(c)}}}" for c in rows[0]) + " \\\\"
             data = [" & ".join(inline(c) for c in r) + " \\\\" for r in rows[1:]]
