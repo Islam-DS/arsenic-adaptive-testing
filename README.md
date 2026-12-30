@@ -1,8 +1,8 @@
 # Learning where to test: adaptive arsenic testing of tube wells
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24630138.svg)](https://doi.org/10.5281/zenodo.24630138)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25806947.svg)](https://doi.org/10.5281/zenodo.25806947)
 
-The article cites release v1.3.2 by its version DOI, [10.5281/zenodo.24630138](https://doi.org/10.5281/zenodo.24630138).
+The article cites release v1.4.0 by its version DOI, [10.5281/zenodo.25806947](https://doi.org/10.5281/zenodo.25806947).
 The concept DOI [10.5281/zenodo.24566074](https://doi.org/10.5281/zenodo.24566074) (in `CITATION.cff`) covers all versions and
 resolves to the latest release.
 
