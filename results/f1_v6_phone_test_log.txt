@@ -1,0 +1,27 @@
+Run 1. Phone test, 2026-12-30T15:17:01.368Z
+Internet: ONLINE (to be repeated in airplane mode)
+Device: Samsung Galaxy S23 Ultra (SM-S918B), Android 16, WebView Chrome/159.0.8154.107
+CPU cores: 8, RAM (GB, as reported): ?
+
+Largest block, 2000-01 census: 1203 wells, 328 tests
+  wells also chosen by the Python simulator: 328/328 (at the same step: 328/328)
+  one step (model update + choice of next well): median 0.7 ms, 95% 1 ms, longest 7.6 ms
+  set-up once: 9 ms; model memory 3.2 MB
+
+Largest block, 2012-13 upazila survey: 2639 wells, 325 tests
+  wells also chosen by the Python simulator: 325/325 (at the same step: 323/325)
+  one step (model update + choice of next well): median 2.1 ms, 95% 2.6 ms, longest 2.9 ms
+  set-up once: 26 ms; model memory 6.9 MB
+
+Run 2. Phone test, 2026-12-30T16:15:39.384Z (same phone; page again reported ONLINE; opened in an Android WebView)
+2000-01 census: 328/328 (same step 328/328); median 0.7 ms, 95% 0.9 ms, longest 4.1 ms; set-up 14 ms; 3.2 MB
+2012-13 upazila survey: 325/325 (same step 323/325); median 2.1 ms, 95% 2.6 ms, longest 11.1 ms; set-up 25 ms; 6.9 MB
+
+Run 3. Phone test, 2026-12-30T17:13:54.273Z, AIRPLANE MODE (screenshot: airplane icon shown, no Wi-Fi icon). The page printed "ONLINE",
+which is navigator.onLine inside an Android WebView with a VPN active; the page itself makes no network requests.
+2000-01 census: 328/328 (same step 328/328); median 0.6 ms, 95% 0.9 ms, longest 1.7 ms; set-up 8 ms; 3.2 MB
+2012-13 upazila survey: 325/325 (same step 323/325); median 2.1 ms, 95% 2.4 ms, longest 4.4 ms; set-up 24 ms; 6.9 MB
+
+Run 4. Phone test, 2026-12-30T17:19:36.923Z, AIRPLANE MODE, VPN off: the page reports "offline" (confirms that the VPN caused "ONLINE" in run 3).
+2000-01 census: 328/328 (same step 328/328); median 0.7 ms, 95% 0.9 ms, longest 4.5 ms; set-up 23 ms; 3.2 MB
+2012-13 upazila survey: not visible in the screenshot. Table S16 reports run 3, for which both blocks are recorded.

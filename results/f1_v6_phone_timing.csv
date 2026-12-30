@@ -1,0 +1,3 @@
+device,block,wells,tests,median_ms,p95_ms,max_ms,setup_ms,memory_mb,same
+"Samsung Galaxy S23 Ultra, Android 16",2000-01 census,1203,328,0.6,0.9,1.7,8,3.2,328/328
+"Samsung Galaxy S23 Ultra, Android 16",2012-13 upazila survey,2639,325,2.1,2.4,4.4,24,6.9,325/325

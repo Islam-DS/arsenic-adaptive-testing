@@ -25,13 +25,13 @@ The score $g_j$ of Equation (1) is computed for every untested well \textit{j}. 
 
 \subsection{Depth Prior, Gaussian Process and Kit Readings}
 
-Depth classes are <30, 30-50, 50-70, 70-100, 100-150 and $\geq$150 ft, and unknown depth. For each class the prior mean $m$ and standard deviation $\sigma$ of $y = \log_{10} \max(\mathrm{As}, 1)$ are estimated on the fitting half. The residual $z = y - m$ is modelled as a zero-mean Gaussian process with covariance $C(h) = \sigma_s^2 \exp(-h/\rho)$ and nugget $\tau^2$, on planar coordinates in metres (local projection, not standardised). Hyperparameters are fitted by maximum likelihood (scikit-learn GaussianProcessRegressor with a constant kernel times a Mat\'{e}rn kernel with $\nu = 0.5$, plus a white-noise kernel; bounds 0.001-5, 10-5,000 m and 0.0001-2) on 1,500 shallow wells drawn at random from the fitting half (one subsample per fitting half and threshold); the fitted hyperparameters are reused across the campaign replicates of that split. Deep (>100 ft) and shallow wells form separate layers with the same hyperparameters, and an untested well is conditioned only on tested wells of its own layer (wells of unknown depth are shallow). The posterior is computed by Cholesky decomposition.
+Depth classes are <30, 30-50, 50-70, 70-100, 100-150 and $\geq$150 ft, and unknown depth. For each class the prior mean $m$ and standard deviation $\sigma$ of $y = \log_{10} \max(\mathrm{As}, 1)$ are estimated on the fitting half. The residual $z = y - m$ is modelled as a zero-mean Gaussian process with covariance $C(h) = \sigma_s^2 \exp(-h/\rho)$ and nugget $\tau^2$, on planar coordinates in metres (local projection, not standardised). Hyperparameters are fitted by maximum likelihood (scikit-learn GaussianProcessRegressor with a constant kernel times a Mat\'{e}rn kernel with $\nu = 0.5$, plus a white-noise kernel; bounds 0.001-5, 10-5,000 m and 0.0001-2) on 1,500 shallow wells drawn at random from the fitting half (one subsample per fitting half and threshold). The fitted hyperparameters are reused across the campaign replicates of that split. Deep (>100 ft) and shallow wells form separate layers with the same hyperparameters, and an untested well is conditioned only on tested wells of its own layer (wells of unknown depth are shallow). The posterior is computed by Cholesky decomposition.
 
 Kit readings are ordered categories (0, 10, 25, 50, 100, 200, 300, 500 and about 1000 \textmu{}g/L) and enter the model as $y = \log_{10} \max(\mathrm{reading}, 1)$, so a reading of 0 gives $y = 0$. In the upazila survey the model is fitted to kit readings, so its nugget includes kit error. In the census it is fitted to laboratory values, which the simulator treats as the truth, so its nugget contains no kit error. In the sensitivity analysis of Table S7, the kit-error variance $\kappa^2 = 0.113$ (variance of $\log_{10}$ kit minus $\log_{10}$ laboratory value over the 944 pairs) is added once to the census nugget. Because $\kappa^2$ is measured against the laboratory value, which is the truth by construction, it contains no laboratory error and nothing is counted twice. The covariance of the observed readings becomes $\mathbf{K} + (\tau^2 + \kappa^2)\mathbf{I}$, and the predictive variance then refers to the kit reading the team will see. In the census, the kit reading for a well is drawn at random from the 25 of the 944 kit-laboratory pairs (Table S10) whose laboratory values are closest (in $\log_{10}$) to the well's laboratory value. In the upazila survey, the recorded kit reading is observed and the true laboratory value of each well is drawn for each run from the pairs with the same kit reading.
 
 \subsection{Field Realism, Productivity and Capacity}
 
-Under field realism the team starts each day at a base well (the well nearest the block centroid). A well is chosen only if the walk to it, the test and the walk back to the base all fit in the remaining working day; when no well fits, the team walks back and the next day starts at the base. A visit fails with probability 0.15 (owner absent); the time is spent and the well can be retried on a later day. The field-calibrated scenario lengthens each test to 29 minutes, which gives about 12 tests per team-day, as reported in the field. Without these options the working time is continuous, so a team that ends a day far from where it started begins the next day there. Capacity-limited protection assigns informed exposed households to truly safe sources within \textit{r}, each source serving at most five households, nearest pair first; a maximum-flow assignment, which maximises the number assigned, is reported alongside (Table S1). In the earlier-survey scenario, wells with a 2000-2001 value enter the score only through the calibrated probability $P(\mathrm{safe now} \mid \mathrm{old status})$ until they are tested; their old values are not used as Gaussian-process observations.
+Under field realism the team starts each day at a base well (the well nearest the block centroid). A well is chosen only if the walk to it, the test and the walk back to the base all fit in the remaining working day. When no well fits, the team walks back and the next day starts at the base. A visit fails with probability 0.15 (owner absent). The time is spent and the well can be retried on a later day. The field-calibrated scenario lengthens each test to 29 minutes, which gives about 12 tests per team-day, as reported in the field. Without these options the working time is continuous, so a team that ends a day far from where it started begins the next day there. Capacity-limited protection assigns informed exposed households to truly safe sources within \textit{r}, each source serving at most five households, nearest pair first; a maximum-flow assignment, which maximises the number assigned, is reported alongside (Table S1). In the earlier-survey scenario, wells with a 2000-2001 value enter the score only through the calibrated probability $P(\mathrm{safe now} \mid \mathrm{old status})$ until they are tested. Their old values are not used as Gaussian-process observations.
 
 \subsection{Costings}
 
@@ -43,7 +43,29 @@ For a comparison, $d_b$ is the mean over the runs of block \textit{b} of the pai
 
 \subsection{Further Checks of the Evaluation}
 
-\textit{Imputed truth.} The 944 kit-laboratory pairs were resampled with replacement; each of 20 replicates of the upazila campaigns (2 splits $\times$ 10 runs) imputed the laboratory truth from its own resample, shared by all blocks and policies (Table S8). The distribution of laboratory values within each kit category is in Table S10. \textit{Exclusion buffer.} Fitting wells within 600 m (about twice the fitted range) of any evaluated well were removed before the depth prior and the Gaussian process were fitted (Table S7). During a campaign the Gaussian process is conditioned only on wells tested in the evaluated block, so the fitting half supplies only the prior and the hyperparameters. \textit{Calibration.} On held-out blocks, a random 5\% or 20\% of the wells were treated as tested and the probability that each remaining well is truly safe was predicted (Table S9, Figure S2).
+\textit{Imputed truth.} The 944 kit-laboratory pairs were resampled with replacement. Each of 20 replicates of the upazila campaigns (2 splits $\times$ 10 runs) imputed the laboratory truth from its own resample, shared by all blocks and policies (Table S8). The distribution of laboratory values within each kit category is in Table S10. \textit{Exclusion buffer.} Fitting wells within 600 m (about twice the fitted range) of any evaluated well were removed before the depth prior and the Gaussian process were fitted (Table S7). During a campaign the Gaussian process is conditioned only on wells tested in the evaluated block, so the fitting half supplies only the prior and the hyperparameters. \textit{Calibration.} On held-out blocks, a random 5\% or 20\% of the wells were treated as tested and the probability that each remaining well is truly safe was predicted (Table S9, Figure S2).
+
+\subsection{Analyses Added in Revision}
+
+These analyses were added after peer review. None changes the main analysis, whose design was fixed before its final runs. All use the same simulator, blocks, splits, seeds and look-ahead weights.
+
+\textit{Spatial dependence in the look-ahead terms.} Equation (1) treats the states of neighbouring untested wells as independent in $Q_j$ and multiplies separate probabilities in $U_j$, although the Gaussian process correlates them. In the joint version, 400 joint draws of the status of all untested wells are taken from the posterior of the Gaussian process at every step; $U_j$ and $Q_j$ are then averages over the draws in which \textit{j} is safe or unsafe, so the dependence is kept (census; Table S11).
+
+\textit{Deep wells.} Sill, range and nugget were fitted separately to at most 1,500 deep wells of the fitting half, by the same maximum-likelihood procedure, and used for the deep layer (both surveys; Table S11).
+
+\textit{Recalibration.} On each fitting half, wells of every block were treated as tested at random (5\% and 20\%), and a logistic regression of the true status on the logit of the Gaussian-process probability gave an intercept and a slope that were then applied to every prediction in the evaluated blocks. No evaluated block was used (both surveys; Tables S11 and S12).
+
+\textit{Kit scale.} The kit reads on average about 1.5 times the laboratory value (mean $\log_{10}$ difference 0.18 over the 944 pairs). Each reading was replaced, for the Gaussian process only, by the mean $\log_{10}$ laboratory value of its kit category. In the upazila survey the depth prior and the Gaussian process were then fitted to imputed laboratory values. We tested this because the bias could explain the under-prediction of safe wells in the census at 10 \textmu{}g/L. Alone, it did not change the ranking of the policies (Table S11). Combined with separate parameters for deep wells, the form in which calibration was tested, it removed only part of the under-prediction at 10 \textmu{}g/L and worsened calibration at 50 \textmu{}g/L (Table S12), so it was not adopted.
+
+\textit{Calibration within the policy.} During campaigns of 20 team-days run by the learning policy, the probability assigned to each well at the moment it was chosen was stored and compared with its true status. The probabilities of all wells still untested when 5\% and 20\% of the wells had been tested by the policy were compared in the same way (split 0; Table S12).
+
+\textit{Longer campaigns.} Campaigns were continued to 80 team-days per 1,000 wells, when all wells had been tested. A mixed policy followed the learning policy for 20 team-days per 1,000 wells and then went door to door (Table S13).
+
+\textit{Break-even.} For the same field effort, let \textit{R} be the ratio of households protected by the learning policy and by a comparator (pooled) and \textit{c} the cost of a team-day that both share. The learning policy stays cheaper per person protected while its extra cost per team-day is below $c(R - 1)$, and a fixed extra cost \textit{F} is recovered after $F / (c(R - 1))$ team-days. Intervals are from 5,000 bootstrap samples of the blocks. Costs shared by both policies raise \textit{c} and therefore the threshold (Table S14).
+
+\textit{Conditions for the gain.} Over the 52 upazila blocks, the gain over door-to-door testing and over the static plan was correlated (Spearman) with features of the block computed from the kit readings (Table S15).
+
+\textit{Computing.} The Gaussian process is updated by adding one row to its Cholesky factor after each test, which gives the same predictions as refitting. The complete step (update, prediction for all untested wells, score and choice) was written in JavaScript as a single web page without network requests and run on a phone in airplane mode for the largest block of each survey (Table S16).
 
 \section{Supplementary Figures and Tables}
 
@@ -426,7 +448,7 @@ Census, expected switching & 50 \textmu{}g/L, 100 m & 10 days & Door-to-door & 1
 \end{table}
 
 \begin{table}[H]
-\caption{Design and analysis history. Earlier versions were evaluated on held-out blocks before the present design was fixed; the outcome, score and comparators changed between versions as shown. The primary endpoint of v6 was declared before its final runs. Note: the Scopus search cited in the Introduction used TITLE-ABS-KEY(arsenic AND (well$\ast$ OR tubewell$\ast$) AND (test$\ast$ OR screening OR sampling)), 1995-2026, retrieved 24 November 2026 (5,348 records, 5,212 with reference lists).}
+\caption{Design and analysis history. Earlier versions were evaluated on held-out blocks before the present design was fixed. The outcome, score and comparators changed between versions as shown. The primary endpoint of v6 was declared before its final runs. Note: the Scopus search cited in the Introduction used TITLE-ABS-KEY(arsenic AND (well$\ast$ OR tubewell$\ast$) AND (test$\ast$ OR screening OR sampling)), 1995-2026, retrieved 24 November 2026 (5,348 records, 5,212 with reference lists).}
 \label{stab4}
 \scriptsize\setlength{\tabcolsep}{3pt}
 \begin{adjustwidth}{-\extralength}{0cm}\centering
@@ -538,7 +560,7 @@ Census, about 12 tests per day & Door-to-door & 12.0 & 0.89 & 0.89 & 0.89 & 1.42
 \end{table}
 
 \begin{table}[H]
-\caption{Uncertainty of the imputed laboratory truth in the 2012-13 upazila survey. The 944 kit-laboratory pairs were resampled with replacement; the share of the 46,976 wells truly safe is from 200 bootstrap samples, and the policy comparisons (5 team-days per 1,000 wells, 50 \textmu{}g/L, 100 m; mean over 52 blocks) are from 20 bootstrap replicates of the campaigns, each with its own resampled pairs shared by all blocks and policies.}
+\caption{Uncertainty of the imputed laboratory truth in the 2012-13 upazila survey. The 944 kit-laboratory pairs were resampled with replacement. The share of the 46,976 wells truly safe is from 200 bootstrap samples, and the policy comparisons (5 team-days per 1,000 wells, 50 \textmu{}g/L, 100 m; mean over 52 blocks) are from 20 bootstrap replicates of the campaigns, each with its own resampled pairs shared by all blocks and policies.}
 \label{stab8}
 \scriptsize\setlength{\tabcolsep}{3pt}
 \begin{adjustwidth}{-\extralength}{0cm}\centering
@@ -561,7 +583,7 @@ relative gain vs adaptive (\%) & 20 & 19.2 & 15.2 to 23.9 & 20 \\
 \end{table}
 
 \begin{table}[H]
-\caption{Held-out calibration experiment for the predicted probability that a well is safe (split 0, both directions of cross-fitting, 3 repetitions). The tested wells were chosen at random, not by an adaptive policy: a random 5\% or 20\% of the wells of each block were treated as tested, and the Gaussian process (GP) fitted on the other half, or the depth prior alone, predicted the remaining wells; lower Brier score and log loss are better. Reliability diagrams are in Figure S2.}
+\caption{Held-out calibration experiment for the predicted probability that a well is safe (split 0, both directions of cross-fitting, 3 repetitions). The tested wells were chosen at random, not by an adaptive policy: a random 5\% or 20\% of the wells of each block were treated as tested, and the Gaussian process (GP) fitted on the other half, or the depth prior alone, predicted the remaining wells. Lower Brier score and log loss are better. Reliability diagrams are in Figure S2.}
 \label{stab9}
 \scriptsize\setlength{\tabcolsep}{3pt}
 \begin{adjustwidth}{-\extralength}{0cm}\centering
@@ -624,6 +646,250 @@ relative gain vs adaptive (\%) & 20 & 19.2 & 15.2 to 23.9 & 20 \\
 500 & 71 & 299.6 & 0.0 & 0.0 \\
 999 & 30 & 375.9 & 0.0 & 10.0 \\
 1000 & 6 & 541.8 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\setlength{\tabcolsep}{3pt}\setlength{\LTleft}{-\extralength}\setlength{\LTright}{0pt plus 1fill}\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{L{2.8cm}L{2.0cm}R{1.3cm}L{1.8cm}R{1.4cm}R{1.2cm}R{1.4cm}L{2.2cm}R{1.0cm}R{0.9cm}}
+\caption{Analyses added in revision that change the probabilities used by the learning policy (Text S1). Same design as the main analysis (5 team-days per 1,000 wells, 100 m); difference between the learning policy and each comparator in percentage points, next to the difference in the main analysis; paired \textit{t}-test over blocks, unadjusted.}\label{stab11}\\
+\toprule
+\textbf{Analysis} & \textbf{Survey} & \textbf{Threshold (\textmu{}g/L)} & \textbf{Comparator} & \textbf{Learning, main analysis (\%)} & \textbf{Learning (\%)} & \textbf{Main difference} & \textbf{Difference (95\% CI)} & \textbf{\textit{p}} & \textbf{Blocks} \\
+\midrule
+\endfirsthead
+\multicolumn{10}{l}{\textit{Table \thetable{} (continued)}}\\
+\toprule
+\textbf{Analysis} & \textbf{Survey} & \textbf{Threshold (\textmu{}g/L)} & \textbf{Comparator} & \textbf{Learning, main analysis (\%)} & \textbf{Learning (\%)} & \textbf{Main difference} & \textbf{Difference (95\% CI)} & \textbf{\textit{p}} & \textbf{Blocks} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+joint look-ahead (spatial dependence) & 2000-01 census & 50 & Door-to-door & 10.3 & 10.5 & 4.0 & 4.2 (1.7, 6.7) & 0.004 & 10/10 \\
+ &  & 50 & Static plan & 10.3 & 10.5 & 2.8 & 3.1 (1.2, 4.9) & 0.005 & 9/10 \\
+ &  & 50 & Adaptive & 10.3 & 10.5 & 1.3 & 1.5 (1.0, 2.1) & <0.001 & 10/10 \\
+ &  & 10 & Door-to-door & 8.2 & 8.2 & 3.8 & 3.8 (2.0, 5.6) & <0.001 & 10/10 \\
+ &  & 10 & Static plan & 8.2 & 8.2 & 2.2 & 2.3 (0.7, 3.8) & 0.010 & 8/10 \\
+ &  & 10 & Adaptive & 8.2 & 8.2 & 0.5 & 0.5 (-0.1, 1.2) & 0.075 & 8/10 \\
+separate covariance for deep wells & 2000-01 census & 50 & Door-to-door & 10.3 & 10.5 & 4.0 & 4.2 (1.8, 6.6) & 0.003 & 10/10 \\
+ &  & 50 & Static plan & 10.3 & 10.5 & 2.8 & 3.0 (1.3, 4.8) & 0.004 & 9/10 \\
+ &  & 50 & Adaptive & 10.3 & 10.5 & 1.3 & 1.5 (1.0, 2.1) & <0.001 & 10/10 \\
+ &  & 10 & Door-to-door & 8.2 & 7.7 & 3.8 & 3.3 (1.5, 5.0) & 0.003 & 10/10 \\
+ &  & 10 & Static plan & 8.2 & 7.7 & 2.2 & 1.7 (0.2, 3.3) & 0.028 & 8/10 \\
+ &  & 10 & Adaptive & 8.2 & 7.7 & 0.5 & 0.0 (-0.6, 0.7) & 0.920 & 5/10 \\
+ & 2012-13 upazila survey & 50 & Door-to-door & 15.6 & 15.7 & 8.4 & 8.5 (4.5, 12.6) & <0.001 & 43/52 \\
+ &  & 50 & Static plan & 15.6 & 15.7 & 3.5 & 3.6 (2.0, 5.2) & <0.001 & 40/52 \\
+ &  & 50 & Adaptive & 15.6 & 15.7 & 2.2 & 2.3 (0.8, 3.8) & 0.003 & 41/52 \\
+ &  & 10 & Door-to-door & 10.0 & 10.3 & 4.1 & 4.4 (2.6, 6.2) & <0.001 & 44/52 \\
+ &  & 10 & Static plan & 10.0 & 10.3 & 2.3 & 2.6 (1.5, 3.8) & <0.001 & 42/52 \\
+ &  & 10 & Adaptive & 10.0 & 10.3 & 1.4 & 1.7 (0.9, 2.5) & <0.001 & 41/52 \\
+recalibrated probabilities & 2000-01 census & 50 & Door-to-door & 10.3 & 10.3 & 4.0 & 4.0 (1.7, 6.4) & 0.004 & 10/10 \\
+ &  & 50 & Static plan & 10.3 & 10.3 & 2.8 & 2.9 (1.1, 4.7) & 0.005 & 9/10 \\
+ &  & 50 & Adaptive & 10.3 & 10.3 & 1.3 & 1.4 (0.9, 1.8) & <0.001 & 10/10 \\
+ &  & 10 & Door-to-door & 8.2 & 8.3 & 3.8 & 3.8 (2.1, 5.6) & <0.001 & 10/10 \\
+ &  & 10 & Static plan & 8.2 & 8.3 & 2.2 & 2.3 (0.7, 4.0) & 0.011 & 9/10 \\
+ &  & 10 & Adaptive & 8.2 & 8.3 & 0.5 & 0.6 (-0.1, 1.3) & 0.074 & 8/10 \\
+ & 2012-13 upazila survey & 50 & Door-to-door & 15.6 & 15.9 & 8.4 & 8.7 (4.6, 12.8) & <0.001 & 43/52 \\
+ &  & 50 & Static plan & 15.6 & 15.9 & 3.5 & 3.8 (1.7, 5.8) & <0.001 & 40/52 \\
+ &  & 50 & Adaptive & 15.6 & 15.9 & 2.2 & 2.5 (0.8, 4.2) & 0.004 & 41/52 \\
+ &  & 10 & Door-to-door & 10.0 & 10.0 & 4.1 & 4.1 (2.4, 5.7) & <0.001 & 46/52 \\
+ &  & 10 & Static plan & 10.0 & 10.0 & 2.3 & 2.3 (1.3, 3.3) & <0.001 & 42/52 \\
+ &  & 10 & Adaptive & 10.0 & 10.0 & 1.4 & 1.3 (0.6, 2.1) & 0.001 & 39/52 \\
+kit readings on the laboratory scale & 2000-01 census & 50 & Door-to-door & 10.3 & 10.3 & 4.0 & 4.0 (1.5, 6.4) & 0.005 & 9/10 \\
+ &  & 50 & Static plan & 10.3 & 10.3 & 2.8 & 2.8 (0.8, 4.8) & 0.011 & 9/10 \\
+ &  & 50 & Adaptive & 10.3 & 10.3 & 1.3 & 1.3 (0.8, 1.8) & <0.001 & 10/10 \\
+ &  & 10 & Door-to-door & 8.2 & 8.3 & 3.8 & 3.9 (2.2, 5.5) & <0.001 & 10/10 \\
+ &  & 10 & Static plan & 8.2 & 8.3 & 2.2 & 2.4 (0.8, 3.9) & 0.006 & 9/10 \\
+ &  & 10 & Adaptive & 8.2 & 8.3 & 0.5 & 0.6 (-0.0, 1.3) & 0.053 & 6/10 \\
+ & 2012-13 upazila survey & 50 & Door-to-door & 15.6 & 15.7 & 8.4 & 8.5 (4.4, 12.7) & <0.001 & 41/52 \\
+ &  & 50 & Static plan & 15.6 & 15.7 & 3.5 & 4.1 (2.4, 5.7) & <0.001 & 39/52 \\
+ &  & 50 & Adaptive & 15.6 & 15.7 & 2.2 & 2.3 (0.8, 3.7) & 0.002 & 43/52 \\
+ &  & 10 & Door-to-door & 10.0 & 9.9 & 4.1 & 4.0 (2.3, 5.7) & <0.001 & 46/52 \\
+ &  & 10 & Static plan & 10.0 & 9.9 & 2.3 & 2.5 (1.4, 3.6) & <0.001 & 43/52 \\
+ &  & 10 & Adaptive & 10.0 & 9.9 & 1.4 & 1.5 (0.6, 2.3) & 0.001 & 38/52 \\
+laboratory scale and separate deep-well covariance & 2000-01 census & 50 & Door-to-door & 10.3 & 10.4 & 4.0 & 4.1 (1.8, 6.4) & 0.003 & 10/10 \\
+ &  & 50 & Static plan & 10.3 & 10.4 & 2.8 & 2.9 (1.1, 4.8) & 0.006 & 9/10 \\
+ &  & 50 & Adaptive & 10.3 & 10.4 & 1.3 & 1.4 (0.9, 1.9) & <0.001 & 10/10 \\
+ &  & 10 & Door-to-door & 8.2 & 8.1 & 3.8 & 3.7 (1.9, 5.5) & 0.001 & 10/10 \\
+ &  & 10 & Static plan & 8.2 & 8.1 & 2.2 & 2.2 (0.6, 3.7) & 0.011 & 9/10 \\
+ &  & 10 & Adaptive & 8.2 & 8.1 & 0.5 & 0.4 (-0.1, 0.9) & 0.073 & 7/10 \\
+ & 2012-13 upazila survey & 50 & Door-to-door & 15.6 & 15.8 & 8.4 & 8.6 (4.5, 12.8) & <0.001 & 40/52 \\
+ &  & 50 & Static plan & 15.6 & 15.8 & 3.5 & 4.1 (2.6, 5.7) & <0.001 & 39/52 \\
+ &  & 50 & Adaptive & 15.6 & 15.8 & 2.2 & 2.4 (1.1, 3.6) & <0.001 & 43/52 \\
+ &  & 10 & Door-to-door & 10.0 & 9.9 & 4.1 & 4.0 (2.3, 5.8) & <0.001 & 46/52 \\
+ &  & 10 & Static plan & 10.0 & 9.9 & 2.3 & 2.5 (1.5, 3.5) & <0.001 & 42/52 \\
+ &  & 10 & Adaptive & 10.0 & 9.9 & 1.4 & 1.5 (0.7, 2.3) & <0.001 & 38/52 \\
+\end{longtable}}
+
+\begin{table}[H]
+\caption{Calibration of the probability that a well is safe within campaigns run by the learning policy itself, where the tested wells are chosen adaptively (100 m; split 0). Brier, prior: Brier score of the depth prior on the same wells; calibration error: mean absolute difference between predicted probability and observed share over ten equal-width bins, weighted by the number of predictions.}
+\label{stab12}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\begin{tabular}{L{2.0cm}R{1.3cm}L{2.8cm}L{2.4cm}R{1.5cm}R{1.6cm}R{1.2cm}R{1.0cm}R{1.0cm}R{1.4cm}}
+\toprule
+\textbf{Survey} & \textbf{Threshold (\textmu{}g/L)} & \textbf{Probabilities} & \textbf{Wells} & \textbf{Predictions} & \textbf{Mean predicted safe (\%)} & \textbf{Truly safe (\%)} & \textbf{Brier} & \textbf{Brier, prior} & \textbf{Calibration error} \\
+\midrule
+2000-01 census & 50 & main analysis & chosen by the policy & 9684 & 33.2 & 34.5 & 0.187 & 0.244 & 0.038 \\
+ &  &  & untested, 5\% tested & 18783 & 54.6 & 48.8 & 0.203 & 0.218 & 0.058 \\
+ &  &  & untested, 20\% tested & 15819 & 56.4 & 53.2 & 0.186 & 0.214 & 0.035 \\
+ &  & recalibrated & chosen by the policy & 9744 & 34.2 & 33.3 & 0.181 & 0.241 & 0.009 \\
+ &  &  & untested, 5\% tested & 18783 & 53.8 & 48.8 & 0.202 & 0.217 & 0.059 \\
+ &  &  & untested, 20\% tested & 15819 & 54.8 & 53.0 & 0.185 & 0.214 & 0.032 \\
+ &  & laboratory scale and separate deep-well covariance & chosen by the policy & 9627 & 42.8 & 31.3 & 0.193 & 0.239 & 0.115 \\
+ &  &  & untested, 5\% tested & 18783 & 56.5 & 49.0 & 0.207 & 0.217 & 0.076 \\
+ &  &  & untested, 20\% tested & 15819 & 63.5 & 53.7 & 0.194 & 0.214 & 0.099 \\
+ & 10 & main analysis & chosen by the policy & 9649 & 14.8 & 25.7 & 0.151 & 0.177 & 0.109 \\
+ &  &  & untested, 5\% tested & 18783 & 19.0 & 26.6 & 0.157 & 0.165 & 0.078 \\
+ &  &  & untested, 20\% tested & 15819 & 18.4 & 27.9 & 0.143 & 0.167 & 0.095 \\
+ &  & recalibrated & chosen by the policy & 9706 & 22.4 & 22.1 & 0.132 & 0.160 & 0.038 \\
+ &  &  & untested, 5\% tested & 18783 & 32.5 & 26.8 & 0.153 & 0.165 & 0.072 \\
+ &  &  & untested, 20\% tested & 15819 & 31.2 & 28.5 & 0.141 & 0.170 & 0.055 \\
+ &  & laboratory scale and separate deep-well covariance & chosen by the policy & 9669 & 18.6 & 23.9 & 0.135 & 0.169 & 0.053 \\
+ &  &  & untested, 5\% tested & 18783 & 19.2 & 26.7 & 0.157 & 0.165 & 0.077 \\
+ &  &  & untested, 20\% tested & 15819 & 20.6 & 28.3 & 0.142 & 0.169 & 0.077 \\
+2012-13 upazila survey & 50 & main analysis & chosen by the policy & 47710 & 49.8 & 45.9 & 0.153 & 0.214 & 0.043 \\
+ &  &  & untested, 5\% tested & 133809 & 68.6 & 61.5 & 0.182 & 0.197 & 0.078 \\
+ &  &  & untested, 20\% tested & 88440 & 73.2 & 65.3 & 0.162 & 0.185 & 0.079 \\
+ &  & recalibrated & chosen by the policy & 47920 & 48.1 & 46.7 & 0.150 & 0.215 & 0.027 \\
+ &  &  & untested, 5\% tested & 133809 & 63.3 & 61.4 & 0.177 & 0.197 & 0.027 \\
+ &  &  & untested, 20\% tested & 88440 & 67.7 & 65.2 & 0.156 & 0.184 & 0.025 \\
+ &  & laboratory scale and separate deep-well covariance & chosen by the policy & 47698 & 57.4 & 45.2 & 0.164 & 0.241 & 0.122 \\
+ &  &  & untested, 5\% tested & 133809 & 73.6 & 61.5 & 0.192 & 0.205 & 0.121 \\
+ &  &  & untested, 20\% tested & 88440 & 77.6 & 65.5 & 0.172 & 0.190 & 0.122 \\
+ & 10 & main analysis & chosen by the policy & 48435 & 32.1 & 33.7 & 0.123 & 0.175 & 0.020 \\
+ &  &  & untested, 5\% tested & 133809 & 44.0 & 42.7 & 0.167 & 0.190 & 0.030 \\
+ &  &  & untested, 20\% tested & 88440 & 46.7 & 46.4 & 0.150 & 0.187 & 0.020 \\
+ &  & recalibrated & chosen by the policy & 48468 & 32.7 & 33.5 & 0.121 & 0.174 & 0.020 \\
+ &  &  & untested, 5\% tested & 133809 & 44.4 & 42.8 & 0.166 & 0.190 & 0.032 \\
+ &  &  & untested, 20\% tested & 88440 & 47.3 & 46.5 & 0.154 & 0.187 & 0.017 \\
+ &  & laboratory scale and separate deep-well covariance & chosen by the policy & 48503 & 35.0 & 33.5 & 0.120 & 0.178 & 0.023 \\
+ &  &  & untested, 5\% tested & 133809 & 45.4 & 42.8 & 0.166 & 0.190 & 0.033 \\
+ &  &  & untested, 20\% tested & 88440 & 49.0 & 46.5 & 0.155 & 0.186 & 0.026 \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\setlength{\tabcolsep}{3pt}\setlength{\LTleft}{-\extralength}\setlength{\LTright}{0pt plus 1fill}\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{L{2.4cm}L{3.0cm}R{1.8cm}R{1.6cm}R{1.4cm}R{2.0cm}L{3.0cm}R{1.0cm}}
+\caption{Longer campaigns: exposed households protected (\%) by the local share of safe wells (tertiles as in Table S3), for door-to-door testing, the learning policy, and the learning policy for 20 team-days per 1,000 wells followed by door-to-door testing (50 \textmu{}g/L, 100 m; 2 splits; 4 runs per split in the census and 2 in the upazila survey). Door-to-door testing has tested every well by 60 team-days. Blocks without exposed households in a third are left out of that row.}\label{stab13}\\
+\toprule
+\textbf{Survey} & \textbf{Households} & \textbf{Team-days per 1,000 wells} & \textbf{Door-to-door (\%)} & \textbf{Learning (\%)} & \textbf{Learning, then door to door (\%)} & \textbf{Learning minus door-to-door (95\% CI)} & \textbf{Blocks} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\textit{Table \thetable{} (continued)}}\\
+\toprule
+\textbf{Survey} & \textbf{Households} & \textbf{Team-days per 1,000 wells} & \textbf{Door-to-door (\%)} & \textbf{Learning (\%)} & \textbf{Learning, then door to door (\%)} & \textbf{Learning minus door-to-door (95\% CI)} & \textbf{Blocks} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+2000-01 census & all exposed & 5 & 5.9 & 10.5 & 10.5 & 4.6 (1.4, 7.8) & 10 \\
+ &  & 10 & 12.1 & 21.5 & 21.5 & 9.4 (3.8, 14.9) & 10 \\
+ &  & 20 & 26.3 & 40.1 & 40.1 & 13.7 (6.9, 20.5) & 10 \\
+ &  & 30 & 38.9 & 54.4 & 48.7 & 15.5 (9.1, 21.9) & 10 \\
+ &  & 40 & 52.1 & 64.3 & 57.7 & 12.3 (7.2, 17.3) & 10 \\
+ &  & 50 & 65.5 & 71.0 & 65.7 & 5.5 (4.3, 6.7) & 10 \\
+ &  & 60 & 75.0 & 74.5 & 74.9 & -0.4 (-0.7, -0.2) & 10 \\
+ & third with fewest safe wells & 5 & 5.2 & 11.8 & 11.8 & 6.6 (0.8, 12.4) & 10 \\
+ &  & 10 & 10.4 & 23.6 & 23.6 & 13.2 (3.5, 22.9) & 10 \\
+ &  & 20 & 21.5 & 39.4 & 39.4 & 17.9 (8.0, 27.7) & 10 \\
+ &  & 30 & 29.5 & 49.6 & 44.0 & 20.2 (10.9, 29.5) & 10 \\
+ &  & 40 & 40.8 & 55.9 & 50.1 & 15.1 (5.9, 24.2) & 10 \\
+ &  & 50 & 53.7 & 59.9 & 54.7 & 6.1 (2.4, 9.9) & 10 \\
+ &  & 60 & 63.0 & 62.6 & 62.9 & -0.4 (-0.7, -0.0) & 10 \\
+ & third with most safe wells & 5 & 9.4 & 5.5 & 5.5 & -3.9 (-11.3, 3.6) & 10 \\
+ &  & 10 & 14.3 & 9.0 & 9.0 & -5.3 (-14.0, 3.4) & 10 \\
+ &  & 20 & 29.8 & 18.6 & 18.6 & -11.1 (-25.6, 3.3) & 10 \\
+ &  & 30 & 47.8 & 37.1 & 38.0 & -10.7 (-23.2, 1.8) & 10 \\
+ &  & 40 & 63.4 & 60.7 & 55.8 & -2.8 (-9.8, 4.3) & 10 \\
+ &  & 50 & 75.2 & 77.4 & 74.8 & 2.2 (-2.4, 6.8) & 10 \\
+ &  & 60 & 88.9 & 86.4 & 88.9 & -2.5 (-5.2, 0.2) & 10 \\
+2012-13 upazila survey & all exposed & 5 & 6.7 & 15.6 & 15.6 & 8.9 (4.6, 13.2) & 51 \\
+ &  & 10 & 14.0 & 28.9 & 28.9 & 14.9 (9.8, 20.0) & 51 \\
+ &  & 20 & 27.8 & 48.4 & 48.4 & 20.5 (15.2, 25.9) & 51 \\
+ &  & 30 & 41.9 & 63.2 & 58.7 & 21.3 (16.7, 25.9) & 51 \\
+ &  & 40 & 55.7 & 74.2 & 67.3 & 18.5 (14.4, 22.6) & 51 \\
+ &  & 50 & 71.4 & 81.2 & 75.7 & 9.8 (6.7, 12.9) & 51 \\
+ &  & 60 & 84.7 & 84.3 & 84.5 & -0.4 (-0.7, -0.1) & 51 \\
+ & third with fewest safe wells & 5 & 5.9 & 18.0 & 18.0 & 12.1 (7.2, 16.9) & 51 \\
+ &  & 10 & 12.5 & 33.1 & 33.1 & 20.6 (15.3, 25.9) & 51 \\
+ &  & 20 & 24.8 & 55.3 & 55.3 & 30.6 (24.9, 36.2) & 51 \\
+ &  & 30 & 37.2 & 68.3 & 63.2 & 31.1 (25.8, 36.5) & 51 \\
+ &  & 40 & 49.9 & 74.4 & 68.3 & 24.5 (19.6, 29.4) & 51 \\
+ &  & 50 & 66.2 & 77.7 & 73.3 & 11.6 (8.0, 15.1) & 51 \\
+ &  & 60 & 79.1 & 78.8 & 78.9 & -0.3 (-0.6, 0.1) & 51 \\
+ & third with most safe wells & 5 & 7.7 & 3.2 & 3.2 & -4.5 (-6.8, -2.3) & 43 \\
+ &  & 10 & 14.1 & 7.3 & 7.3 & -6.8 (-10.9, -2.7) & 43 \\
+ &  & 20 & 31.0 & 16.5 & 16.5 & -14.4 (-20.5, -8.4) & 43 \\
+ &  & 30 & 45.3 & 30.4 & 30.3 & -15.0 (-20.8, -9.2) & 43 \\
+ &  & 40 & 61.6 & 54.1 & 51.5 & -7.4 (-13.8, -1.1) & 43 \\
+ &  & 50 & 77.1 & 76.2 & 73.0 & -1.0 (-5.2, 3.2) & 43 \\
+ &  & 60 & 90.5 & 89.6 & 90.4 & -0.9 (-1.3, -0.4) & 43 \\
+\end{longtable}}
+
+\begin{table}[H]
+\caption{Break-even analysis at the primary effort (50 \textmu{}g/L, 100 m). Extra cost per team-day at which the learning policy still costs no more per person protected than the comparator, with a shared field cost of US\$28.80 per team-day, and the number of team-days after which a fixed extra cost (software, phones, training) is recovered if there is no extra daily cost.}
+\label{stab14}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\begin{tabular}{L{3.2cm}L{1.8cm}R{1.4cm}R{3.2cm}R{2.4cm}R{1.6cm}R{1.6cm}R{1.6cm}}
+\toprule
+\textbf{Setting} & \textbf{Comparator} & \textbf{Relative gain (\%)} & \textbf{Break-even extra cost per team-day (US\$, 95\% CI)} & \textbf{Same, if a team-day costs twice as much (US\$)} & \textbf{Team-days to recover US\$5,000} & \textbf{Team-days to recover US\$20,000} & \textbf{Team-days to recover US\$50,000} \\
+\midrule
+2000-01 census & Door-to-door & 61 & 17.6 (11.0, 24.8) & 35.2 & 284 & 1135 & 2838 \\
+ & Static plan & 41 & 11.9 (5.6, 19.7) & 23.8 & 421 & 1684 & 4210 \\
+2012-13 upazila survey & Door-to-door & 53 & 15.3 (10.0, 22.2) & 30.5 & 328 & 1311 & 3278 \\
+ & Static plan & 33 & 9.6 (6.2, 13.7) & 19.3 & 518 & 2074 & 5184 \\
+Census, field realism & Door-to-door & 36 & 10.4 (2.4, 25.5) & 20.9 & 479 & 1917 & 4792 \\
+ & Static plan & 20 & 5.6 (-0.1, 15.5) & 11.3 & 886 & 3545 & 8862 \\
+Census, about 12 tests per day & Door-to-door & 79 & 22.7 (13.3, 37.3) & 45.4 & 220 & 882 & 2205 \\
+ & Static plan & 28 & 8.1 (1.0, 19.9) & 16.1 & 619 & 2477 & 6192 \\
+2012-13, about 12 tests per day & Door-to-door & 46 & 13.3 (7.4, 21.1) & 26.5 & 377 & 1508 & 3770 \\
+ & Static plan & 28 & 8.2 (4.4, 12.5) & 16.3 & 612 & 2447 & 6117 \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\caption{Conditions under which the learning policy gains most: correlation over the 52 upazila blocks between the gain (percentage points, primary effort, 50 \textmu{}g/L, 100 m) and features of the block, and mean gain in thirds of the blocks. Clustering: observed minus expected share of neighbours within 100 m with the same status. Exploratory; \textit{p} unadjusted.}
+\label{stab15}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\begin{tabular}{L{4.4cm}L{3.0cm}L{1.8cm}R{1.6cm}R{1.0cm}R{1.6cm}R{1.4cm}R{1.4cm}}
+\toprule
+\textbf{Feature of the block} & \textbf{Median (range)} & \textbf{Gain over} & \textbf{Spearman correlation} & \textbf{\textit{p}} & \textbf{Mean gain, lowest third} & \textbf{Middle third} & \textbf{Highest third} \\
+\midrule
+share of wells safe & 0.50 (0.09 to 1.00) & Door-to-door & 0.57 & <0.001 & 0.9 & 3.6 & 21.0 \\
+ &  & Static plan & 0.26 & 0.063 & 0.9 & 3.7 & 6.0 \\
+median number of wells within 100 m & 29 (15 to 51) & Door-to-door & 0.02 & 0.901 & 7.5 & 8.8 & 8.9 \\
+ &  & Static plan & -0.06 & 0.685 & 4.3 & 4.4 & 1.7 \\
+share of deep wells & 0.12 (0.01 to 1.00) & Door-to-door & 0.47 & <0.001 & 2.8 & 2.1 & 20.5 \\
+ &  & Static plan & 0.27 & 0.051 & 1.6 & 2.3 & 6.5 \\
+clustering of safe and unsafe wells & 0.11 (-0.00 to 0.27) & Door-to-door & -0.14 & 0.335 & 17.1 & 3.5 & 4.1 \\
+ &  & Static plan & 0.14 & 0.335 & 4.6 & 1.9 & 3.9 \\
+share of unsafe wells with no safe well within 100 m & 0.08 (0.00 to 0.69) & Door-to-door & -0.37 & 0.008 & 16.3 & 5.4 & 3.0 \\
+ &  & Static plan & -0.23 & 0.108 & 6.4 & 2.1 & 1.7 \\
+number of wells & 886 (151 to 2639) & Door-to-door & 0.20 & 0.151 & 8.9 & 12.1 & 4.1 \\
+ &  & Static plan & 0.33 & 0.019 & 2.4 & 4.5 & 3.6 \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\caption{Time for one complete step of the learning policy (model update, prediction for all untested wells and choice of the next well) on a smartphone in airplane mode (Samsung Galaxy S23 Ultra, Android 16) in the largest block of each survey. Two earlier runs on the same phone gave medians of 0.7 and 2.1 ms, a longest step of 11.1 ms and the same wells.}
+\label{stab16}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{adjustwidth}{-\extralength}{0cm}\centering
+\begin{tabular}{L{3.4cm}R{1.2cm}R{1.2cm}R{1.8cm}R{1.8cm}R{1.4cm}R{1.4cm}R{1.8cm}R{2.6cm}}
+\toprule
+\textbf{Block} & \textbf{Wells} & \textbf{Tests} & \textbf{Median time per step (ms)} & \textbf{95th percentile (ms)} & \textbf{Longest (ms)} & \textbf{Set-up (ms)} & \textbf{Model memory (MB)} & \textbf{Same wells chosen as in the simulator} \\
+\midrule
+2000-01 census & 1203 & 328 & 0.6 & 0.9 & 1.7 & 8 & 3.2 & 328/328 \\
+2012-13 upazila survey & 2639 & 325 & 2.1 & 2.4 & 4.4 & 24 & 6.9 & 325/325 \\
 \bottomrule
 \end{tabular}
 \end{adjustwidth}

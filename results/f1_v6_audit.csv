@@ -3642,6 +3642,1137 @@ Table S10 kit 1000: pairs,6,6.0,OK
 Table S10 kit 1000: median,541.8,541.76,OK
 Table S10 kit 1000: safe 10,0.0,0.0,OK
 Table S10 kit 1000: safe 50,0.0,0.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: main level,10.3,10.288876,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: main difference,4.0,4.01687,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: Learning (%),10.5,10.495386,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: difference,4.2,4.223381,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: CI low,1.7,1.736137,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: CI high,6.7,6.710624,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: *p*,0.004,0.003959,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Door-to-door: blocks,10,10.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: main level,10.3,10.288876,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: main difference,2.8,2.848659,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: Learning (%),10.5,10.495386,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: difference,3.1,3.055169,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: CI low,1.2,1.211934,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: CI high,4.9,4.898404,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: *p*,0.005,0.004558,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: blocks positive,9,9.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Static plan: blocks,10,10.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: main level,10.3,10.288876,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: main difference,1.3,1.331627,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: Learning (%),10.5,10.495386,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: difference,1.5,1.538138,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: CI low,1.0,0.972176,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: CI high,2.1,2.104099,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: *p*,<0.001,0.000169,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: blocks positive,10,10.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 50 | Adaptive: blocks,10,10.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: main level,8.2,8.170977,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: main difference,3.8,3.753586,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: Learning (%),8.2,8.185637,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: difference,3.8,3.768247,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: CI low,2.0,1.985881,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: CI high,5.6,5.550614,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: *p*,<0.001,0.000998,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Door-to-door: blocks,10,10.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: main level,8.2,8.170977,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: main difference,2.2,2.245645,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: Learning (%),8.2,8.185637,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: difference,2.3,2.260305,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: CI low,0.7,0.675888,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: CI high,3.8,3.844723,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: *p*,0.010,0.01037,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: blocks positive,8,8.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Static plan: blocks,10,10.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: main level,8.2,8.170977,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: main difference,0.5,0.530129,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: Learning (%),8.2,8.185637,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: difference,0.5,0.544789,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: CI low,-0.1,-0.066567,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: CI high,1.2,1.156146,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: *p*,0.075,0.074621,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: blocks positive,8,8.0,OK
+Table S11 joint look-ahead (spatial dependence) | 2000-01 census | 10 | Adaptive: blocks,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: main level,10.3,10.288876,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: main difference,4.0,4.01687,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: Learning (%),10.5,10.487554,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: difference,4.2,4.215548,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: CI low,1.8,1.794943,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: CI high,6.6,6.636152,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: *p*,0.003,0.003408,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Door-to-door: blocks,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: main level,10.3,10.288876,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: main difference,2.8,2.848659,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: Learning (%),10.5,10.487554,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: difference,3.0,3.047336,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: CI low,1.3,1.267476,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: CI high,4.8,4.827197,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: *p*,0.004,0.003771,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: blocks positive,9,9.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Static plan: blocks,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: main level,10.3,10.288876,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: main difference,1.3,1.331627,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: Learning (%),10.5,10.487554,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: difference,1.5,1.530305,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: CI low,1.0,0.957614,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: CI high,2.1,2.102996,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: *p*,<0.001,0.000192,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: blocks positive,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 50 | Adaptive: blocks,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: main level,8.2,8.170977,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: main difference,3.8,3.753586,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: Learning (%),7.7,7.671255,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: difference,3.3,3.253864,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: CI low,1.5,1.469718,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: CI high,5.0,5.038011,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: *p*,0.003,0.002576,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Door-to-door: blocks,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: main level,8.2,8.170977,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: main difference,2.2,2.245645,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: Learning (%),7.7,7.671255,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: difference,1.7,1.745922,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: CI low,0.2,0.237902,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: CI high,3.3,3.253943,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: *p*,0.028,0.027855,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: blocks positive,8,8.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Static plan: blocks,10,10.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: main level,8.2,8.170977,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: main difference,0.5,0.530129,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: Learning (%),7.7,7.671255,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: difference,0.0,0.030406,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: CI low,-0.6,-0.635805,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: CI high,0.7,0.696618,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: *p*,0.920,0.920031,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: blocks positive,5,5.0,OK
+Table S11 separate covariance for deep wells | 2000-01 census | 10 | Adaptive: blocks,10,10.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: main level,15.6,15.567988,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: main difference,8.4,8.378976,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: Learning (%),15.7,15.696171,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: difference,8.5,8.507159,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: CI low,4.5,4.464273,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: CI high,12.6,12.550045,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: *p*,<0.001,9.9e-05,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: blocks positive,43,43.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Door-to-door: blocks,52,52.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: main level,15.6,15.567988,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: main difference,3.5,3.470483,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: Learning (%),15.7,15.696171,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: difference,3.6,3.598666,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: CI low,2.0,2.028657,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: CI high,5.2,5.168675,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: *p*,<0.001,2.8e-05,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: blocks positive,40,40.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Static plan: blocks,52,52.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: main level,15.6,15.567988,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: main difference,2.2,2.178405,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: Learning (%),15.7,15.696171,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: difference,2.3,2.306588,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: CI low,0.8,0.820133,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: CI high,3.8,3.793043,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: *p*,0.003,0.003015,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: blocks positive,41,41.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 50 | Adaptive: blocks,52,52.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: main level,10.0,9.971997,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: main difference,4.1,4.098157,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: Learning (%),10.3,10.285996,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: difference,4.4,4.412156,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: CI low,2.6,2.599711,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: CI high,6.2,6.224601,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: *p*,<0.001,1.1e-05,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: blocks positive,44,44.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Door-to-door: blocks,52,52.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: main level,10.0,9.971997,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: main difference,2.3,2.312344,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: Learning (%),10.3,10.285996,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: difference,2.6,2.626343,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: CI low,1.5,1.468906,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: CI high,3.8,3.78378,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: *p*,<0.001,3.3e-05,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: blocks positive,42,42.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Static plan: blocks,52,52.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: main level,10.0,9.971997,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: main difference,1.4,1.356687,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: Learning (%),10.3,10.285996,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: difference,1.7,1.670686,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: CI low,0.9,0.870328,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: CI high,2.5,2.471044,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: *p*,<0.001,0.000111,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: blocks positive,41,41.0,OK
+Table S11 separate covariance for deep wells | 2012-13 upazila survey | 10 | Adaptive: blocks,52,52.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: main level,10.3,10.288876,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: main difference,4.0,4.01687,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: Learning (%),10.3,10.32013,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: difference,4.0,4.048124,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: CI low,1.7,1.699419,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: CI high,6.4,6.396828,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: *p*,0.004,0.003625,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Door-to-door: blocks,10,10.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: main level,10.3,10.288876,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: main difference,2.8,2.848659,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: Learning (%),10.3,10.32013,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: difference,2.9,2.879912,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: CI low,1.1,1.088769,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: CI high,4.7,4.671056,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: *p*,0.005,0.005424,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: blocks positive,9,9.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Static plan: blocks,10,10.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: main level,10.3,10.288876,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: main difference,1.3,1.331627,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: Learning (%),10.3,10.32013,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: difference,1.4,1.362881,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: CI low,0.9,0.879175,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: CI high,1.8,1.846587,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: *p*,<0.001,0.000129,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: blocks positive,10,10.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 50 | Adaptive: blocks,10,10.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: main level,8.2,8.170977,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: main difference,3.8,3.753586,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: Learning (%),8.3,8.26677,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: difference,3.8,3.84938,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: CI low,2.1,2.062211,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: CI high,5.6,5.636548,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: *p*,<0.001,0.000881,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Door-to-door: blocks,10,10.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: main level,8.2,8.170977,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: main difference,2.2,2.245645,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: Learning (%),8.3,8.26677,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: difference,2.3,2.341438,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: CI low,0.7,0.689626,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: CI high,4.0,3.99325,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: *p*,0.011,0.010717,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: blocks positive,9,9.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Static plan: blocks,10,10.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: main level,8.2,8.170977,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: main difference,0.5,0.530129,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: Learning (%),8.3,8.26677,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: difference,0.6,0.625922,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: CI low,-0.1,-0.073772,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: CI high,1.3,1.325615,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: *p*,0.074,0.073687,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: blocks positive,8,8.0,OK
+Table S11 recalibrated probabilities | 2000-01 census | 10 | Adaptive: blocks,10,10.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: main level,15.6,15.567988,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: main difference,8.4,8.378976,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: Learning (%),15.9,15.884739,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: difference,8.7,8.695727,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: CI low,4.6,4.622944,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: CI high,12.8,12.768511,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: *p*,<0.001,8.1e-05,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: blocks positive,43,43.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Door-to-door: blocks,52,52.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: main level,15.6,15.567988,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: main difference,3.5,3.470483,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: Learning (%),15.9,15.884739,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: difference,3.8,3.787234,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: CI low,1.7,1.735963,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: CI high,5.8,5.838505,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: *p*,<0.001,0.000518,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: blocks positive,40,40.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Static plan: blocks,52,52.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: main level,15.6,15.567988,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: main difference,2.2,2.178405,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: Learning (%),15.9,15.884739,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: difference,2.5,2.495157,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: CI low,0.8,0.822272,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: CI high,4.2,4.168041,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: *p*,0.004,0.004235,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: blocks positive,41,41.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 50 | Adaptive: blocks,52,52.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: main level,10.0,9.971997,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: main difference,4.1,4.098157,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: Learning (%),10.0,9.960357,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: difference,4.1,4.086516,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: CI low,2.4,2.423247,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: CI high,5.7,5.749786,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: *p*,<0.001,9e-06,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: blocks positive,46,46.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Door-to-door: blocks,52,52.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: main level,10.0,9.971997,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: main difference,2.3,2.312344,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: Learning (%),10.0,9.960357,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: difference,2.3,2.300703,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: CI low,1.3,1.275847,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: CI high,3.3,3.325559,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: *p*,<0.001,3.9e-05,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: blocks positive,42,42.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Static plan: blocks,52,52.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: main level,10.0,9.971997,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: main difference,1.4,1.356687,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: Learning (%),10.0,9.960357,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: difference,1.3,1.345046,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: CI low,0.6,0.555333,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: CI high,2.1,2.13476,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: *p*,0.001,0.001243,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: blocks positive,39,39.0,OK
+Table S11 recalibrated probabilities | 2012-13 upazila survey | 10 | Adaptive: blocks,52,52.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: main level,10.3,10.288876,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: main difference,4.0,4.01687,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: Learning (%),10.3,10.254465,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: difference,4.0,3.982459,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: CI low,1.5,1.549406,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: CI high,6.4,6.415511,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: *p*,0.005,0.0049,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: blocks positive,9,9.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Door-to-door: blocks,10,10.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: main level,10.3,10.288876,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: main difference,2.8,2.848659,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: Learning (%),10.3,10.254465,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: difference,2.8,2.814247,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: CI low,0.8,0.803575,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: CI high,4.8,4.82492,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: *p*,0.011,0.011435,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: blocks positive,9,9.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Static plan: blocks,10,10.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: main level,10.3,10.288876,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: main difference,1.3,1.331627,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: Learning (%),10.3,10.254465,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: difference,1.3,1.297216,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: CI low,0.8,0.810818,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: CI high,1.8,1.783614,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: *p*,<0.001,0.000194,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: blocks positive,10,10.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 50 | Adaptive: blocks,10,10.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: main level,8.2,8.170977,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: main difference,3.8,3.753586,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: Learning (%),8.3,8.2841,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: difference,3.9,3.86671,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: CI low,2.2,2.1867,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: CI high,5.5,5.54672,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: *p*,<0.001,0.000559,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Door-to-door: blocks,10,10.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: main level,8.2,8.170977,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: main difference,2.2,2.245645,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: Learning (%),8.3,8.2841,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: difference,2.4,2.358768,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: CI low,0.8,0.84922,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: CI high,3.9,3.868315,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: *p*,0.006,0.006366,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: blocks positive,9,9.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Static plan: blocks,10,10.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: main level,8.2,8.170977,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: main difference,0.5,0.530129,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: Learning (%),8.3,8.2841,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: difference,0.6,0.643252,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: CI low,-0.0,-0.010863,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: CI high,1.3,1.297367,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: *p*,0.053,0.053164,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: blocks positive,6,6.0,OK
+Table S11 kit readings on the laboratory scale | 2000-01 census | 10 | Adaptive: blocks,10,10.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: main level,15.6,15.567988,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: main difference,8.4,8.378976,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: Learning (%),15.7,15.72482,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: difference,8.5,8.535808,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: CI low,4.4,4.380031,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: CI high,12.7,12.691585,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: *p*,<0.001,0.000138,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: blocks positive,41,41.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Door-to-door: blocks,52,52.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: main level,15.6,15.567988,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: main difference,3.5,3.470483,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: Learning (%),15.7,15.72482,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: difference,4.1,4.0562,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: CI low,2.4,2.391568,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: CI high,5.7,5.720831,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: *p*,<0.001,1e-05,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: blocks positive,39,39.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Static plan: blocks,52,52.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: main level,15.6,15.567988,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: main difference,2.2,2.178405,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: Learning (%),15.7,15.72482,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: difference,2.3,2.286484,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: CI low,0.8,0.849729,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: CI high,3.7,3.723239,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: *p*,0.002,0.0024,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: blocks positive,43,43.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 50 | Adaptive: blocks,52,52.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: main level,10.0,9.971997,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: main difference,4.1,4.098157,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: Learning (%),9.9,9.872289,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: difference,4.0,3.998448,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: CI low,2.3,2.283519,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: CI high,5.7,5.713378,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: *p*,<0.001,2.1e-05,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: blocks positive,46,46.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Door-to-door: blocks,52,52.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: main level,10.0,9.971997,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: main difference,2.3,2.312344,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: Learning (%),9.9,9.872289,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: difference,2.5,2.498986,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: CI low,1.4,1.434555,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: CI high,3.6,3.563417,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: *p*,<0.001,1.9e-05,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: blocks positive,43,43.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Static plan: blocks,52,52.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: main level,10.0,9.971997,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: main difference,1.4,1.356687,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: Learning (%),9.9,9.872289,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: difference,1.5,1.45239,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: CI low,0.6,0.616231,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: CI high,2.3,2.28855,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: *p*,0.001,0.001014,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: blocks positive,38,38.0,OK
+Table S11 kit readings on the laboratory scale | 2012-13 upazila survey | 10 | Adaptive: blocks,52,52.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: main level,10.3,10.288876,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: main difference,4.0,4.01687,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: Learning (%),10.4,10.387937,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: difference,4.1,4.115931,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: CI low,1.8,1.829713,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: CI high,6.4,6.40215,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: *p*,0.003,0.002789,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Door-to-door: blocks,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: main level,10.3,10.288876,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: main difference,2.8,2.848659,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: Learning (%),10.4,10.387937,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: difference,2.9,2.94772,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: CI low,1.1,1.081447,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: CI high,4.8,4.813993,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: *p*,0.006,0.005996,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: blocks positive,9,9.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Static plan: blocks,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: main level,10.3,10.288876,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: main difference,1.3,1.331627,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: Learning (%),10.4,10.387937,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: difference,1.4,1.430688,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: CI low,0.9,0.924671,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: CI high,1.9,1.936706,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: *p*,<0.001,0.000126,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: blocks positive,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 50 | Adaptive: blocks,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: main level,8.2,8.170977,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: main difference,3.8,3.753586,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: Learning (%),8.1,8.089123,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: difference,3.7,3.671733,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: CI low,1.9,1.885698,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: CI high,5.5,5.457767,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: *p*,0.001,0.001201,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: blocks positive,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Door-to-door: blocks,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: main level,8.2,8.170977,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: main difference,2.2,2.245645,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: Learning (%),8.1,8.089123,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: difference,2.2,2.163791,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: CI low,0.6,0.628649,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: CI high,3.7,3.698933,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: *p*,0.011,0.011033,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: blocks positive,9,9.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Static plan: blocks,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: main level,8.2,8.170977,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: main difference,0.5,0.530129,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: Learning (%),8.1,8.089123,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: difference,0.4,0.448275,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: CI low,-0.1,-0.051775,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: CI high,0.9,0.948325,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: *p*,0.073,0.073178,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: blocks positive,7,7.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2000-01 census | 10 | Adaptive: blocks,10,10.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: main level,15.6,15.567988,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: main difference,8.4,8.378976,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: Learning (%),15.8,15.80785,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: difference,8.6,8.618838,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: CI low,4.5,4.450674,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: CI high,12.8,12.787001,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: *p*,<0.001,0.000126,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: blocks positive,40,40.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Door-to-door: blocks,52,52.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: main level,15.6,15.567988,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: main difference,3.5,3.470483,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: Learning (%),15.8,15.80785,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: difference,4.1,4.13923,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: CI low,2.6,2.623325,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: CI high,5.7,5.655134,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: *p*,<0.001,1e-06,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: blocks positive,39,39.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Static plan: blocks,52,52.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: main level,15.6,15.567988,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: main difference,2.2,2.178405,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: Learning (%),15.8,15.80785,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: difference,2.4,2.369514,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: CI low,1.1,1.122123,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: CI high,3.6,3.616905,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: *p*,<0.001,0.000371,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: blocks positive,43,43.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 50 | Adaptive: blocks,52,52.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: main level,10.0,9.971997,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: main difference,4.1,4.098157,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: Learning (%),9.9,9.915674,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: difference,4.0,4.041834,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: CI low,2.3,2.322267,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: CI high,5.8,5.7614,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: *p*,<0.001,1.9e-05,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: blocks positive,46,46.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Door-to-door: blocks,52,52.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: main level,10.0,9.971997,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: main difference,2.3,2.312344,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: Learning (%),9.9,9.915674,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: difference,2.5,2.542372,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: CI low,1.5,1.542932,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: CI high,3.5,3.541812,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: *p*,<0.001,5e-06,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: blocks positive,42,42.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Static plan: blocks,52,52.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: main level,10.0,9.971997,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: main difference,1.4,1.356687,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: Learning (%),9.9,9.915674,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: difference,1.5,1.495775,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: CI low,0.7,0.736267,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: CI high,2.3,2.255283,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: *p*,<0.001,0.000238,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: blocks positive,38,38.0,OK
+Table S11 laboratory scale and separate deep-well covariance | 2012-13 upazila survey | 10 | Adaptive: blocks,52,52.0,OK
+Table S11: analyses shown,9,9.0,OK
+Table S12 2000-01 census 50 main analysis chosen by the policy: Predictions,9684,9684.0,OK
+Table S12 2000-01 census 50 main analysis chosen by the policy: Mean predicted safe (%),33.2,33.168212,OK
+Table S12 2000-01 census 50 main analysis chosen by the policy: Truly safe (%),34.5,34.469228,OK
+Table S12 2000-01 census 50 main analysis chosen by the policy: Brier,0.187,0.187314,OK
+"Table S12 2000-01 census 50 main analysis chosen by the policy: Brier, prior",0.244,0.24393,OK
+Table S12 2000-01 census 50 main analysis chosen by the policy: Calibration error,0.038,0.037974,OK
+"Table S12 2000-01 census 50 main analysis untested, 5% tested: Predictions",18783,18783.0,OK
+"Table S12 2000-01 census 50 main analysis untested, 5% tested: Mean predicted safe (%)",54.6,54.63123,OK
+"Table S12 2000-01 census 50 main analysis untested, 5% tested: Truly safe (%)",48.8,48.847362,OK
+"Table S12 2000-01 census 50 main analysis untested, 5% tested: Brier",0.203,0.202682,OK
+"Table S12 2000-01 census 50 main analysis untested, 5% tested: Brier, prior",0.218,0.218105,OK
+"Table S12 2000-01 census 50 main analysis untested, 5% tested: Calibration error",0.058,0.057839,OK
+"Table S12 2000-01 census 50 main analysis untested, 20% tested: Predictions",15819,15819.0,OK
+"Table S12 2000-01 census 50 main analysis untested, 20% tested: Mean predicted safe (%)",56.4,56.438426,OK
+"Table S12 2000-01 census 50 main analysis untested, 20% tested: Truly safe (%)",53.2,53.151274,OK
+"Table S12 2000-01 census 50 main analysis untested, 20% tested: Brier",0.186,0.186235,OK
+"Table S12 2000-01 census 50 main analysis untested, 20% tested: Brier, prior",0.214,0.213578,OK
+"Table S12 2000-01 census 50 main analysis untested, 20% tested: Calibration error",0.035,0.035017,OK
+Table S12 2000-01 census 50 recalibrated chosen by the policy: Predictions,9744,9744.0,OK
+Table S12 2000-01 census 50 recalibrated chosen by the policy: Mean predicted safe (%),34.2,34.154578,OK
+Table S12 2000-01 census 50 recalibrated chosen by the policy: Truly safe (%),33.3,33.333333,OK
+Table S12 2000-01 census 50 recalibrated chosen by the policy: Brier,0.181,0.18128,OK
+"Table S12 2000-01 census 50 recalibrated chosen by the policy: Brier, prior",0.241,0.241134,OK
+Table S12 2000-01 census 50 recalibrated chosen by the policy: Calibration error,0.009,0.009452,OK
+"Table S12 2000-01 census 50 recalibrated untested, 5% tested: Predictions",18783,18783.0,OK
+"Table S12 2000-01 census 50 recalibrated untested, 5% tested: Mean predicted safe (%)",53.8,53.791068,OK
+"Table S12 2000-01 census 50 recalibrated untested, 5% tested: Truly safe (%)",48.8,48.826066,OK
+"Table S12 2000-01 census 50 recalibrated untested, 5% tested: Brier",0.202,0.202231,OK
+"Table S12 2000-01 census 50 recalibrated untested, 5% tested: Brier, prior",0.217,0.217415,OK
+"Table S12 2000-01 census 50 recalibrated untested, 5% tested: Calibration error",0.059,0.059328,OK
+"Table S12 2000-01 census 50 recalibrated untested, 20% tested: Predictions",15819,15819.0,OK
+"Table S12 2000-01 census 50 recalibrated untested, 20% tested: Mean predicted safe (%)",54.8,54.808326,OK
+"Table S12 2000-01 census 50 recalibrated untested, 20% tested: Truly safe (%)",53.0,52.961628,OK
+"Table S12 2000-01 census 50 recalibrated untested, 20% tested: Brier",0.185,0.185028,OK
+"Table S12 2000-01 census 50 recalibrated untested, 20% tested: Brier, prior",0.214,0.213611,OK
+"Table S12 2000-01 census 50 recalibrated untested, 20% tested: Calibration error",0.032,0.031711,OK
+Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance chosen by the policy: Predictions,9627,9627.0,OK
+Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance chosen by the policy: Mean predicted safe (%),42.8,42.759948,OK
+Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance chosen by the policy: Truly safe (%),31.3,31.297393,OK
+Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance chosen by the policy: Brier,0.193,0.192501,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance chosen by the policy: Brier, prior",0.239,0.238879,OK
+Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance chosen by the policy: Calibration error,0.115,0.114626,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 5% tested: Predictions",18783,18783.0,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 5% tested: Mean predicted safe (%)",56.5,56.530378,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 5% tested: Truly safe (%)",49.0,48.959165,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 5% tested: Brier",0.207,0.206542,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 5% tested: Brier, prior",0.217,0.217416,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 5% tested: Calibration error",0.076,0.075712,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 20% tested: Predictions",15819,15819.0,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 20% tested: Mean predicted safe (%)",63.5,63.527148,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 20% tested: Truly safe (%)",53.7,53.675959,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 20% tested: Brier",0.194,0.194413,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 20% tested: Brier, prior",0.214,0.213785,OK
+"Table S12 2000-01 census 50 laboratory scale and separate deep-well covariance untested, 20% tested: Calibration error",0.099,0.098512,OK
+Table S12 2000-01 census 10 main analysis chosen by the policy: Predictions,9649,9649.0,OK
+Table S12 2000-01 census 10 main analysis chosen by the policy: Mean predicted safe (%),14.8,14.796609,OK
+Table S12 2000-01 census 10 main analysis chosen by the policy: Truly safe (%),25.7,25.702145,OK
+Table S12 2000-01 census 10 main analysis chosen by the policy: Brier,0.151,0.150705,OK
+"Table S12 2000-01 census 10 main analysis chosen by the policy: Brier, prior",0.177,0.177375,OK
+Table S12 2000-01 census 10 main analysis chosen by the policy: Calibration error,0.109,0.109244,OK
+"Table S12 2000-01 census 10 main analysis untested, 5% tested: Predictions",18783,18783.0,OK
+"Table S12 2000-01 census 10 main analysis untested, 5% tested: Mean predicted safe (%)",19.0,18.981383,OK
+"Table S12 2000-01 census 10 main analysis untested, 5% tested: Truly safe (%)",26.6,26.646436,OK
+"Table S12 2000-01 census 10 main analysis untested, 5% tested: Brier",0.157,0.156522,OK
+"Table S12 2000-01 census 10 main analysis untested, 5% tested: Brier, prior",0.165,0.164845,OK
+"Table S12 2000-01 census 10 main analysis untested, 5% tested: Calibration error",0.078,0.077687,OK
+"Table S12 2000-01 census 10 main analysis untested, 20% tested: Predictions",15819,15819.0,OK
+"Table S12 2000-01 census 10 main analysis untested, 20% tested: Mean predicted safe (%)",18.4,18.440656,OK
+"Table S12 2000-01 census 10 main analysis untested, 20% tested: Truly safe (%)",27.9,27.877868,OK
+"Table S12 2000-01 census 10 main analysis untested, 20% tested: Brier",0.143,0.143211,OK
+"Table S12 2000-01 census 10 main analysis untested, 20% tested: Brier, prior",0.167,0.167066,OK
+"Table S12 2000-01 census 10 main analysis untested, 20% tested: Calibration error",0.095,0.094541,OK
+Table S12 2000-01 census 10 recalibrated chosen by the policy: Predictions,9706,9706.0,OK
+Table S12 2000-01 census 10 recalibrated chosen by the policy: Mean predicted safe (%),22.4,22.364891,OK
+Table S12 2000-01 census 10 recalibrated chosen by the policy: Truly safe (%),22.1,22.099732,OK
+Table S12 2000-01 census 10 recalibrated chosen by the policy: Brier,0.132,0.132404,OK
+"Table S12 2000-01 census 10 recalibrated chosen by the policy: Brier, prior",0.160,0.159935,OK
+Table S12 2000-01 census 10 recalibrated chosen by the policy: Calibration error,0.038,0.038002,OK
+"Table S12 2000-01 census 10 recalibrated untested, 5% tested: Predictions",18783,18783.0,OK
+"Table S12 2000-01 census 10 recalibrated untested, 5% tested: Mean predicted safe (%)",32.5,32.52311,OK
+"Table S12 2000-01 census 10 recalibrated untested, 5% tested: Truly safe (%)",26.8,26.752915,OK
+"Table S12 2000-01 census 10 recalibrated untested, 5% tested: Brier",0.153,0.152612,OK
+"Table S12 2000-01 census 10 recalibrated untested, 5% tested: Brier, prior",0.165,0.165339,OK
+"Table S12 2000-01 census 10 recalibrated untested, 5% tested: Calibration error",0.072,0.07152,OK
+"Table S12 2000-01 census 10 recalibrated untested, 20% tested: Predictions",15819,15819.0,OK
+"Table S12 2000-01 census 10 recalibrated untested, 20% tested: Mean predicted safe (%)",31.2,31.210226,OK
+"Table S12 2000-01 census 10 recalibrated untested, 20% tested: Truly safe (%)",28.5,28.51002,OK
+"Table S12 2000-01 census 10 recalibrated untested, 20% tested: Brier",0.141,0.141161,OK
+"Table S12 2000-01 census 10 recalibrated untested, 20% tested: Brier, prior",0.170,0.170286,OK
+"Table S12 2000-01 census 10 recalibrated untested, 20% tested: Calibration error",0.055,0.055053,OK
+Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance chosen by the policy: Predictions,9669,9669.0,OK
+Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance chosen by the policy: Mean predicted safe (%),18.6,18.645379,OK
+Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance chosen by the policy: Truly safe (%),23.9,23.921812,OK
+Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance chosen by the policy: Brier,0.135,0.135269,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance chosen by the policy: Brier, prior",0.169,0.168581,OK
+Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance chosen by the policy: Calibration error,0.053,0.05336,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 5% tested: Predictions",18783,18783.0,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 5% tested: Mean predicted safe (%)",19.2,19.192449,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 5% tested: Truly safe (%)",26.7,26.720971,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 5% tested: Brier",0.157,0.156543,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 5% tested: Brier, prior",0.165,0.165282,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 5% tested: Calibration error",0.077,0.077077,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 20% tested: Predictions",15819,15819.0,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 20% tested: Mean predicted safe (%)",20.6,20.623561,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 20% tested: Truly safe (%)",28.3,28.250838,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 20% tested: Brier",0.142,0.141578,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 20% tested: Brier, prior",0.169,0.168511,OK
+"Table S12 2000-01 census 10 laboratory scale and separate deep-well covariance untested, 20% tested: Calibration error",0.077,0.07749,OK
+Table S12 2012-13 upazila survey 50 main analysis chosen by the policy: Predictions,47710,47710.0,OK
+Table S12 2012-13 upazila survey 50 main analysis chosen by the policy: Mean predicted safe (%),49.8,49.8244,OK
+Table S12 2012-13 upazila survey 50 main analysis chosen by the policy: Truly safe (%),45.9,45.854119,OK
+Table S12 2012-13 upazila survey 50 main analysis chosen by the policy: Brier,0.153,0.153165,OK
+"Table S12 2012-13 upazila survey 50 main analysis chosen by the policy: Brier, prior",0.214,0.213977,OK
+Table S12 2012-13 upazila survey 50 main analysis chosen by the policy: Calibration error,0.043,0.043149,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 5% tested: Predictions",133809,133809.0,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 5% tested: Mean predicted safe (%)",68.6,68.615655,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 5% tested: Truly safe (%)",61.5,61.459991,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 5% tested: Brier",0.182,0.181779,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 5% tested: Brier, prior",0.197,0.196532,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 5% tested: Calibration error",0.078,0.077791,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 20% tested: Predictions",88440,88440.0,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 20% tested: Mean predicted safe (%)",73.2,73.231804,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 20% tested: Truly safe (%)",65.3,65.293985,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 20% tested: Brier",0.162,0.16242,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 20% tested: Brier, prior",0.185,0.184503,OK
+"Table S12 2012-13 upazila survey 50 main analysis untested, 20% tested: Calibration error",0.079,0.079378,OK
+Table S12 2012-13 upazila survey 50 recalibrated chosen by the policy: Predictions,47920,47920.0,OK
+Table S12 2012-13 upazila survey 50 recalibrated chosen by the policy: Mean predicted safe (%),48.1,48.100381,OK
+Table S12 2012-13 upazila survey 50 recalibrated chosen by the policy: Truly safe (%),46.7,46.665275,OK
+Table S12 2012-13 upazila survey 50 recalibrated chosen by the policy: Brier,0.150,0.150352,OK
+"Table S12 2012-13 upazila survey 50 recalibrated chosen by the policy: Brier, prior",0.215,0.214752,OK
+Table S12 2012-13 upazila survey 50 recalibrated chosen by the policy: Calibration error,0.027,0.026751,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 5% tested: Predictions",133809,133809.0,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 5% tested: Mean predicted safe (%)",63.3,63.313464,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 5% tested: Truly safe (%)",61.4,61.409173,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 5% tested: Brier",0.177,0.176883,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 5% tested: Brier, prior",0.197,0.196592,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 5% tested: Calibration error",0.027,0.027112,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 20% tested: Predictions",88440,88440.0,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 20% tested: Mean predicted safe (%)",67.7,67.682733,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 20% tested: Truly safe (%)",65.2,65.179783,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 20% tested: Brier",0.156,0.155979,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 20% tested: Brier, prior",0.184,0.184045,OK
+"Table S12 2012-13 upazila survey 50 recalibrated untested, 20% tested: Calibration error",0.025,0.025362,OK
+Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance chosen by the policy: Predictions,47698,47698.0,OK
+Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance chosen by the policy: Mean predicted safe (%),57.4,57.400378,OK
+Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance chosen by the policy: Truly safe (%),45.2,45.242987,OK
+Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance chosen by the policy: Brier,0.164,0.164361,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance chosen by the policy: Brier, prior",0.241,0.240886,OK
+Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance chosen by the policy: Calibration error,0.122,0.121884,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 5% tested: Predictions",133809,133809.0,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 5% tested: Mean predicted safe (%)",73.6,73.5982,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 5% tested: Truly safe (%)",61.5,61.478675,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 5% tested: Brier",0.192,0.191815,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 5% tested: Brier, prior",0.205,0.205088,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 5% tested: Calibration error",0.121,0.121383,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 20% tested: Predictions",88440,88440.0,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 20% tested: Mean predicted safe (%)",77.6,77.63872,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 20% tested: Truly safe (%)",65.5,65.457938,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 20% tested: Brier",0.172,0.172384,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 20% tested: Brier, prior",0.190,0.190091,OK
+"Table S12 2012-13 upazila survey 50 laboratory scale and separate deep-well covariance untested, 20% tested: Calibration error",0.122,0.121808,OK
+Table S12 2012-13 upazila survey 10 main analysis chosen by the policy: Predictions,48435,48435.0,OK
+Table S12 2012-13 upazila survey 10 main analysis chosen by the policy: Mean predicted safe (%),32.1,32.063537,OK
+Table S12 2012-13 upazila survey 10 main analysis chosen by the policy: Truly safe (%),33.7,33.655414,OK
+Table S12 2012-13 upazila survey 10 main analysis chosen by the policy: Brier,0.123,0.122878,OK
+"Table S12 2012-13 upazila survey 10 main analysis chosen by the policy: Brier, prior",0.175,0.174701,OK
+Table S12 2012-13 upazila survey 10 main analysis chosen by the policy: Calibration error,0.020,0.019925,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 5% tested: Predictions",133809,133809.0,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 5% tested: Mean predicted safe (%)",44.0,44.025557,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 5% tested: Truly safe (%)",42.7,42.720594,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 5% tested: Brier",0.167,0.16703,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 5% tested: Brier, prior",0.190,0.189718,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 5% tested: Calibration error",0.030,0.030426,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 20% tested: Predictions",88440,88440.0,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 20% tested: Mean predicted safe (%)",46.7,46.666428,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 20% tested: Truly safe (%)",46.4,46.44844,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 20% tested: Brier",0.150,0.14968,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 20% tested: Brier, prior",0.187,0.186502,OK
+"Table S12 2012-13 upazila survey 10 main analysis untested, 20% tested: Calibration error",0.020,0.020304,OK
+Table S12 2012-13 upazila survey 10 recalibrated chosen by the policy: Predictions,48468,48468.0,OK
+Table S12 2012-13 upazila survey 10 recalibrated chosen by the policy: Mean predicted safe (%),32.7,32.726054,OK
+Table S12 2012-13 upazila survey 10 recalibrated chosen by the policy: Truly safe (%),33.5,33.488075,OK
+Table S12 2012-13 upazila survey 10 recalibrated chosen by the policy: Brier,0.121,0.121009,OK
+"Table S12 2012-13 upazila survey 10 recalibrated chosen by the policy: Brier, prior",0.174,0.173817,OK
+Table S12 2012-13 upazila survey 10 recalibrated chosen by the policy: Calibration error,0.020,0.019938,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 5% tested: Predictions",133809,133809.0,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 5% tested: Mean predicted safe (%)",44.4,44.418171,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 5% tested: Truly safe (%)",42.8,42.757961,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 5% tested: Brier",0.166,0.165899,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 5% tested: Brier, prior",0.190,0.189719,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 5% tested: Calibration error",0.032,0.031809,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 20% tested: Predictions",88440,88440.0,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 20% tested: Mean predicted safe (%)",47.3,47.330136,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 20% tested: Truly safe (%)",46.5,46.472185,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 20% tested: Brier",0.154,0.153771,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 20% tested: Brier, prior",0.187,0.186968,OK
+"Table S12 2012-13 upazila survey 10 recalibrated untested, 20% tested: Calibration error",0.017,0.017364,OK
+Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance chosen by the policy: Predictions,48503,48503.0,OK
+Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance chosen by the policy: Mean predicted safe (%),35.0,34.984912,OK
+Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance chosen by the policy: Truly safe (%),33.5,33.525761,OK
+Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance chosen by the policy: Brier,0.120,0.119997,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance chosen by the policy: Brier, prior",0.178,0.17773,OK
+Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance chosen by the policy: Calibration error,0.023,0.023217,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 5% tested: Predictions",133809,133809.0,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 5% tested: Mean predicted safe (%)",45.4,45.3648,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 5% tested: Truly safe (%)",42.8,42.792338,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 5% tested: Brier",0.166,0.166207,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 5% tested: Brier, prior",0.190,0.189779,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 5% tested: Calibration error",0.033,0.033163,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 20% tested: Predictions",88440,88440.0,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 20% tested: Mean predicted safe (%)",49.0,49.003335,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 20% tested: Truly safe (%)",46.5,46.520805,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 20% tested: Brier",0.155,0.155341,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 20% tested: Brier, prior",0.186,0.18623,OK
+"Table S12 2012-13 upazila survey 10 laboratory scale and separate deep-well covariance untested, 20% tested: Calibration error",0.026,0.025583,OK
+Table S13 2000-01 census all exposed 5: Door-to-door (%),5.9,5.946694,OK
+Table S13 2000-01 census all exposed 5: Learning (%),10.5,10.540516,OK
+"Table S13 2000-01 census all exposed 5: Learning, then door to door (%)",10.5,10.540516,OK
+Table S13 2000-01 census all exposed 5: difference,4.6,4.593822,OK
+Table S13 2000-01 census all exposed 5: difference,1.4,1.406107,OK
+Table S13 2000-01 census all exposed 5: difference,7.8,7.781536,OK
+Table S13 2000-01 census all exposed 5: blocks,10,10.0,OK
+Table S13 2000-01 census all exposed 10: Door-to-door (%),12.1,12.135594,OK
+Table S13 2000-01 census all exposed 10: Learning (%),21.5,21.488698,OK
+"Table S13 2000-01 census all exposed 10: Learning, then door to door (%)",21.5,21.488698,OK
+Table S13 2000-01 census all exposed 10: difference,9.4,9.353104,OK
+Table S13 2000-01 census all exposed 10: difference,3.8,3.770292,OK
+Table S13 2000-01 census all exposed 10: difference,14.9,14.935915,OK
+Table S13 2000-01 census all exposed 10: blocks,10,10.0,OK
+Table S13 2000-01 census all exposed 20: Door-to-door (%),26.3,26.344381,OK
+Table S13 2000-01 census all exposed 20: Learning (%),40.1,40.063996,OK
+"Table S13 2000-01 census all exposed 20: Learning, then door to door (%)",40.1,40.063996,OK
+Table S13 2000-01 census all exposed 20: difference,13.7,13.719616,OK
+Table S13 2000-01 census all exposed 20: difference,6.9,6.902505,OK
+Table S13 2000-01 census all exposed 20: difference,20.5,20.536726,OK
+Table S13 2000-01 census all exposed 20: blocks,10,10.0,OK
+Table S13 2000-01 census all exposed 30: Door-to-door (%),38.9,38.911025,OK
+Table S13 2000-01 census all exposed 30: Learning (%),54.4,54.444659,OK
+"Table S13 2000-01 census all exposed 30: Learning, then door to door (%)",48.7,48.707353,OK
+Table S13 2000-01 census all exposed 30: difference,15.5,15.533634,OK
+Table S13 2000-01 census all exposed 30: difference,9.1,9.147284,OK
+Table S13 2000-01 census all exposed 30: difference,21.9,21.919984,OK
+Table S13 2000-01 census all exposed 30: blocks,10,10.0,OK
+Table S13 2000-01 census all exposed 40: Door-to-door (%),52.1,52.060329,OK
+Table S13 2000-01 census all exposed 40: Learning (%),64.3,64.329394,OK
+"Table S13 2000-01 census all exposed 40: Learning, then door to door (%)",57.7,57.738023,OK
+Table S13 2000-01 census all exposed 40: difference,12.3,12.269064,OK
+Table S13 2000-01 census all exposed 40: difference,7.2,7.238341,OK
+Table S13 2000-01 census all exposed 40: difference,17.3,17.299788,OK
+Table S13 2000-01 census all exposed 40: blocks,10,10.0,OK
+Table S13 2000-01 census all exposed 50: Door-to-door (%),65.5,65.460089,OK
+Table S13 2000-01 census all exposed 50: Learning (%),71.0,70.969051,OK
+"Table S13 2000-01 census all exposed 50: Learning, then door to door (%)",65.7,65.67476,OK
+Table S13 2000-01 census all exposed 50: difference,5.5,5.508962,OK
+Table S13 2000-01 census all exposed 50: difference,4.3,4.310311,OK
+Table S13 2000-01 census all exposed 50: difference,6.7,6.707614,OK
+Table S13 2000-01 census all exposed 50: blocks,10,10.0,OK
+Table S13 2000-01 census all exposed 60: Door-to-door (%),75.0,74.961803,OK
+Table S13 2000-01 census all exposed 60: Learning (%),74.5,74.516975,OK
+"Table S13 2000-01 census all exposed 60: Learning, then door to door (%)",74.9,74.917643,OK
+Table S13 2000-01 census all exposed 60: difference,-0.4,-0.444828,OK
+Table S13 2000-01 census all exposed 60: difference,-0.7,-0.655333,OK
+Table S13 2000-01 census all exposed 60: difference,-0.2,-0.234323,OK
+Table S13 2000-01 census all exposed 60: blocks,10,10.0,OK
+Table S13 2000-01 census third with fewest safe wells 5: Door-to-door (%),5.2,5.201104,OK
+Table S13 2000-01 census third with fewest safe wells 5: Learning (%),11.8,11.788168,OK
+"Table S13 2000-01 census third with fewest safe wells 5: Learning, then door to door (%)",11.8,11.788168,OK
+Table S13 2000-01 census third with fewest safe wells 5: difference,6.6,6.587064,OK
+Table S13 2000-01 census third with fewest safe wells 5: difference,0.8,0.816251,OK
+Table S13 2000-01 census third with fewest safe wells 5: difference,12.4,12.357878,OK
+Table S13 2000-01 census third with fewest safe wells 5: blocks,10,10.0,OK
+Table S13 2000-01 census third with fewest safe wells 10: Door-to-door (%),10.4,10.416416,OK
+Table S13 2000-01 census third with fewest safe wells 10: Learning (%),23.6,23.619567,OK
+"Table S13 2000-01 census third with fewest safe wells 10: Learning, then door to door (%)",23.6,23.619567,OK
+Table S13 2000-01 census third with fewest safe wells 10: difference,13.2,13.203151,OK
+Table S13 2000-01 census third with fewest safe wells 10: difference,3.5,3.478824,OK
+Table S13 2000-01 census third with fewest safe wells 10: difference,22.9,22.927479,OK
+Table S13 2000-01 census third with fewest safe wells 10: blocks,10,10.0,OK
+Table S13 2000-01 census third with fewest safe wells 20: Door-to-door (%),21.5,21.523089,OK
+Table S13 2000-01 census third with fewest safe wells 20: Learning (%),39.4,39.378802,OK
+"Table S13 2000-01 census third with fewest safe wells 20: Learning, then door to door (%)",39.4,39.378802,OK
+Table S13 2000-01 census third with fewest safe wells 20: difference,17.9,17.855713,OK
+Table S13 2000-01 census third with fewest safe wells 20: difference,8.0,8.046932,OK
+Table S13 2000-01 census third with fewest safe wells 20: difference,27.7,27.664495,OK
+Table S13 2000-01 census third with fewest safe wells 20: blocks,10,10.0,OK
+Table S13 2000-01 census third with fewest safe wells 30: Door-to-door (%),29.5,29.470701,OK
+Table S13 2000-01 census third with fewest safe wells 30: Learning (%),49.6,49.631186,OK
+"Table S13 2000-01 census third with fewest safe wells 30: Learning, then door to door (%)",44.0,43.962421,OK
+Table S13 2000-01 census third with fewest safe wells 30: difference,20.2,20.160485,OK
+Table S13 2000-01 census third with fewest safe wells 30: difference,10.9,10.851626,OK
+Table S13 2000-01 census third with fewest safe wells 30: difference,29.5,29.469345,OK
+Table S13 2000-01 census third with fewest safe wells 30: blocks,10,10.0,OK
+Table S13 2000-01 census third with fewest safe wells 40: Door-to-door (%),40.8,40.765762,OK
+Table S13 2000-01 census third with fewest safe wells 40: Learning (%),55.9,55.851588,OK
+"Table S13 2000-01 census third with fewest safe wells 40: Learning, then door to door (%)",50.1,50.126978,OK
+Table S13 2000-01 census third with fewest safe wells 40: difference,15.1,15.085826,OK
+Table S13 2000-01 census third with fewest safe wells 40: difference,5.9,5.935422,OK
+Table S13 2000-01 census third with fewest safe wells 40: difference,24.2,24.23623,OK
+Table S13 2000-01 census third with fewest safe wells 40: blocks,10,10.0,OK
+Table S13 2000-01 census third with fewest safe wells 50: Door-to-door (%),53.7,53.716764,OK
+Table S13 2000-01 census third with fewest safe wells 50: Learning (%),59.9,59.855823,OK
+"Table S13 2000-01 census third with fewest safe wells 50: Learning, then door to door (%)",54.7,54.722861,OK
+Table S13 2000-01 census third with fewest safe wells 50: difference,6.1,6.139059,OK
+Table S13 2000-01 census third with fewest safe wells 50: difference,2.4,2.408595,OK
+Table S13 2000-01 census third with fewest safe wells 50: difference,9.9,9.869523,OK
+Table S13 2000-01 census third with fewest safe wells 50: blocks,10,10.0,OK
+Table S13 2000-01 census third with fewest safe wells 60: Door-to-door (%),63.0,62.96839,OK
+Table S13 2000-01 census third with fewest safe wells 60: Learning (%),62.6,62.601833,OK
+"Table S13 2000-01 census third with fewest safe wells 60: Learning, then door to door (%)",62.9,62.909528,OK
+Table S13 2000-01 census third with fewest safe wells 60: difference,-0.4,-0.366557,OK
+Table S13 2000-01 census third with fewest safe wells 60: difference,-0.7,-0.684074,OK
+Table S13 2000-01 census third with fewest safe wells 60: difference,-0.0,-0.04904,OK
+Table S13 2000-01 census third with fewest safe wells 60: blocks,10,10.0,OK
+Table S13 2000-01 census third with most safe wells 5: Door-to-door (%),9.4,9.403433,OK
+Table S13 2000-01 census third with most safe wells 5: Learning (%),5.5,5.524726,OK
+"Table S13 2000-01 census third with most safe wells 5: Learning, then door to door (%)",5.5,5.524726,OK
+Table S13 2000-01 census third with most safe wells 5: difference,-3.9,-3.878706,OK
+Table S13 2000-01 census third with most safe wells 5: difference,-11.3,-11.341549,OK
+Table S13 2000-01 census third with most safe wells 5: difference,3.6,3.584136,OK
+Table S13 2000-01 census third with most safe wells 5: blocks,10,10.0,OK
+Table S13 2000-01 census third with most safe wells 10: Door-to-door (%),14.3,14.298471,OK
+Table S13 2000-01 census third with most safe wells 10: Learning (%),9.0,9.004537,OK
+"Table S13 2000-01 census third with most safe wells 10: Learning, then door to door (%)",9.0,9.004537,OK
+Table S13 2000-01 census third with most safe wells 10: difference,-5.3,-5.293933,OK
+Table S13 2000-01 census third with most safe wells 10: difference,-14.0,-13.968709,OK
+Table S13 2000-01 census third with most safe wells 10: difference,3.4,3.380842,OK
+Table S13 2000-01 census third with most safe wells 10: blocks,10,10.0,OK
+Table S13 2000-01 census third with most safe wells 20: Door-to-door (%),29.8,29.762662,OK
+Table S13 2000-01 census third with most safe wells 20: Learning (%),18.6,18.614429,OK
+"Table S13 2000-01 census third with most safe wells 20: Learning, then door to door (%)",18.6,18.614429,OK
+Table S13 2000-01 census third with most safe wells 20: difference,-11.1,-11.148233,OK
+Table S13 2000-01 census third with most safe wells 20: difference,-25.6,-25.630736,OK
+Table S13 2000-01 census third with most safe wells 20: difference,3.3,3.33427,OK
+Table S13 2000-01 census third with most safe wells 20: blocks,10,10.0,OK
+Table S13 2000-01 census third with most safe wells 30: Door-to-door (%),47.8,47.787188,OK
+Table S13 2000-01 census third with most safe wells 30: Learning (%),37.1,37.090143,OK
+"Table S13 2000-01 census third with most safe wells 30: Learning, then door to door (%)",38.0,37.967979,OK
+Table S13 2000-01 census third with most safe wells 30: difference,-10.7,-10.697045,OK
+Table S13 2000-01 census third with most safe wells 30: difference,-23.2,-23.186301,OK
+Table S13 2000-01 census third with most safe wells 30: difference,1.8,1.792212,OK
+Table S13 2000-01 census third with most safe wells 30: blocks,10,10.0,OK
+Table S13 2000-01 census third with most safe wells 40: Door-to-door (%),63.4,63.435775,OK
+Table S13 2000-01 census third with most safe wells 40: Learning (%),60.7,60.674758,OK
+"Table S13 2000-01 census third with most safe wells 40: Learning, then door to door (%)",55.8,55.776424,OK
+Table S13 2000-01 census third with most safe wells 40: difference,-2.8,-2.761017,OK
+Table S13 2000-01 census third with most safe wells 40: difference,-9.8,-9.790336,OK
+Table S13 2000-01 census third with most safe wells 40: difference,4.3,4.268301,OK
+Table S13 2000-01 census third with most safe wells 40: blocks,10,10.0,OK
+Table S13 2000-01 census third with most safe wells 50: Door-to-door (%),75.2,75.170268,OK
+Table S13 2000-01 census third with most safe wells 50: Learning (%),77.4,77.369251,OK
+"Table S13 2000-01 census third with most safe wells 50: Learning, then door to door (%)",74.8,74.792465,OK
+Table S13 2000-01 census third with most safe wells 50: difference,2.2,2.198983,OK
+Table S13 2000-01 census third with most safe wells 50: difference,-2.4,-2.361599,OK
+Table S13 2000-01 census third with most safe wells 50: difference,6.8,6.759566,OK
+Table S13 2000-01 census third with most safe wells 50: blocks,10,10.0,OK
+Table S13 2000-01 census third with most safe wells 60: Door-to-door (%),88.9,88.943554,OK
+Table S13 2000-01 census third with most safe wells 60: Learning (%),86.4,86.426054,OK
+"Table S13 2000-01 census third with most safe wells 60: Learning, then door to door (%)",88.9,88.933789,OK
+Table S13 2000-01 census third with most safe wells 60: difference,-2.5,-2.5175,OK
+Table S13 2000-01 census third with most safe wells 60: difference,-5.2,-5.22719,OK
+Table S13 2000-01 census third with most safe wells 60: difference,0.2,0.19219,OK
+Table S13 2000-01 census third with most safe wells 60: blocks,10,10.0,OK
+Table S13 2012-13 upazila survey all exposed 5: Door-to-door (%),6.7,6.709965,OK
+Table S13 2012-13 upazila survey all exposed 5: Learning (%),15.6,15.589051,OK
+"Table S13 2012-13 upazila survey all exposed 5: Learning, then door to door (%)",15.6,15.589051,OK
+Table S13 2012-13 upazila survey all exposed 5: difference,8.9,8.879086,OK
+Table S13 2012-13 upazila survey all exposed 5: difference,4.6,4.590999,OK
+Table S13 2012-13 upazila survey all exposed 5: difference,13.2,13.167174,OK
+Table S13 2012-13 upazila survey all exposed 5: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey all exposed 10: Door-to-door (%),14.0,13.993297,OK
+Table S13 2012-13 upazila survey all exposed 10: Learning (%),28.9,28.850444,OK
+"Table S13 2012-13 upazila survey all exposed 10: Learning, then door to door (%)",28.9,28.850444,OK
+Table S13 2012-13 upazila survey all exposed 10: difference,14.9,14.857147,OK
+Table S13 2012-13 upazila survey all exposed 10: difference,9.8,9.757352,OK
+Table S13 2012-13 upazila survey all exposed 10: difference,20.0,19.956941,OK
+Table S13 2012-13 upazila survey all exposed 10: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey all exposed 20: Door-to-door (%),27.8,27.81499,OK
+Table S13 2012-13 upazila survey all exposed 20: Learning (%),48.4,48.362679,OK
+"Table S13 2012-13 upazila survey all exposed 20: Learning, then door to door (%)",48.4,48.362679,OK
+Table S13 2012-13 upazila survey all exposed 20: difference,20.5,20.547689,OK
+Table S13 2012-13 upazila survey all exposed 20: difference,15.2,15.236705,OK
+Table S13 2012-13 upazila survey all exposed 20: difference,25.9,25.858673,OK
+Table S13 2012-13 upazila survey all exposed 20: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey all exposed 30: Door-to-door (%),41.9,41.935043,OK
+Table S13 2012-13 upazila survey all exposed 30: Learning (%),63.2,63.243703,OK
+"Table S13 2012-13 upazila survey all exposed 30: Learning, then door to door (%)",58.7,58.676657,OK
+Table S13 2012-13 upazila survey all exposed 30: difference,21.3,21.30866,OK
+Table S13 2012-13 upazila survey all exposed 30: difference,16.7,16.668455,OK
+Table S13 2012-13 upazila survey all exposed 30: difference,25.9,25.948865,OK
+Table S13 2012-13 upazila survey all exposed 30: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey all exposed 40: Door-to-door (%),55.7,55.688417,OK
+Table S13 2012-13 upazila survey all exposed 40: Learning (%),74.2,74.172232,OK
+"Table S13 2012-13 upazila survey all exposed 40: Learning, then door to door (%)",67.3,67.34855,OK
+Table S13 2012-13 upazila survey all exposed 40: difference,18.5,18.483814,OK
+Table S13 2012-13 upazila survey all exposed 40: difference,14.4,14.365168,OK
+Table S13 2012-13 upazila survey all exposed 40: difference,22.6,22.602461,OK
+Table S13 2012-13 upazila survey all exposed 40: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey all exposed 50: Door-to-door (%),71.4,71.384126,OK
+Table S13 2012-13 upazila survey all exposed 50: Learning (%),81.2,81.178139,OK
+"Table S13 2012-13 upazila survey all exposed 50: Learning, then door to door (%)",75.7,75.726615,OK
+Table S13 2012-13 upazila survey all exposed 50: difference,9.8,9.794013,OK
+Table S13 2012-13 upazila survey all exposed 50: difference,6.7,6.665788,OK
+Table S13 2012-13 upazila survey all exposed 50: difference,12.9,12.922237,OK
+Table S13 2012-13 upazila survey all exposed 50: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey all exposed 60: Door-to-door (%),84.7,84.671212,OK
+Table S13 2012-13 upazila survey all exposed 60: Learning (%),84.3,84.27547,OK
+"Table S13 2012-13 upazila survey all exposed 60: Learning, then door to door (%)",84.5,84.484894,OK
+Table S13 2012-13 upazila survey all exposed 60: difference,-0.4,-0.395741,OK
+Table S13 2012-13 upazila survey all exposed 60: difference,-0.7,-0.712152,OK
+Table S13 2012-13 upazila survey all exposed 60: difference,-0.1,-0.079331,OK
+Table S13 2012-13 upazila survey all exposed 60: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 5: Door-to-door (%),5.9,5.894746,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 5: Learning (%),18.0,17.952273,OK
+"Table S13 2012-13 upazila survey third with fewest safe wells 5: Learning, then door to door (%)",18.0,17.952273,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 5: difference,12.1,12.057527,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 5: difference,7.2,7.22977,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 5: difference,16.9,16.885284,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 5: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 10: Door-to-door (%),12.5,12.53526,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 10: Learning (%),33.1,33.124003,OK
+"Table S13 2012-13 upazila survey third with fewest safe wells 10: Learning, then door to door (%)",33.1,33.124003,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 10: difference,20.6,20.588743,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 10: difference,15.3,15.250125,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 10: difference,25.9,25.927361,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 10: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 20: Door-to-door (%),24.8,24.762562,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 20: Learning (%),55.3,55.316388,OK
+"Table S13 2012-13 upazila survey third with fewest safe wells 20: Learning, then door to door (%)",55.3,55.316388,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 20: difference,30.6,30.553826,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 20: difference,24.9,24.909912,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 20: difference,36.2,36.19774,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 20: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 30: Door-to-door (%),37.2,37.154176,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 30: Learning (%),68.3,68.289414,OK
+"Table S13 2012-13 upazila survey third with fewest safe wells 30: Learning, then door to door (%)",63.2,63.180265,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 30: difference,31.1,31.135238,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 30: difference,25.8,25.779314,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 30: difference,36.5,36.491162,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 30: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 40: Door-to-door (%),49.9,49.886602,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 40: Learning (%),74.4,74.386415,OK
+"Table S13 2012-13 upazila survey third with fewest safe wells 40: Learning, then door to door (%)",68.3,68.342645,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 40: difference,24.5,24.499813,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 40: difference,19.6,19.623796,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 40: difference,29.4,29.37583,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 40: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 50: Door-to-door (%),66.2,66.168385,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 50: Learning (%),77.7,77.733523,OK
+"Table S13 2012-13 upazila survey third with fewest safe wells 50: Learning, then door to door (%)",73.3,73.296095,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 50: difference,11.6,11.565138,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 50: difference,8.0,8.020755,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 50: difference,15.1,15.109521,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 50: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 60: Door-to-door (%),79.1,79.13089,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 60: Learning (%),78.8,78.849605,OK
+"Table S13 2012-13 upazila survey third with fewest safe wells 60: Learning, then door to door (%)",78.9,78.928744,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 60: difference,-0.3,-0.281285,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 60: difference,-0.6,-0.629205,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 60: difference,0.1,0.066635,OK
+Table S13 2012-13 upazila survey third with fewest safe wells 60: blocks,51,51.0,OK
+Table S13 2012-13 upazila survey third with most safe wells 5: Door-to-door (%),7.7,7.688534,OK
+Table S13 2012-13 upazila survey third with most safe wells 5: Learning (%),3.2,3.157484,OK
+"Table S13 2012-13 upazila survey third with most safe wells 5: Learning, then door to door (%)",3.2,3.157484,OK
+Table S13 2012-13 upazila survey third with most safe wells 5: difference,-4.5,-4.53105,OK
+Table S13 2012-13 upazila survey third with most safe wells 5: difference,-6.8,-6.779095,OK
+Table S13 2012-13 upazila survey third with most safe wells 5: difference,-2.3,-2.283004,OK
+Table S13 2012-13 upazila survey third with most safe wells 5: blocks,43,43.0,OK
+Table S13 2012-13 upazila survey third with most safe wells 10: Door-to-door (%),14.1,14.149579,OK
+Table S13 2012-13 upazila survey third with most safe wells 10: Learning (%),7.3,7.341178,OK
+"Table S13 2012-13 upazila survey third with most safe wells 10: Learning, then door to door (%)",7.3,7.341178,OK
+Table S13 2012-13 upazila survey third with most safe wells 10: difference,-6.8,-6.808402,OK
+Table S13 2012-13 upazila survey third with most safe wells 10: difference,-10.9,-10.935549,OK
+Table S13 2012-13 upazila survey third with most safe wells 10: difference,-2.7,-2.681254,OK
+Table S13 2012-13 upazila survey third with most safe wells 10: blocks,43,43.0,OK
+Table S13 2012-13 upazila survey third with most safe wells 20: Door-to-door (%),31.0,30.983889,OK
+Table S13 2012-13 upazila survey third with most safe wells 20: Learning (%),16.5,16.547726,OK
+"Table S13 2012-13 upazila survey third with most safe wells 20: Learning, then door to door (%)",16.5,16.547726,OK
+Table S13 2012-13 upazila survey third with most safe wells 20: difference,-14.4,-14.436162,OK
+Table S13 2012-13 upazila survey third with most safe wells 20: difference,-20.5,-20.487317,OK
+Table S13 2012-13 upazila survey third with most safe wells 20: difference,-8.4,-8.385008,OK
+Table S13 2012-13 upazila survey third with most safe wells 20: blocks,43,43.0,OK
+Table S13 2012-13 upazila survey third with most safe wells 30: Door-to-door (%),45.3,45.312356,OK
+Table S13 2012-13 upazila survey third with most safe wells 30: Learning (%),30.4,30.360387,OK
+"Table S13 2012-13 upazila survey third with most safe wells 30: Learning, then door to door (%)",30.3,30.271157,OK
+Table S13 2012-13 upazila survey third with most safe wells 30: difference,-15.0,-14.951969,OK
+Table S13 2012-13 upazila survey third with most safe wells 30: difference,-20.8,-20.751143,OK
+Table S13 2012-13 upazila survey third with most safe wells 30: difference,-9.2,-9.152795,OK
+Table S13 2012-13 upazila survey third with most safe wells 30: blocks,43,43.0,OK
+Table S13 2012-13 upazila survey third with most safe wells 40: Door-to-door (%),61.6,61.560008,OK
+Table S13 2012-13 upazila survey third with most safe wells 40: Learning (%),54.1,54.126529,OK
+"Table S13 2012-13 upazila survey third with most safe wells 40: Learning, then door to door (%)",51.5,51.469668,OK
+Table S13 2012-13 upazila survey third with most safe wells 40: difference,-7.4,-7.433479,OK
+Table S13 2012-13 upazila survey third with most safe wells 40: difference,-13.8,-13.804397,OK
+Table S13 2012-13 upazila survey third with most safe wells 40: difference,-1.1,-1.062561,OK
+Table S13 2012-13 upazila survey third with most safe wells 40: blocks,43,43.0,OK
+Table S13 2012-13 upazila survey third with most safe wells 50: Door-to-door (%),77.1,77.13862,OK
+Table S13 2012-13 upazila survey third with most safe wells 50: Learning (%),76.2,76.163139,OK
+"Table S13 2012-13 upazila survey third with most safe wells 50: Learning, then door to door (%)",73.0,72.977484,OK
+Table S13 2012-13 upazila survey third with most safe wells 50: difference,-1.0,-0.975481,OK
+Table S13 2012-13 upazila survey third with most safe wells 50: difference,-5.2,-5.166329,OK
+Table S13 2012-13 upazila survey third with most safe wells 50: difference,3.2,3.215367,OK
+Table S13 2012-13 upazila survey third with most safe wells 50: blocks,43,43.0,OK
+Table S13 2012-13 upazila survey third with most safe wells 60: Door-to-door (%),90.5,90.481592,OK
+Table S13 2012-13 upazila survey third with most safe wells 60: Learning (%),89.6,89.623603,OK
+"Table S13 2012-13 upazila survey third with most safe wells 60: Learning, then door to door (%)",90.4,90.392853,OK
+Table S13 2012-13 upazila survey third with most safe wells 60: difference,-0.9,-0.857989,OK
+Table S13 2012-13 upazila survey third with most safe wells 60: difference,-1.3,-1.283358,OK
+Table S13 2012-13 upazila survey third with most safe wells 60: difference,-0.4,-0.43262,OK
+Table S13 2012-13 upazila survey third with most safe wells 60: blocks,43,43.0,OK
+Table S14 2000-01 census vs Door-to-door: relative gain,61,61.178986,OK
+Table S14 2000-01 census vs Door-to-door: break-even,17.6,17.619548,OK
+Table S14 2000-01 census vs Door-to-door: doubled,35.2,35.239096,OK
+Table S14 2000-01 census vs Door-to-door: recover 5000,284,283.775727,OK
+Table S14 2000-01 census vs Door-to-door: recover 20000,1135,1135.102909,OK
+Table S14 2000-01 census vs Door-to-door: recover 50000,2838,2837.757273,OK
+Table S14 2000-01 census vs Static plan: relative gain,41,41.23746,OK
+Table S14 2000-01 census vs Static plan: break-even,11.9,11.876388,OK
+Table S14 2000-01 census vs Static plan: doubled,23.8,23.752777,OK
+Table S14 2000-01 census vs Static plan: recover 5000,421,421.003407,OK
+Table S14 2000-01 census vs Static plan: recover 20000,1684,1684.013628,OK
+Table S14 2000-01 census vs Static plan: recover 50000,4210,4210.03407,OK
+Table S14 2012-13 upazila survey vs Door-to-door: relative gain,53,52.966261,OK
+Table S14 2012-13 upazila survey vs Door-to-door: break-even,15.3,15.254283,OK
+Table S14 2012-13 upazila survey vs Door-to-door: doubled,30.5,30.508566,OK
+Table S14 2012-13 upazila survey vs Door-to-door: recover 5000,328,327.776791,OK
+Table S14 2012-13 upazila survey vs Door-to-door: recover 20000,1311,1311.107165,OK
+Table S14 2012-13 upazila survey vs Door-to-door: recover 50000,3278,3277.767912,OK
+Table S14 2012-13 upazila survey vs Static plan: relative gain,33,33.489889,OK
+Table S14 2012-13 upazila survey vs Static plan: break-even,9.6,9.645088,OK
+Table S14 2012-13 upazila survey vs Static plan: doubled,19.3,19.290176,OK
+Table S14 2012-13 upazila survey vs Static plan: recover 5000,518,518.398592,OK
+Table S14 2012-13 upazila survey vs Static plan: recover 20000,2074,2073.594368,OK
+Table S14 2012-13 upazila survey vs Static plan: recover 50000,5184,5183.98592,OK
+"Table S14 Census, field realism vs Door-to-door: relative gain",36,36.231565,OK
+"Table S14 Census, field realism vs Door-to-door: break-even",10.4,10.434691,OK
+"Table S14 Census, field realism vs Door-to-door: doubled",20.9,20.869381,OK
+"Table S14 Census, field realism vs Door-to-door: recover 5000",479,479.170893,OK
+"Table S14 Census, field realism vs Door-to-door: recover 20000",1917,1916.683571,OK
+"Table S14 Census, field realism vs Door-to-door: recover 50000",4792,4791.708927,OK
+"Table S14 Census, field realism vs Static plan: relative gain",20,19.590851,OK
+"Table S14 Census, field realism vs Static plan: break-even",5.6,5.642165,OK
+"Table S14 Census, field realism vs Static plan: doubled",11.3,11.28433,OK
+"Table S14 Census, field realism vs Static plan: recover 5000",886,886.184616,OK
+"Table S14 Census, field realism vs Static plan: recover 20000",3545,3544.738464,OK
+"Table S14 Census, field realism vs Static plan: recover 50000",8862,8861.84616,OK
+"Table S14 Census, about 12 tests per day vs Door-to-door: relative gain",79,78.739172,OK
+"Table S14 Census, about 12 tests per day vs Door-to-door: break-even",22.7,22.676882,OK
+"Table S14 Census, about 12 tests per day vs Door-to-door: doubled",45.4,45.353763,OK
+"Table S14 Census, about 12 tests per day vs Door-to-door: recover 5000",220,220.488871,OK
+"Table S14 Census, about 12 tests per day vs Door-to-door: recover 20000",882,881.955482,OK
+"Table S14 Census, about 12 tests per day vs Door-to-door: recover 50000",2205,2204.888705,OK
+"Table S14 Census, about 12 tests per day vs Static plan: relative gain",28,28.037907,OK
+"Table S14 Census, about 12 tests per day vs Static plan: break-even",8.1,8.074917,OK
+"Table S14 Census, about 12 tests per day vs Static plan: doubled",16.1,16.149834,OK
+"Table S14 Census, about 12 tests per day vs Static plan: recover 5000",619,619.201398,OK
+"Table S14 Census, about 12 tests per day vs Static plan: recover 20000",2477,2476.805593,OK
+"Table S14 Census, about 12 tests per day vs Static plan: recover 50000",6192,6192.013982,OK
+"Table S14 2012-13, about 12 tests per day vs Door-to-door: relative gain",46,46.053525,OK
+"Table S14 2012-13, about 12 tests per day vs Door-to-door: break-even",13.3,13.263415,OK
+"Table S14 2012-13, about 12 tests per day vs Door-to-door: doubled",26.5,26.52683,OK
+"Table S14 2012-13, about 12 tests per day vs Door-to-door: recover 5000",377,376.976812,OK
+"Table S14 2012-13, about 12 tests per day vs Door-to-door: recover 20000",1508,1507.907249,OK
+"Table S14 2012-13, about 12 tests per day vs Door-to-door: recover 50000",3770,3769.768123,OK
+"Table S14 2012-13, about 12 tests per day vs Static plan: relative gain",28,28.382901,OK
+"Table S14 2012-13, about 12 tests per day vs Static plan: break-even",8.2,8.174276,OK
+"Table S14 2012-13, about 12 tests per day vs Static plan: doubled",16.3,16.348551,OK
+"Table S14 2012-13, about 12 tests per day vs Static plan: recover 5000",612,611.675004,OK
+"Table S14 2012-13, about 12 tests per day vs Static plan: recover 20000",2447,2446.700015,OK
+"Table S14 2012-13, about 12 tests per day vs Static plan: recover 50000",6117,6116.750039,OK
+Table S15 share of wells safe | Door-to-door: correlation,0.57,0.570276,OK
+Table S15 share of wells safe | Door-to-door: p,<0.001,1e-05,OK
+"Table S15 share of wells safe | Door-to-door: Mean gain, lowest third",0.9,0.944325,OK
+Table S15 share of wells safe | Door-to-door: Middle third,3.6,3.644318,OK
+Table S15 share of wells safe | Door-to-door: Highest third,21.0,20.985617,OK
+Table S15 share of wells safe | Static plan: correlation,0.26,0.25976,OK
+Table S15 share of wells safe | Static plan: p,0.063,0.06293,OK
+"Table S15 share of wells safe | Static plan: Mean gain, lowest third",0.9,0.870779,OK
+Table S15 share of wells safe | Static plan: Middle third,3.7,3.699619,OK
+Table S15 share of wells safe | Static plan: Highest third,6.0,5.993973,OK
+Table S15 median number of wells within 100 m | Door-to-door: correlation,0.02,0.017655,OK
+Table S15 median number of wells within 100 m | Door-to-door: p,0.901,0.901134,OK
+"Table S15 median number of wells within 100 m | Door-to-door: Mean gain, lowest third",7.5,7.53291,OK
+Table S15 median number of wells within 100 m | Door-to-door: Middle third,8.8,8.788171,OK
+Table S15 median number of wells within 100 m | Door-to-door: Highest third,8.9,8.865615,OK
+Table S15 median number of wells within 100 m | Static plan: correlation,-0.06,-0.05754,OK
+Table S15 median number of wells within 100 m | Static plan: p,0.685,0.685349,OK
+"Table S15 median number of wells within 100 m | Static plan: Mean gain, lowest third",4.3,4.256708,OK
+Table S15 median number of wells within 100 m | Static plan: Middle third,4.4,4.420841,OK
+Table S15 median number of wells within 100 m | Static plan: Highest third,1.7,1.68765,OK
+Table S15 share of deep wells | Door-to-door: correlation,0.47,0.466799,OK
+Table S15 share of deep wells | Door-to-door: p,<0.001,0.000486,OK
+"Table S15 share of deep wells | Door-to-door: Mean gain, lowest third",2.8,2.798909,OK
+Table S15 share of deep wells | Door-to-door: Middle third,2.1,2.122366,OK
+Table S15 share of deep wells | Door-to-door: Highest third,20.5,20.543892,OK
+Table S15 share of deep wells | Static plan: correlation,0.27,0.272054,OK
+Table S15 share of deep wells | Static plan: p,0.051,0.051046,OK
+"Table S15 share of deep wells | Static plan: Mean gain, lowest third",1.6,1.647376,OK
+Table S15 share of deep wells | Static plan: Middle third,2.3,2.336085,OK
+Table S15 share of deep wells | Static plan: Highest third,6.5,6.535228,OK
+Table S15 clustering of safe and unsafe wells | Door-to-door: correlation,-0.14,-0.136347,OK
+Table S15 clustering of safe and unsafe wells | Door-to-door: p,0.335,0.335135,OK
+"Table S15 clustering of safe and unsafe wells | Door-to-door: Mean gain, lowest third",17.1,17.083762,OK
+Table S15 clustering of safe and unsafe wells | Door-to-door: Middle third,3.5,3.452574,OK
+Table S15 clustering of safe and unsafe wells | Door-to-door: Highest third,4.1,4.088546,OK
+Table S15 clustering of safe and unsafe wells | Static plan: correlation,0.14,0.136433,OK
+Table S15 clustering of safe and unsafe wells | Static plan: p,0.335,0.334829,OK
+"Table S15 clustering of safe and unsafe wells | Static plan: Mean gain, lowest third",4.6,4.550397,OK
+Table S15 clustering of safe and unsafe wells | Static plan: Middle third,1.9,1.912879,OK
+Table S15 clustering of safe and unsafe wells | Static plan: Highest third,3.9,3.884647,OK
+Table S15 share of unsafe wells with no safe well within 100 m | Door-to-door: correlation,-0.37,-0.365326,OK
+Table S15 share of unsafe wells with no safe well within 100 m | Door-to-door: p,0.008,0.007742,OK
+"Table S15 share of unsafe wells with no safe well within 100 m | Door-to-door: Mean gain, lowest third",16.3,16.335745,OK
+Table S15 share of unsafe wells with no safe well within 100 m | Door-to-door: Middle third,5.4,5.38,OK
+Table S15 share of unsafe wells with no safe well within 100 m | Door-to-door: Highest third,3.0,2.953137,OK
+Table S15 share of unsafe wells with no safe well within 100 m | Static plan: correlation,-0.23,-0.225633,OK
+Table S15 share of unsafe wells with no safe well within 100 m | Static plan: p,0.108,0.107764,OK
+"Table S15 share of unsafe wells with no safe well within 100 m | Static plan: Mean gain, lowest third",6.4,6.406305,OK
+Table S15 share of unsafe wells with no safe well within 100 m | Static plan: Middle third,2.1,2.092436,OK
+Table S15 share of unsafe wells with no safe well within 100 m | Static plan: Highest third,1.7,1.740012,OK
+Table S15 number of wells | Door-to-door: correlation,0.20,0.201772,OK
+Table S15 number of wells | Door-to-door: p,0.151,0.15145,OK
+"Table S15 number of wells | Door-to-door: Mean gain, lowest third",8.9,8.88346,OK
+Table S15 number of wells | Door-to-door: Middle third,12.1,12.13771,OK
+Table S15 number of wells | Door-to-door: Highest third,4.1,4.086082,OK
+Table S15 number of wells | Static plan: correlation,0.33,0.325229,OK
+Table S15 number of wells | Static plan: p,0.019,0.018642,OK
+"Table S15 number of wells | Static plan: Mean gain, lowest third",2.4,2.420549,OK
+Table S15 number of wells | Static plan: Middle third,4.5,4.484543,OK
+Table S15 number of wells | Static plan: Highest third,3.6,3.568117,OK
+"Results: predicted, census 10 µg/L, gp",15,14.796609,OK
+"Results: observed, gp",26,25.702145,OK
+"Results: predicted, census 10 µg/L, recalibrated",22,22.364891,OK
+"Results: observed, recalibrated",22,22.099732,OK
+"Abstract: confirmatory blocks, diff",4.5,4.470753,OK
+"Abstract: confirmatory blocks, lo",-0.1,-0.060036,OK
+"Abstract: confirmatory blocks, hi",9.0,9.001542,OK
+"Abstract: confirmatory blocks, p",0.052,0.051924,OK
+Abstract: cost at about 12 tests per day,0.89,0.88695,OK
+Abstract: cost at about 12 tests per day,0.92,0.921506,OK
+Abstract: cost at about 12 tests per day,0.50,0.496226,OK
+Abstract: cost at about 12 tests per day,0.63,0.630399,OK
+Results: misled at 10 µg/L,1.7,1.701501,OK
+Results: misled at 10 µg/L,0.9,0.910054,OK
 Abstract: 61% vs door-to-door (census),61,61.178986,OK
 Abstract: 53% vs door-to-door (upazila),53,52.966261,OK
 Abstract: lower relative gain vs static,33,33.489889,OK

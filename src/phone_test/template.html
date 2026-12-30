@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arsenic testing: offline phone test</title>
+<style>
+:root{--bg:#f6f8f7;--fg:#17211c;--mut:#5a6860;--card:#fff;--line:#d5ddd8;--acc:#1d6a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#121714;--fg:#e8eeea;--mut:#9aa8a0;--card:#1b221e;--line:#313b35;--acc:#5fbf85}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 48px}h1{font-size:1.35rem;margin:0 0 8px}
+p{color:var(--mut);margin:6px 0 14px}button{font:inherit;font-weight:600;padding:13px 18px;border:0;border-radius:8px;background:var(--acc);color:var(--bg);width:100%;margin:6px 0}
+button:disabled{opacity:.5}pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:.85rem;min-height:3em}
+</style></head><body><main>
+<h1>Offline phone test of the adaptive testing policy</h1>
+<p>Turn on airplane mode, then press Start. The page replays two campaigns from the open Araihazar surveys on this phone and times every step. Nothing is sent anywhere. Keep the screen on; it takes a minute or less on most phones.</p>
+<button id="go">Start test</button><pre id="out">Ready.</pre><button id="copy" disabled>Copy results</button>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const EPS=1e-9,LAM=0.1;
+function erfc(x){const z=Math.abs(x);let r;
+ if(z<2.5){let t=z,s=z;for(let k=1;k<200;k++){t*=-z*z/k;const d=t/(2*k+1);s+=d;if(Math.abs(d)<1e-17*Math.abs(s))break}r=1-2/Math.sqrt(Math.PI)*s}
+ else{let f=0;for(let k=60;k>0;k--)f=k/2/(z+f);r=Math.exp(-z*z)/Math.sqrt(Math.PI)/(z+f)}
+ return x>=0?r:2-r}
+const cdf=x=>0.5*erfc(-x/Math.SQRT2);
+function campaign(b){
+ const n=b.x.length,{x,y,layer,m0,sd0,kit,thr,sill,range,nugget}=b,T0=performance.now();
+ const nb=[];for(let i=0;i<n;i++){const a=[];for(let j=0;j<n;j++){const dx=x[i]-x[j],dy=y[i]-y[j];if(dx*dx+dy*dy<=1e4)a.push(j)}nb.push(a)}
+ const setup=performance.now()-T0,lt=Math.log10(thr),V=[[],[]],mu=new Float64Array(n),va=new Float64Array(n).fill(sill),p=new Float64Array(n);
+ const tested=new Uint8Array(n),inf=new Uint8Array(n),src=new Uint8Array(n),ps=Math.sqrt(sill+nugget);
+ const prob=i=>Math.min(1-EPS,Math.max(EPS,cdf((lt-m0[i]-mu[i])/(Math.sqrt(Math.max(va[i],1e-6)+nugget)*sd0[i]/ps))));
+ for(let i=0;i<n;i++)p[i]=prob(i);
+ let px=b.start[0],py=b.start[1];const order=[],ms=[];
+ for(let k=0;k<b.order.length;k++){const t0=performance.now();let best=-1,bg=-1;
+  for(let j=0;j<n;j++){if(tested[j])continue;let E=0,U=0,lq=0;
+   for(const i of nb[j]){const w=src[i]?EPS:1;if(inf[i])E+=w;if(!tested[i]&&i!==j){U+=w*(1-p[i]);lq+=Math.log(1-p[i])}}
+   const S=src[j]?1-EPS:0,Q=1-Math.exp(lq),walk=Math.hypot(x[j]-px,y[j]-py)*1.3/50,g=(p[j]*(E+LAM*U)+(1-p[j])*(S+LAM*Q))/(20+walk);
+   if(g>bg){bg=g;best=j}}
+  const t=best,L=layer[t],R=V[L];order.push(t);tested[t]=1;px=x[t];py=y[t];const safe=kit[t]<=thr;
+  if(safe)for(const i of nb[t])src[i]=1;else inf[t]=1;
+  let vv=0;for(const r of R)vv+=r[t]*r[t];const l=Math.sqrt(sill+nugget-vv),row=new Float64Array(n);
+  for(let i=0;i<n;i++)if(layer[i]===L)row[i]=sill*Math.exp(-Math.hypot(x[i]-x[t],y[i]-y[t])/range);
+  for(const r of R){const c=r[t];if(c!==0)for(let i=0;i<n;i++)row[i]-=c*r[i]}
+  const e=(Math.log10(Math.max(kit[t],1))-m0[t]-mu[t])/l;
+  for(let i=0;i<n;i++)if(layer[i]===L){row[i]/=l;mu[i]+=row[i]*e;va[i]-=row[i]*row[i];p[i]=prob(i)}
+  R.push(row);ms.push(performance.now()-t0)}
+ const s=[...ms].sort((a,b)=>a-b),same=order.filter((v,i)=>v===b.order[i]).length,ref=new Set(b.order),common=order.filter(v=>ref.has(v)).length;
+ return{name:b.name,wells:n,tests:order.length,match:same+"/"+order.length,common:common+"/"+order.length,setup_ms:+setup.toFixed(0),median_ms:+s[s.length>>1].toFixed(1),p95_ms:+s[Math.floor(.95*s.length)].toFixed(1),max_ms:+s[s.length-1].toFixed(1),model_memory_MB:+(order.length*n*8/1e6).toFixed(1)}}
+const $=i=>document.getElementById(i);let text="";
+async function run(){$("go").disabled=true;const D=JSON.parse($("data").textContent);
+ text="Phone test, "+new Date().toISOString()+"\nInternet: "+(navigator.onLine?"ONLINE (please repeat in airplane mode)":"offline")+"\nDevice: "+navigator.userAgent;
+ try{const h=await navigator.userAgentData?.getHighEntropyValues(["model","platformVersion"]);if(h)text+="\nModel: "+h.model+", "+navigator.userAgentData.platform+" "+h.platformVersion}catch(e){}
+ text+="\nCPU cores: "+(navigator.hardwareConcurrency||"?")+", RAM (GB, as reported): "+(navigator.deviceMemory||"?");
+ const res=[];for(const b of D){$("out").textContent=text+"\n\nRunning "+b.name+"...";await new Promise(r=>setTimeout(r,60));const r=campaign(b);res.push(r);
+  text+="\n\n"+r.name+": "+r.wells+" wells, "+r.tests+" tests\n  wells also chosen by the Python simulator: "+r.common+" (at the same step: "+r.match+")\n  one step (model update + choice of next well): median "+r.median_ms+" ms, 95% "+r.p95_ms+" ms, longest "+r.max_ms+" ms\n  set-up once: "+r.setup_ms+" ms; model memory "+r.model_memory_MB+" MB"}
+ $("out").textContent=text;$("copy").disabled=false;$("go").disabled=false;window.RESULT=res;return res}
+$("go").onclick=run;
+$("copy").onclick=()=>{const a=document.createElement("textarea");a.value=text;document.body.append(a);a.select();document.execCommand("copy");a.remove();$("copy").textContent="Copied"};
+</script></main></body></html>

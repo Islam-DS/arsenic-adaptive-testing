@@ -54,9 +54,9 @@ def fig_map():
     d = load_wells()
     u = load_bd2012()
     cols = {"≤10 µg/L": "#2c7fb8", "11-50 µg/L": "#fdae61", ">50 µg/L": "#d7191c"}
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 4.3), gridspec_kw=dict(width_ratios=[1, 1.25]))
-    for ax, df, title in ((axes[0], d, "(a) 2000-01 laboratory census (6,595 wells)"),
-                          (axes[1], u, "(b) 2012-13 upazila field-kit survey (46,976 wells)")):
+    fig, axes = plt.subplots(1, 2, figsize=(5.8, 4.4), gridspec_kw=dict(width_ratios=[1, 1.2]))
+    for ax, df, title in ((axes[0], d, "(a) 2000-01 census\n(6,595 wells)"),
+                          (axes[1], u, "(b) 2012-13 upazila survey\n(46,976 wells)")):
         cat = pd.cut(df.as_ppb, [-1, 10, 50, 1e9], labels=list(cols))
         for c, g in df.groupby(cat, observed=True):
             ax.scatter(g.x / 1000, g.y / 1000, s=0.6 if len(df) > 10000 else 1.2, c=cols[c], linewidths=0,
@@ -81,7 +81,7 @@ def fig_map():
         ax.plot([bx, bx + 1], [by, by], color="black", lw=2)
         ax.text(bx + 0.5, by + 0.03 * (y1 - y0), "1 km", ha="center", fontsize=9)
         h, l = ax.get_legend_handles_labels()
-        ax.legend(h, l, markerscale=9, frameon=False, fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
+        ax.legend(h, l, markerscale=9, frameon=False, fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.32 if df is d else -0.2), ncol=1)
     fig.tight_layout()
     fig.savefig(FIG / "fig1_map.png")
     plt.close(fig)

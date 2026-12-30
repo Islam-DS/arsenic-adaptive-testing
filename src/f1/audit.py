@@ -2,7 +2,7 @@
 
 Written separately from figures6.py and inference.py (own interpolation to the primary effort, scipy.stats.ttest_rel and
 t.interval, Holm correction from statsmodels, scipy.stats.permutation_test). It recomputes every cell of Table 2 and of
-Supplementary Tables S1-S10, and the numbers in the abstract and in selected sentences of the text, and compares them with
+Supplementary Tables S1-S15 (S16, phone timings, is a measurement), and the numbers in the abstract and in selected sentences of the text, and compares them with
 what the manuscript prints (manuscript/manuscript.md and manuscript/supplementary.md). Table S9 and the calibration
 statements are recomputed from the saved per-well predictions (results/f1_v6_calibration_predictions.csv.gz); the
 Gaussian-process predictions themselves are checked against scikit-learn in tests/test_sim4.py. The share of wells truly
@@ -477,6 +477,127 @@ def table_a10(app):
         check(f"{name}: safe 50", cells["Laboratory ≤50 µg/L (%)"], 100 * (g <= 50).mean())
 
 
+# ---------------------------------------------------------------- tables added in revision
+REV = {("joint look-ahead (spatial dependence)", "2000-01 census"): "v6_joint",
+       ("separate covariance for deep wells", "2000-01 census"): "v6_layergp", ("separate covariance for deep wells", "2012-13 upazila survey"): "v6_bd2012_layergp",
+       ("recalibrated probabilities", "2000-01 census"): "v6_recal", ("recalibrated probabilities", "2012-13 upazila survey"): "v6_bd2012_recal",
+       ("kit readings on the laboratory scale", "2000-01 census"): "v6_kitscale", ("kit readings on the laboratory scale", "2012-13 upazila survey"): "v6_bd2012_kitscale",
+       ("laboratory scale and separate deep-well covariance", "2000-01 census"): "v6_corrected",
+       ("laboratory scale and separate deep-well covariance", "2012-13 upazila survey"): "v6_bd2012_corrected"}
+
+
+def table_s11(app):
+    head, body = md_table(app, "**Table S11.**")
+    inv, cache = {v: k for k, v in SHORT.items()}, {}
+    seen = set()
+    for row in body:
+        c = dict(zip(head, row)); thr = float(c["Threshold (µg/L)"]); comp = inv[c["Comparator"]]
+        seen.add((c["Analysis"], c["Survey"]))
+        res = []
+        for t in (REV[(c["Analysis"], c["Survey"])], "v6_main" if c["Survey"].startswith("2000") else "v6_bd2012"):
+            if (t, thr) not in cache:
+                d = load(t); cache[(t, thr)] = at_effort(d[d.thr == thr])
+            res.append(paired(cache[(t, thr)], LEARN, comp))
+        name = f"Table S11 {c['Analysis']} | {c['Survey']} | {thr:g} | {c['Comparator']}"
+        check(f"{name}: main level", c["Learning, main analysis (%)"], res[1]["a"]); check(f"{name}: main difference", c["Main difference"], res[1]["diff"])
+        compare_row(name, c, res[0], {"Learning (%)": "a", "Difference (95% CI)": "ci", "*p*": "p", "Blocks": "blocks"})
+    check("Table S11: analyses shown", str(len(REV)), len(seen))
+
+
+def table_s12(app):
+    head, body = md_table(app, "**Table S12.**")
+    P = pd.read_csv(RES / "f1_v6_policy_calibration_predictions.csv.gz")
+    M = {"main analysis": "gp", "recalibrated": "recalibrated", "laboratory scale and separate deep-well covariance": "corrected"}
+    W = {"chosen by the policy": "chosen", "untested, 5% tested": "remaining 5%", "untested, 20% tested": "remaining 20%"}
+    for row in body:
+        c = dict(zip(head, row))
+        g = P[(P.area == ("census" if c["Survey"].startswith("2000") else "upazila")) & (P.thr == float(c["Threshold (µg/L)"])) &
+              (P.model == M[c["Probabilities"]]) & (P.set == W[c["Wells"]])]
+        q, y = g.p.to_numpy(), g.y.to_numpy(float)
+        k = np.minimum(np.floor(q * 10), 9)
+        e = sum(abs(q[k == j].mean() - y[k == j].mean()) * (k == j).mean() for j in range(10) if (k == j).any())
+        n = f"Table S12 {c['Survey']} {c['Threshold (µg/L)']} {c['Probabilities']} {c['Wells']}"
+        for col, v in (("Predictions", len(g)), ("Mean predicted safe (%)", 100 * q.mean()), ("Truly safe (%)", 100 * y.mean()),
+                       ("Brier", np.mean((q - y) ** 2)), ("Brier, prior", np.mean((g.p_prior - y) ** 2)), ("Calibration error", e)):
+            check(f"{n}: {col}", c[col], v, mc_se=1e-6)
+
+
+def table_s13(app):
+    head, body = md_table(app, "**Table S13.**")
+    d = pd.read_csv(RES / "f1_v6_long.csv")
+    G = {"all exposed": ("protected", "exposed"), "third with fewest safe wells": ("prot_t0", "exp_t0"), "third with most safe wells": ("prot_t2", "exp_t2")}
+    for row in body:
+        c = dict(zip(head, row)); a, b = G[c["Households"]]
+        g = d[(d.area == ("araihazar" if c["Survey"].startswith("2000") else "bd2012")) & (d.effort == int(c["Team-days per 1,000 wells"])) & (d[b] > 0)]
+        u = (100 * g[a] / g[b]).groupby([g.block, g.arm]).mean().unstack()
+        x = u["learning"] - u["sweep"]
+        n = f"Table S13 {c['Survey']} {c['Households']} {c['Team-days per 1,000 wells']}"
+        for col, arm in (("Door-to-door (%)", "sweep"), ("Learning (%)", "learning"), ("Learning, then door to door (%)", "learning20_sweep")):
+            check(f"{n}: {col}", c[col], u[arm].mean())
+        lo, hi = stats.t.interval(0.95, len(x) - 1, loc=x.mean(), scale=stats.sem(x))
+        for s, v in zip(ci_parts(c["Learning minus door-to-door (95% CI)"]), (x.mean(), lo, hi)):
+            check(f"{n}: difference", s, v)
+        check(f"{n}: blocks", c["Blocks"], len(x))
+
+
+def table_s14(app):
+    head, body = md_table(app, "**Table S14.**")
+    tags = {"2000-01 census": "v6_main", "2012-13 upazila survey": "v6_bd2012", "Census, field realism": "v6_field",
+            "Census, about 12 tests per day": "v6_t29", "2012-13, about 12 tests per day": "v6_bd2012_t29"}
+    for row in body:
+        c = dict(zip(head, row)); d = load(tags[c["Setting"]]); e = at_effort(d[d.thr == 50])
+        R = paired(e, LEARN, {"Door-to-door": "sweep|-", "Static plan": "static|-"}[c["Comparator"]])["rel"] / 100
+        n = f"Table S14 {c['Setting']} vs {c['Comparator']}"
+        check(f"{n}: relative gain", c["Relative gain (%)"], 100 * R)
+        check(f"{n}: break-even", ci_parts(c["Break-even extra cost per team-day (US$, 95% CI)"])[0], 28.80 * R)
+        check(f"{n}: doubled", c["Same, if a team-day costs twice as much (US$)"], 57.60 * R)
+        for F in (5000, 20000, 50000):
+            check(f"{n}: recover {F}", c[f"Team-days to recover US${F:,}"], F / (28.80 * R))
+
+
+def table_s15(app):
+    head, body = md_table(app, "**Table S15.**")
+    F = pd.read_csv(RES / "f1_v6_block_features.csv")
+    e = at_effort(load("v6_bd2012").query("thr == 50"))
+    m = e.groupby(["block", "arm"]).value.mean().unstack()
+    F["block"] = F.unit.str.replace("bd2012/", "", regex=False); F = F.set_index("block")
+    names = {"share of wells safe": "safe_share", "median number of wells within 100 m": "neighbours", "share of deep wells": "deep_share",
+             "clustering of safe and unsafe wells": "clustering", "share of unsafe wells with no safe well within 100 m": "no_safe_well", "number of wells": "wells"}
+    for row in body:
+        c = dict(zip(head, row)); x = F[names[c["Feature of the block"]]]
+        y = 100 * (m[LEARN] - m["sweep|-" if c["Gain over"] == "Door-to-door" else "static|-"]).reindex(x.index)
+        r = stats.spearmanr(x, y)
+        n = f"Table S15 {c['Feature of the block']} | {c['Gain over']}"
+        check(f"{n}: correlation", c["Spearman correlation"], r.statistic); check(f"{n}: p", c["*p*"], r.pvalue)
+        t = np.array_split(y.loc[x.sort_values(kind="stable").index].to_numpy(), 3)
+        for col, v in zip(("Mean gain, lowest third", "Middle third", "Highest third"), t):
+            check(f"{n}: {col}", c[col], v.mean())
+
+
+def revision_text(md):
+    """Numbers of the revision quoted in the text, by table row."""
+    cal = pd.read_csv(RES / "f1_v6_policy_calibration_predictions.csv.gz")
+    g = cal[(cal.area == "census") & (cal.thr == 10) & (cal.set == "chosen")]
+    for pat, mod in ((r"they were too low \((\d+)% against (\d+)%\)", "gp"), (r"matched the truth \((\d+)% against (\d+)%\)", "recalibrated")):
+        m = re.search(pat, md); s = g[g.model == mod]
+        check(f"Results: predicted, census 10 µg/L, {mod}", m.group(1), 100 * s.p.mean()); check(f"Results: observed, {mod}", m.group(2), 100 * s.y.mean())
+    a = md[md.index("# Abstract"): md.index("**Keywords")]
+    r = paired(at_effort(load("v6_main").query("thr == 50")), LEARN, "sweep|-", CONFIRM)
+    m = re.search(r"was ([\d.]+) percentage points \(95% CI (-?[\d.]+) to ([\d.]+); p = ([\d.]+)\)", a)
+    for s, k in zip(m.groups(), ("diff", "lo", "hi", "p")):
+        check(f"Abstract: confirmatory blocks, {k}", s, r[k])
+    c, u = cost_table("v6_t29"), cost_table("v6_bd2012_t29")
+    m = re.search(r"or from US\$([\d.]+)-([\d.]+) to US\$([\d.]+)-([\d.]+) at the field rate", a)
+    for s, v in zip(m.groups(), (c["sweep|-"]["time"], u["sweep|-"]["time"], c[LEARN]["time"], u[LEARN]["time"])):
+        check("Abstract: cost at about 12 tests per day", s, v)
+    A = load("v6_advise"); B = load("v6_main")
+    m = re.search(r"misled households from ([\d.]+)% to ([\d.]+)%\. At 10", md)
+    for s, d in zip(m.groups(), (B, A)):
+        x = d[(d.thr == 10) & (d.days == 10) & (d.arm == LEARN)]
+        x = x.assign(v=100 * (x.misled_own_share + x.misled_src_share)).groupby("block").v.mean().mean()
+        check("Results: misled at 10 µg/L", s, x)
+
+
 def text_claims(md, eff, holm_primary, holm_a5, a7):
     abstract = md[md.index("# Abstract"): md.index("**Keywords")]
     rel = {(k, c): paired(eff[k], LEARN, c)["rel"] for k in eff for c in ("sweep|-", "static|-")}
@@ -507,6 +628,7 @@ def main():
     table_a6(app)
     a7 = table_a7(app)
     table_a8(app); boot_truth_rows(app); table_a9(app, md); table_a10(app)
+    table_s11(app); table_s12(app); table_s13(app); table_s14(app); table_s15(app); revision_text(md)
     text_claims(md, eff, holm_primary, holm_a5, a7)
     A = pd.DataFrame(checks)
     A.to_csv(RES / "f1_v6_audit.csv", index=False)

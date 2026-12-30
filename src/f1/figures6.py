@@ -17,7 +17,7 @@ from data import ROOT
 
 RES, FIG = ROOT / "results", ROOT / "manuscript" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.5, "axes.spines.top": False,
                      "axes.spines.right": False, "savefig.dpi": 300})
 HEAD = "learning:gp"
 ARMS = {"sweep:-": ("Door-to-door sweep", "#9aa3ad"), "static:-": ("Static depth plan", "#7a9cc0"),
@@ -27,6 +27,10 @@ ARMS = {"sweep:-": ("Door-to-door sweep", "#9aa3ad"), "static:-": ("Static depth
         "learning:gp": ("Learning: Gaussian process", "#1d6a3a"), "oracle:-": ("Oracle (perfect knowledge)", "#222222")}
 KEYS = ["area", "split", "block", "policy", "learner", "seed", "radius", "thr", "advise", "known", "lam",
         "daily_return", "absent", "cap", "thin", "impute"]
+SHORTSET = {"2000-01 census": "Census", "2012-13 upazila survey": "Upazila survey", "2012-13, blocks outside the census area": "Upazila, outside census area",
+            "field realism (daily return, 15% absent)": "Field realism", "advise if kit ≤ ½ threshold": "Conservative rule", "no kit error": "No kit error",
+            "10 min per test": "10 min per test", "about 12 tests per day (29 min per test)": "About 12 tests per day", "2012-13 with 2000-01 survey": "Upazila, earlier survey used",
+            "capacity 5 households (10 days)": "Capacity 5 (10 days)", "distance-decay switching (10 days)": "Switching (10 days)"}
 EFFORT = 5.0     # team-days per 1,000 wells
 
 
@@ -99,7 +103,7 @@ def overlap_units():
 
 
 def curves(d, fname, title, unit="block"):
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.1))
+    fig, axes = plt.subplots(1, 2, figsize=(5.8, 3.7))
     for ax, thr in zip(axes, (50, 10)):
         s = d[(d.thr == thr) & (d.days <= 20)]
         for arm in ("sweep:-", "static:-", "adaptive:-", HEAD, "oracle:-"):
@@ -110,38 +114,39 @@ def curves(d, fname, title, unit="block"):
             m = u.groupby("days").protected_share.agg(["mean", "std", "count"])
             half = stats.t.ppf(0.975, m["count"] - 1) * m["std"] / np.sqrt(m["count"])
             lab, col = ARMS[arm]
-            ax.plot(m.index, 100 * m["mean"], color=col, lw=2.2 if arm == HEAD else 1.1,
-                    ls="--" if arm == "oracle:-" else "-", label=lab)
+            ax.plot(m.index, 100 * m["mean"], color=col, lw=2.4 if arm == HEAD else 1.5,
+                    ls={"oracle:-": "--", "sweep:-": ":", "static:-": "-."}.get(arm, "-"), label=lab)
             if arm in (HEAD, "sweep:-", "static:-"):
                 ax.fill_between(m.index, 100 * (m["mean"] - half), 100 * (m["mean"] + half), color=col, alpha=0.15, lw=0)
-        ax.set_title(f"{title}{thr} µg/L, 100 m", fontsize=8.5)
+        ax.set_title(f"{title}{thr} µg/L", fontsize=9.5)
         ax.set_xlabel(f"Field-team days per {unit}")
-        ax.set_ylabel("Exposed households protected (%)")
+        ax.set_ylabel("Exposed households\nprotected (%)")
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, fontsize=7, loc="lower center", ncol=3)
-    fig.tight_layout(rect=(0, 0.12, 1, 1)); fig.savefig(FIG / fname); plt.close(fig)
+    fig.legend(h, l, frameon=False, fontsize=9, loc="lower center", ncol=2)
+    fig.tight_layout(rect=(0, 0.21, 1, 1)); fig.savefig(FIG / fname); plt.close(fig)
 
 
 def decomposition(e_main, e_bd):
     order = ["sweep:-", "static:-", "geometry:-", "uncertainty:gp", "adaptive:-", HEAD, "oracle:-"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.0))
+    fig, axes = plt.subplots(1, 2, figsize=(5.8, 3.4), sharey=True)
     for ax, (e, title) in zip(axes, ((e_main, "2000-01 census"), (e_bd, "2012-13 upazila survey"))):
         g = unit_means(e[e.thr == 50], "protected_share").groupby("arm").protected_share
         s = g.mean().reindex(order) * 100
         half = (stats.t.ppf(0.975, g.count() - 1) * g.std(ddof=1) / np.sqrt(g.count())).reindex(order) * 100
         ax.barh(range(len(order)), s.values, color=[ARMS[a][1] for a in order],
                 xerr=half.values, error_kw=dict(lw=0.8, capsize=2, ecolor="#333333"))
-        ax.set_yticks(range(len(order)), [ARMS[a][0] for a in order], fontsize=7.5)
+        ax.set_yticks(range(len(order)), [ARMS[a][0].replace(" (", "\n(").replace(": ", ":\n") for a in order], fontsize=9)
         off = 0.02 * np.nanmax(s.values + half.values)
         for i, (v, h) in enumerate(zip(s.values, half.values)):
-            ax.text(v + h + off, i, f"{v:.1f}", va="center", fontsize=7.5)
-        ax.invert_yaxis(); ax.set_title(f"{title}, 50 µg/L", fontsize=8.5)
-        ax.set_xlabel("Protected (%), 5 team-days/1,000 wells", fontsize=7.5)
+            ax.text(v + h + off, i, f"{v:.1f}", va="center", fontsize=9)
+        ax.set_xlim(0, 1.18 * np.nanmax(s.values + half.values)); ax.set_title(title, fontsize=9.5)
+        ax.set_xlabel("Protected (%)", fontsize=9.5)
+    axes[0].invert_yaxis()
     fig.tight_layout(); fig.savefig(FIG / "fig3_decomposition.png"); plt.close(fig)
 
 
 def harm(main, adv):
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.5))
+    fig, axes = plt.subplots(1, 2, figsize=(5.8, 4.6))
     for ax, thr in zip(axes, (50, 10)):
         for d, mk, rule in ((main, "o", "kit ≤ threshold"), (adv, "s", "kit ≤ ½ threshold")):
             s = d[(d.thr == thr) & (d.days == 10)]
@@ -149,25 +154,25 @@ def harm(main, adv):
                 g = s[s.arm == arm]
                 if len(g):
                     mis = 100 * (g.misled_own_share + g.misled_src_share).mean()
-                    ax.scatter(mis, 100 * g.protected_share.mean(), color=ARMS[arm][1], marker=mk, s=38,
+                    ax.scatter(mis, 100 * g.protected_share.mean(), color=ARMS[arm][1], marker=mk, s=52,
                                label=f"{ARMS[arm][0]}; {rule}")
-        ax.set_xlabel("Exposed households misled (%)"); ax.set_ylabel("Exposed households protected (%)")
-        ax.set_title(f"2000-01 census, {thr} µg/L, 10 days", fontsize=8.5)
+        ax.set_xlabel("Misled (%)"); ax.set_ylabel("Protected (%)")
+        ax.set_title(f"Census, {thr} µg/L, 10 days", fontsize=9.5)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, fontsize=6.3, loc="lower center", ncol=2)
-    fig.tight_layout(rect=(0, 0.24, 1, 1)); fig.savefig(FIG / "fig6_harm.png"); plt.close(fig)
+    fig.legend(h, l, frameon=False, fontsize=9, loc="lower center", ncol=1)
+    fig.tight_layout(rect=(0, 0.36, 1, 1)); fig.savefig(FIG / "fig6_harm.png"); plt.close(fig)
 
 
 def forest(rows):
     r = pd.DataFrame(rows)
-    fig, ax = plt.subplots(figsize=(6.6, 0.21 * len(r) + 0.85))
+    fig, ax = plt.subplots(figsize=(5.8, 0.23 * len(r) + 0.85))
     for i, x in enumerate(r.itertuples()):
         ax.errorbar(x.diff, i, xerr=[[x.diff - x.lo], [x.hi - x.diff]], fmt="o", ms=4.5, capsize=2.5,
                     color="#1d6a3a" if "sweep" in x.comparator else "#4a7fb0")
     ax.axvline(0, color="grey", lw=0.8)
-    ax.set_yticks(range(len(r)), [f"{x.setting}: vs {x.comparator.replace(' depth plan', ' plan').replace(' sweep', '')}" for x in r.itertuples()], fontsize=8.5)
+    ax.set_yticks(range(len(r)), [f"{SHORTSET.get(x.setting, x.setting)}: vs {x.comparator.replace(' depth plan', ' plan').replace(' sweep', '')}" for x in r.itertuples()], fontsize=8.5)
     ax.invert_yaxis()
-    ax.set_xlabel("Learning minus comparator (pp; 95% t-interval)", fontsize=9.5)
+    ax.set_xlabel("Difference (percentage points)", fontsize=9.5)
     ax.tick_params(axis="x", labelsize=9)
     fig.tight_layout(); fig.savefig(FIG / "fig5_robustness.png"); plt.close(fig)
 
@@ -260,8 +265,8 @@ if __name__ == "__main__":
     except FileNotFoundError:
         adv = None
     # ---- figures
-    curves(main, "fig2_protected.png", "2000-01 census, ")
-    curves(bd, "fig4_upazila.png", "2012-13 upazila survey, ")
+    curves(main, "fig2_protected.png", "Census, ")
+    curves(bd, "fig4_upazila.png", "Upazila survey, ")
     decomposition(e_main, e_bd)
     if adv is not None:
         harm(main, adv)

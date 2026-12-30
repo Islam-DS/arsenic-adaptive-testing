@@ -66,7 +66,7 @@ def known_probs(fit_df, thr):
 
 
 def one(area, split, blk_name, blk, prior, models, policy, learner, seed, radius, thr, kit, kit_df, fieldp, days, lam,
-        advise, known, known_p, impute, cap, daily_return, absent, thin=1.0, boot_pairs=False):
+        advise, known, known_p, impute, cap, daily_return, absent, thin=1.0, boot_pairs=False, joint=0, kit_scale=False):
     key = zlib.crc32(f"{area}/{blk_name}".encode())
     rng = np.random.default_rng([seed, key, int(radius), int(thr), split, int(1000 * thin)])
     b = blk if thin >= 1 else blk.sample(frac=thin, random_state=seed).reset_index(drop=True)
@@ -79,11 +79,14 @@ def one(area, split, blk_name, blk, prior, models, policy, learner, seed, radius
         b["as_ppb"] = impute_lab(kd, b["kit_obs"].to_numpy(), rng)
         b["log_as"] = np.log10(b["as_ppb"].clip(lower=1))
     camp = Campaign(b, prior, radius, thr, rng, kit=kit, advise_frac=advise, known_frac=known, known_p=known_p)
+    if kit_scale:                 # the learner sees readings converted to the laboratory scale (944 pairs)
+        from gp_variants import kit_to_lab, to_lab_scale
+        camp.kit_log = to_lab_scale(camp.kit_log, kit_to_lab(kit_df))
     rng = np.random.default_rng([seed, key, 7, split])
     tert = tertiles(b, thr)
     t0 = time.time()
     out, n_exp = run4(camp, policy, models.get(learner), rng, fieldp, days=days, lam=lam, tertile=tert,
-                      marks_days=(0.5, 1, 2, 3, 5, 7, 10, 15, 20), cap=cap, daily_return=daily_return, absent=absent)
+                      marks_days=(0.5, 1, 2, 3, 5, 7, 10, 15, 20), cap=cap, daily_return=daily_return, absent=absent, joint=joint)
     n_t = [int(((tert == k) & ~camp.truth_safe).sum()) for k in range(3)]
     rows = []
     for r in out:
@@ -109,6 +112,24 @@ def add_kit_var(prior, models, kit_var):
         g = models["gp"]
         models = dict(models, gp=GPLearner(g.sill, g.range_m, g.nugget + kit_var))
     return prior, models
+
+
+def gp_variant(prior, models, fitb, thr, a, kitm, kit_df):
+    """Sensitivity analyses added in revision: separate deep-well covariance, recalibrated probabilities, joint look-ahead."""
+    if not (a.layer_gp or a.recal or a.joint):
+        return prior, models
+    from gp_variants import IncGP, RecalGP, fit_deep, fit_recal
+    g = models["gp"]
+    deep = fit_deep(pd.concat(fitb), prior) if a.layer_gp else None
+    gp = IncGP((g.sill, g.range_m, g.nugget), deep)
+    if a.layer_gp:
+        print(f"thr {thr:g}: shallow sill {g.sill:.3f} range {g.range_m:.0f} nugget {g.nugget:.3f} | deep sill {deep[0]:.3f} "
+              f"range {deep[1]:.0f} nugget {deep[2]:.3f}", flush=True)
+    if a.recal:
+        ab = fit_recal(fitb, prior, gp, thr, kitm, kit_df, a.impute)
+        print(f"thr {thr:g}: recalibration intercept {ab[0]:.3f} slope {ab[1]:.3f}", flush=True)
+        gp = RecalGP(IncGP((g.sill, g.range_m, g.nugget), deep), *ab)
+    return prior, dict(models, gp=gp)
 
 
 def main():
@@ -141,6 +162,11 @@ def main():
     ap.add_argument("--boot_pairs", action="store_true", help="bootstrap the 944 kit-laboratory pairs for the imputed truth")
     ap.add_argument("--buffer_m", type=float, default=0.0, help="exclude fitting wells within this distance of evaluated wells")
     ap.add_argument("--kit_nugget", action="store_true", help="add the kit-error variance (944 pairs) to the GP nugget")
+    ap.add_argument("--layer_gp", action="store_true", help="separate GP covariance parameters for deep wells")
+    ap.add_argument("--recal", action="store_true", help="logistic recalibration of P(safe) fitted on the fitting half")
+    ap.add_argument("--joint", type=int, default=0, help="joint draws for the look-ahead terms (0: independence)")
+    ap.add_argument("--kit_scale", action="store_true", help="convert kit readings to the laboratory scale for the learner; in "
+                    "the 2012-13 survey the depth prior and the GP are then fitted to imputed laboratory values")
     a = ap.parse_args()
 
     lams = {}
@@ -156,6 +182,8 @@ def main():
     os.environ["F1_ZERO_AS"] = str(a.zero_as)          # read by sim2.Campaign in every worker
     if a.area != "araihazar":                          # fitting data are kit readings: same transform
         d0["log_as"] = np.log10(np.clip(np.where(d0["as_ppb"] == 0, a.zero_as, d0["as_ppb"]), 1, None))
+    if a.kit_scale and a.impute:                       # fitting data on the laboratory scale too (one fixed imputation)
+        d0["log_as"] = np.log10(np.clip(impute_lab(kit_df, d0["as_ppb"].to_numpy(), np.random.default_rng(944)), 1, None))
     kit_var = 0.0
     if a.kit_nugget:
         kl = np.log10(np.clip(np.where(kit_df["kit"] == 0, a.zero_as, kit_df["kit"]), 1, None))
@@ -182,6 +210,7 @@ def main():
                     fitb = [g[tree.query(g[["x", "y"]].to_numpy())[0] > a.buffer_m].reset_index(drop=True) for g in fitb]
                     fitb = [g for g in fitb if len(g)]
                 prior, models = add_kit_var(*build_models(fitb, thr, 0, a.learners), kit_var)
+                prior, models = gp_variant(prior, models, fitb, thr, a, kitm, kit_df)
                 kp = known_probs(pd.concat(fitb), thr) if a.known < 0 else None
                 targets += [(b, g, prior, models, kp) for b, g in halves[ev].items()]
         if a.min_known:
@@ -192,7 +221,7 @@ def main():
                     for lr in (a.learners if pol in ("learning", "uncertainty") else ["prior"]):
                         jobs.append((a.area, split, b, blk, prior, models, pol, lr, seed, radius, thr, kitm, kit_df,
                                      fieldp, a.days, lam, a.advise, a.known, kp, a.impute, a.cap, a.daily_return,
-                                     a.absent, thin, a.boot_pairs))
+                                     a.absent, thin, a.boot_pairs, a.joint, a.kit_scale))
     print(len(jobs), "campaigns", flush=True)
     t = time.time()
     rows = Parallel(n_jobs=a.jobs, verbose=2)(delayed(one)(*j) for j in jobs)

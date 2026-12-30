@@ -1,4 +1,4 @@
-"""Write manuscript/supplementary.md (Text S1, Figures S1-S2, Tables S1-S10) from the results.
+"""Write manuscript/supplementary.md (Text S1, Figures S1-S2, Tables S1-S16) from the results.
 
     python -X utf8 manuscript/make_supplementary.py
 
@@ -68,13 +68,13 @@ The score $g_j$ of Equation (1) is computed for every untested well *j*. $N(j)$ 
 
 ## Depth Prior, Gaussian Process and Kit Readings
 
-Depth classes are <30, 30-50, 50-70, 70-100, 100-150 and ≥150 ft, and unknown depth. For each class the prior mean $m$ and standard deviation $\sigma$ of $y = \log_{10} \max(\mathrm{As}, 1)$ are estimated on the fitting half. The residual $z = y - m$ is modelled as a zero-mean Gaussian process with covariance $C(h) = \sigma_s^2 \exp(-h/\rho)$ and nugget $\tau^2$, on planar coordinates in metres (local projection, not standardised). Hyperparameters are fitted by maximum likelihood (scikit-learn GaussianProcessRegressor with a constant kernel times a Matérn kernel with $\nu = 0.5$, plus a white-noise kernel; bounds 0.001-5, 10-5,000 m and 0.0001-2) on 1,500 shallow wells drawn at random from the fitting half (one subsample per fitting half and threshold); the fitted hyperparameters are reused across the campaign replicates of that split. Deep (>100 ft) and shallow wells form separate layers with the same hyperparameters, and an untested well is conditioned only on tested wells of its own layer (wells of unknown depth are shallow). The posterior is computed by Cholesky decomposition.
+Depth classes are <30, 30-50, 50-70, 70-100, 100-150 and ≥150 ft, and unknown depth. For each class the prior mean $m$ and standard deviation $\sigma$ of $y = \log_{10} \max(\mathrm{As}, 1)$ are estimated on the fitting half. The residual $z = y - m$ is modelled as a zero-mean Gaussian process with covariance $C(h) = \sigma_s^2 \exp(-h/\rho)$ and nugget $\tau^2$, on planar coordinates in metres (local projection, not standardised). Hyperparameters are fitted by maximum likelihood (scikit-learn GaussianProcessRegressor with a constant kernel times a Matérn kernel with $\nu = 0.5$, plus a white-noise kernel; bounds 0.001-5, 10-5,000 m and 0.0001-2) on 1,500 shallow wells drawn at random from the fitting half (one subsample per fitting half and threshold). The fitted hyperparameters are reused across the campaign replicates of that split. Deep (>100 ft) and shallow wells form separate layers with the same hyperparameters, and an untested well is conditioned only on tested wells of its own layer (wells of unknown depth are shallow). The posterior is computed by Cholesky decomposition.
 
 Kit readings are ordered categories (0, 10, 25, 50, 100, 200, 300, 500 and about 1000 µg/L) and enter the model as $y = \log_{10} \max(\mathrm{reading}, 1)$, so a reading of 0 gives $y = 0$. In the upazila survey the model is fitted to kit readings, so its nugget includes kit error. In the census it is fitted to laboratory values, which the simulator treats as the truth, so its nugget contains no kit error. In the sensitivity analysis of Table S7, the kit-error variance $\kappa^2 = 0.113$ (variance of $\log_{10}$ kit minus $\log_{10}$ laboratory value over the 944 pairs) is added once to the census nugget. Because $\kappa^2$ is measured against the laboratory value, which is the truth by construction, it contains no laboratory error and nothing is counted twice. The covariance of the observed readings becomes $\mathbf{K} + (\tau^2 + \kappa^2)\mathbf{I}$, and the predictive variance then refers to the kit reading the team will see. In the census, the kit reading for a well is drawn at random from the 25 of the 944 kit-laboratory pairs (Table S10) whose laboratory values are closest (in $\log_{10}$) to the well's laboratory value. In the upazila survey, the recorded kit reading is observed and the true laboratory value of each well is drawn for each run from the pairs with the same kit reading.
 
 ## Field Realism, Productivity and Capacity
 
-Under field realism the team starts each day at a base well (the well nearest the block centroid). A well is chosen only if the walk to it, the test and the walk back to the base all fit in the remaining working day; when no well fits, the team walks back and the next day starts at the base. A visit fails with probability 0.15 (owner absent); the time is spent and the well can be retried on a later day. The field-calibrated scenario lengthens each test to 29 minutes, which gives about 12 tests per team-day, as reported in the field. Without these options the working time is continuous, so a team that ends a day far from where it started begins the next day there. Capacity-limited protection assigns informed exposed households to truly safe sources within *r*, each source serving at most five households, nearest pair first; a maximum-flow assignment, which maximises the number assigned, is reported alongside (Table S1). In the earlier-survey scenario, wells with a 2000-2001 value enter the score only through the calibrated probability $P(\text{safe now} \mid \text{old status})$ until they are tested; their old values are not used as Gaussian-process observations.
+Under field realism the team starts each day at a base well (the well nearest the block centroid). A well is chosen only if the walk to it, the test and the walk back to the base all fit in the remaining working day. When no well fits, the team walks back and the next day starts at the base. A visit fails with probability 0.15 (owner absent). The time is spent and the well can be retried on a later day. The field-calibrated scenario lengthens each test to 29 minutes, which gives about 12 tests per team-day, as reported in the field. Without these options the working time is continuous, so a team that ends a day far from where it started begins the next day there. Capacity-limited protection assigns informed exposed households to truly safe sources within *r*, each source serving at most five households, nearest pair first; a maximum-flow assignment, which maximises the number assigned, is reported alongside (Table S1). In the earlier-survey scenario, wells with a 2000-2001 value enter the score only through the calibrated probability $P(\text{safe now} \mid \text{old status})$ until they are tested. Their old values are not used as Gaussian-process observations.
 
 ## Costings
 
@@ -86,7 +86,29 @@ For a comparison, $d_b$ is the mean over the runs of block *b* of the paired dif
 
 ## Further Checks of the Evaluation
 
-*Imputed truth.* The 944 kit-laboratory pairs were resampled with replacement; each of 20 replicates of the upazila campaigns (2 splits × 10 runs) imputed the laboratory truth from its own resample, shared by all blocks and policies (Table S8). The distribution of laboratory values within each kit category is in Table S10. *Exclusion buffer.* Fitting wells within 600 m (about twice the fitted range) of any evaluated well were removed before the depth prior and the Gaussian process were fitted (Table S7). During a campaign the Gaussian process is conditioned only on wells tested in the evaluated block, so the fitting half supplies only the prior and the hyperparameters. *Calibration.* On held-out blocks, a random 5% or 20% of the wells were treated as tested and the probability that each remaining well is truly safe was predicted (Table S9, Figure S2).
+*Imputed truth.* The 944 kit-laboratory pairs were resampled with replacement. Each of 20 replicates of the upazila campaigns (2 splits × 10 runs) imputed the laboratory truth from its own resample, shared by all blocks and policies (Table S8). The distribution of laboratory values within each kit category is in Table S10. *Exclusion buffer.* Fitting wells within 600 m (about twice the fitted range) of any evaluated well were removed before the depth prior and the Gaussian process were fitted (Table S7). During a campaign the Gaussian process is conditioned only on wells tested in the evaluated block, so the fitting half supplies only the prior and the hyperparameters. *Calibration.* On held-out blocks, a random 5% or 20% of the wells were treated as tested and the probability that each remaining well is truly safe was predicted (Table S9, Figure S2).
+
+## Analyses Added in Revision
+
+These analyses were added after peer review. None changes the main analysis, whose design was fixed before its final runs. All use the same simulator, blocks, splits, seeds and look-ahead weights.
+
+*Spatial dependence in the look-ahead terms.* Equation (1) treats the states of neighbouring untested wells as independent in $Q_j$ and multiplies separate probabilities in $U_j$, although the Gaussian process correlates them. In the joint version, 400 joint draws of the status of all untested wells are taken from the posterior of the Gaussian process at every step; $U_j$ and $Q_j$ are then averages over the draws in which *j* is safe or unsafe, so the dependence is kept (census; Table S11).
+
+*Deep wells.* Sill, range and nugget were fitted separately to at most 1,500 deep wells of the fitting half, by the same maximum-likelihood procedure, and used for the deep layer (both surveys; Table S11).
+
+*Recalibration.* On each fitting half, wells of every block were treated as tested at random (5% and 20%), and a logistic regression of the true status on the logit of the Gaussian-process probability gave an intercept and a slope that were then applied to every prediction in the evaluated blocks. No evaluated block was used (both surveys; Tables S11 and S12).
+
+*Kit scale.* The kit reads on average about 1.5 times the laboratory value (mean $\log_{10}$ difference 0.18 over the 944 pairs). Each reading was replaced, for the Gaussian process only, by the mean $\log_{10}$ laboratory value of its kit category. In the upazila survey the depth prior and the Gaussian process were then fitted to imputed laboratory values. We tested this because the bias could explain the under-prediction of safe wells in the census at 10 µg/L. Alone, it did not change the ranking of the policies (Table S11). Combined with separate parameters for deep wells, the form in which calibration was tested, it removed only part of the under-prediction at 10 µg/L and worsened calibration at 50 µg/L (Table S12), so it was not adopted.
+
+*Calibration within the policy.* During campaigns of 20 team-days run by the learning policy, the probability assigned to each well at the moment it was chosen was stored and compared with its true status. The probabilities of all wells still untested when 5% and 20% of the wells had been tested by the policy were compared in the same way (split 0; Table S12).
+
+*Longer campaigns.* Campaigns were continued to 80 team-days per 1,000 wells, when all wells had been tested. A mixed policy followed the learning policy for 20 team-days per 1,000 wells and then went door to door (Table S13).
+
+*Break-even.* For the same field effort, let *R* be the ratio of households protected by the learning policy and by a comparator (pooled) and *c* the cost of a team-day that both share. The learning policy stays cheaper per person protected while its extra cost per team-day is below $c(R - 1)$, and a fixed extra cost *F* is recovered after $F / (c(R - 1))$ team-days. Intervals are from 5,000 bootstrap samples of the blocks. Costs shared by both policies raise *c* and therefore the threshold (Table S14).
+
+*Conditions for the gain.* Over the 52 upazila blocks, the gain over door-to-door testing and over the static plan was correlated (Spearman) with features of the block computed from the kit readings (Table S15).
+
+*Computing.* The Gaussian process is updated by adding one row to its Cholesky factor after each test, which gives the same predictions as refitting. The complete step (update, prediction for all untested wells, score and choice) was written in JavaScript as a single web page without network requests and run on a phone in airplane mode for the largest block of each survey (Table S16).
 
 # Supplementary Figures and Tables
 
@@ -137,7 +159,7 @@ def main():
                      r"L{2.6cm}R{1.2cm}L{1.6cm}L{1.8cm}R{1.2cm}R{1.4cm}L{2.4cm}R{1.0cm}R{1.0cm}", A3, blank_repeats=("Survey",)))
     # A4: history
     A4 = pd.DataFrame(HISTORY, columns=["Version", "Design", "Evaluated on", "Status"])
-    out.append(table("**Table S4.** Design and analysis history. Earlier versions were evaluated on held-out blocks before the present design was fixed; the outcome, score and comparators changed between versions as shown. The primary endpoint of v6 was declared before its final runs. Note: the Scopus search cited in the Introduction used TITLE-ABS-KEY(arsenic AND (well∗ OR tubewell∗) AND (test∗ OR screening OR sampling)), 1995-2026, retrieved 24 November 2026 (5,348 records, 5,212 with reference lists).",
+    out.append(table("**Table S4.** Design and analysis history. Earlier versions were evaluated on held-out blocks before the present design was fixed. The outcome, score and comparators changed between versions as shown. The primary endpoint of v6 was declared before its final runs. Note: the Scopus search cited in the Introduction used TITLE-ABS-KEY(arsenic AND (well∗ OR tubewell∗) AND (test∗ OR screening OR sampling)), 1995-2026, retrieved 24 November 2026 (5,348 records, 5,212 with reference lists).",
                      r"L{1.6cm}L{8.0cm}L{3.8cm}L{3.6cm}", A4))
     # A5: further tests
     T5 = pd.read_csv(R / "f1_v6_table_S5.csv")
@@ -178,7 +200,7 @@ def main():
     A8 = pd.DataFrame({"Quantity": T8.quantity.str.replace("ug/L", "µg/L"), "Replicates": T8.replicates,
                        "Mean": T8["mean"].map(fmt), "2.5-97.5 percentile": [f"{a:.1f} to {b:.1f}" for a, b in zip(T8.lo, T8.hi)],
                        "Replicates positive": T8.positive})
-    out.append(table("**Table S8.** Uncertainty of the imputed laboratory truth in the 2012-13 upazila survey. The 944 kit-laboratory pairs were resampled with replacement; the share of the 46,976 wells truly safe is from 200 bootstrap samples, and the policy comparisons (5 team-days per 1,000 wells, 50 µg/L, 100 m; mean over 52 blocks) are from 20 bootstrap replicates of the campaigns, each with its own resampled pairs shared by all blocks and policies.",
+    out.append(table("**Table S8.** Uncertainty of the imputed laboratory truth in the 2012-13 upazila survey. The 944 kit-laboratory pairs were resampled with replacement. The share of the 46,976 wells truly safe is from 200 bootstrap samples, and the policy comparisons (5 team-days per 1,000 wells, 50 µg/L, 100 m; mean over 52 blocks) are from 20 bootstrap replicates of the campaigns, each with its own resampled pairs shared by all blocks and policies.",
                      r"L{5.0cm}R{1.6cm}R{1.4cm}R{2.6cm}R{2.0cm}", A8))
     # A9: calibration of P(safe)
     T9 = pd.read_csv(R / "f1_v6_calibration.csv")
@@ -188,7 +210,7 @@ def main():
                        "Layer": T9.layer, "Predictions": T9.n.astype(int), "Truly safe (%)": (100 * T9.safe_share).map(fmt),
                        "Brier, GP": T9.brier_gp.map("{:.3f}".format), "Brier, prior": T9.brier_prior.map("{:.3f}".format),
                        "Log loss, GP": T9.logloss_gp.map("{:.3f}".format), "Log loss, prior": T9.logloss_prior.map("{:.3f}".format)})
-    out.append(table("**Table S9.** Held-out calibration experiment for the predicted probability that a well is safe (split 0, both directions of cross-fitting, 3 repetitions). The tested wells were chosen at random, not by an adaptive policy: a random 5% or 20% of the wells of each block were treated as tested, and the Gaussian process (GP) fitted on the other half, or the depth prior alone, predicted the remaining wells; lower Brier score and log loss are better. Reliability diagrams are in Figure S2.",
+    out.append(table("**Table S9.** Held-out calibration experiment for the predicted probability that a well is safe (split 0, both directions of cross-fitting, 3 repetitions). The tested wells were chosen at random, not by an adaptive policy: a random 5% or 20% of the wells of each block were treated as tested, and the Gaussian process (GP) fitted on the other half, or the depth prior alone, predicted the remaining wells. Lower Brier score and log loss are better. Reliability diagrams are in Figure S2.",
                      r"L{2.2cm}R{1.2cm}R{1.2cm}L{1.2cm}R{1.4cm}R{1.2cm}R{1.2cm}R{1.2cm}R{1.3cm}R{1.3cm}", A9,
                      blank_repeats=("Survey", "Threshold (µg/L)", "Wells tested (%)")))
     out.append("![**Figure S2.** Reliability of the Gaussian-process probability that a well is safe on held-out blocks: observed share of truly safe wells against the mean predicted probability, by decile of prediction (deciles with at least 30 wells), for 5% and 20% of wells tested and both thresholds.](figures/figS2_calibration.png)\n")
@@ -199,6 +221,62 @@ def main():
                         "Laboratory ≤10 µg/L (%)": (100 * T10.safe10).map(fmt), "Laboratory ≤50 µg/L (%)": (100 * T10.safe50).map(fmt)})
     out.append(table("**Table S10.** Laboratory arsenic by field-kit category in the 944 kit-laboratory pairs used for the kit-error model (census) and for imputing the laboratory truth (upazila survey). Readings of 999 and 1000 µg/L are the top category, coded both ways in the source data.",
                      r"R{2.2cm}R{1.4cm}R{2.8cm}R{2.6cm}R{2.6cm}", A10))
+    # S11: analyses added in revision
+    T = pd.read_csv(R / "f1_v6_revision_sensitivity.csv")
+    f2 = "{:.2f}".format
+    order = {n: i for i, n in enumerate(("joint look-ahead (spatial dependence)", "separate covariance for deep wells", "recalibrated probabilities",
+                                         "kit readings on the laboratory scale", "laboratory scale and separate deep-well covariance"))}
+    T = T.assign(o=T.analysis.map(order), s=T.survey.ne("2000-01 census")).sort_values(["o", "s", "thr"], ascending=[True, True, False], kind="stable")
+    A = pd.DataFrame({"Analysis": T.analysis, "Survey": T.survey, "Threshold (µg/L)": T.thr.astype(int),
+                      "Comparator": T.comparator.map(SHORT).fillna(T.comparator), "Learning, main analysis (%)": T.learning_base.map(fmt),
+                      "Learning (%)": T.a_pct.map(fmt), "Main difference": T.base_diff.map(fmt),
+                      "Difference (95% CI)": [ci(*x) for x in zip(T["diff"], T.lo, T.hi)], "*p*": T.p.map(p), "Blocks": T.units_positive})
+    out.append(table("**Table S11.** Analyses added in revision that change the probabilities used by the learning policy (Text S1). Same design as the main analysis (5 team-days per 1,000 wells, 100 m); difference between the learning policy and each comparator in percentage points, next to the difference in the main analysis; paired *t*-test over blocks, unadjusted.",
+                     r"L{2.8cm}L{2.0cm}R{1.3cm}L{1.8cm}R{1.4cm}R{1.2cm}R{1.4cm}L{2.2cm}R{1.0cm}R{0.9cm}", A, blank_repeats=("Analysis", "Survey")))
+    # S12: calibration within the policy
+    T = pd.read_csv(R / "f1_v6_policy_calibration.csv")
+    mo = {"gp": "main analysis", "recalibrated": "recalibrated", "corrected": "laboratory scale and separate deep-well covariance"}
+    so = {"chosen": 0, "remaining 5%": 1, "remaining 20%": 2}
+    T = T.assign(m=T.model.map({k: i for i, k in enumerate(mo)}), o=T.set.map(so)).sort_values(["area", "thr", "m", "o"], ascending=[True, False, True, True])
+    A = pd.DataFrame({"Survey": T.area.map({"census": "2000-01 census", "upazila": "2012-13 upazila survey"}), "Threshold (µg/L)": T.thr.astype(int),
+                      "Probabilities": T.model.map(mo), "Wells": T.set.map({"chosen": "chosen by the policy", "remaining 5%": "untested, 5% tested", "remaining 20%": "untested, 20% tested"}),
+                      "Predictions": T.n.astype(int), "Mean predicted safe (%)": (100 * T.predicted).map(fmt), "Truly safe (%)": (100 * T.observed).map(fmt),
+                      "Brier": T.brier.map("{:.3f}".format), "Brier, prior": T.brier_prior.map("{:.3f}".format), "Calibration error": T.ece.map("{:.3f}".format)})
+    out.append(table("**Table S12.** Calibration of the probability that a well is safe within campaigns run by the learning policy itself, where the tested wells are chosen adaptively (100 m; split 0). Brier, prior: Brier score of the depth prior on the same wells; calibration error: mean absolute difference between predicted probability and observed share over ten equal-width bins, weighted by the number of predictions.",
+                     r"L{2.0cm}R{1.3cm}L{2.8cm}L{2.4cm}R{1.5cm}R{1.6cm}R{1.2cm}R{1.0cm}R{1.0cm}R{1.4cm}", A, blank_repeats=("Survey", "Threshold (µg/L)", "Probabilities")))
+    # S13: longer campaigns
+    T = pd.read_csv(R / "f1_v6_long_summary.csv")
+    T = T[T.effort.isin([5, 10, 20, 30, 40, 50, 60])].assign(o=lambda x: x.group.map({"all": 0, "t0": 1, "t1": 2, "t2": 3})).sort_values(["area", "o", "effort"])
+    T = T[T.group != "t1"]
+    A = pd.DataFrame({"Survey": T.area.map({"araihazar": "2000-01 census", "bd2012": "2012-13 upazila survey"}),
+                      "Households": T.group.map({"all": "all exposed", "t0": "third with fewest safe wells", "t2": "third with most safe wells"}),
+                      "Team-days per 1,000 wells": T.effort.astype(int), "Door-to-door (%)": T.sweep.map(fmt), "Learning (%)": T.learning.map(fmt),
+                      "Learning, then door to door (%)": T.mixed20.map(fmt), "Learning minus door-to-door (95% CI)": [ci(*x) for x in zip(T["diff"], T.lo, T.hi)], "Blocks": T.blocks})
+    out.append(table("**Table S13.** Longer campaigns: exposed households protected (%) by the local share of safe wells (tertiles as in Table S3), for door-to-door testing, the learning policy, and the learning policy for 20 team-days per 1,000 wells followed by door-to-door testing (50 µg/L, 100 m; 2 splits; 4 runs per split in the census and 2 in the upazila survey). Door-to-door testing has tested every well by 60 team-days. Blocks without exposed households in a third are left out of that row.",
+                     r"L{2.4cm}L{3.0cm}R{1.8cm}R{1.6cm}R{1.4cm}R{2.0cm}L{3.0cm}R{1.0cm}", A, blank_repeats=("Survey", "Households")))
+    # S14: break-even
+    T = pd.read_csv(R / "f1_v6_breakeven.csv")
+    A = pd.DataFrame({"Setting": T.setting, "Comparator": T.comparator, "Relative gain (%)": T.rel_gain.map("{:.0f}".format),
+                      "Break-even extra cost per team-day (US$, 95% CI)": [ci(*x) for x in zip(T.extra_per_day, T.extra_lo, T.extra_hi)],
+                      "Same, if a team-day costs twice as much (US$)": T.extra_per_day_double.map(fmt),
+                      **{f"Team-days to recover US${F:,}": T[f"days_to_recover_{F}"].map("{:.0f}".format) for F in (5000, 20000, 50000)}})
+    out.append(table("**Table S14.** Break-even analysis at the primary effort (50 µg/L, 100 m). Extra cost per team-day at which the learning policy still costs no more per person protected than the comparator, with a shared field cost of US$28.80 per team-day, and the number of team-days after which a fixed extra cost (software, phones, training) is recovered if there is no extra daily cost.",
+                     r"L{3.2cm}L{1.8cm}R{1.4cm}R{3.2cm}R{2.4cm}R{1.6cm}R{1.6cm}R{1.6cm}", A, blank_repeats=("Setting",)))
+    # S15: conditions for the gain
+    T = pd.read_csv(R / "f1_v6_block_drivers.csv")
+    fl = {"safe_share": "share of wells safe", "neighbours": "median number of wells within 100 m", "deep_share": "share of deep wells",
+          "clustering": "clustering of safe and unsafe wells", "no_safe_well": "share of unsafe wells with no safe well within 100 m", "wells": "number of wells"}
+    A = pd.DataFrame({"Feature of the block": T.feature.map(fl), "Median (range)": [f"{a:.2f} ({b:.2f} to {c:.2f})" if c <= 1 else f"{a:.0f} ({b:.0f} to {c:.0f})" for a, b, c in zip(T["median"], T["min"], T["max"])],
+                      "Gain over": T.outcome.map({"gain_sweep": "Door-to-door", "gain_static": "Static plan"}), "Spearman correlation": T.rho.map(f2), "*p*": T.p.map(p),
+                      "Mean gain, lowest third": T.low_third.map(fmt), "Middle third": T.mid_third.map(fmt), "Highest third": T.high_third.map(fmt)})
+    out.append(table("**Table S15.** Conditions under which the learning policy gains most: correlation over the 52 upazila blocks between the gain (percentage points, primary effort, 50 µg/L, 100 m) and features of the block, and mean gain in thirds of the blocks. Clustering: observed minus expected share of neighbours within 100 m with the same status. Exploratory; *p* unadjusted.",
+                     r"L{4.4cm}L{3.0cm}L{1.8cm}R{1.6cm}R{1.0cm}R{1.6cm}R{1.4cm}R{1.4cm}", A, blank_repeats=("Feature of the block", "Median (range)")))
+    # S16: computing
+    T = pd.read_csv(R / "f1_v6_phone_timing.csv")
+    A = pd.DataFrame({"Block": T.block, "Wells": T.wells, "Tests": T.tests, "Median time per step (ms)": T.median_ms, "95th percentile (ms)": T.p95_ms, "Longest (ms)": T.max_ms,
+                      "Set-up (ms)": T.setup_ms, "Model memory (MB)": T.memory_mb, "Same wells chosen as in the simulator": T.same})
+    out.append(table(f"**Table S16.** Time for one complete step of the learning policy (model update, prediction for all untested wells and choice of the next well) on a smartphone in airplane mode ({T.device[0]}) in the largest block of each survey. Two earlier runs on the same phone gave medians of 0.7 and 2.1 ms, a longest step of 11.1 ms and the same wells.",
+                     r"L{3.4cm}R{1.2cm}R{1.2cm}R{1.8cm}R{1.8cm}R{1.4cm}R{1.4cm}R{1.8cm}R{2.6cm}", A))
     (M / "supplementary.md").write_text("\n".join(out), encoding="utf-8")
     print("supplementary.md written:", sum(len(x.splitlines()) for x in out), "lines")
 

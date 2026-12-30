@@ -56,7 +56,10 @@ def _capacity_optimal(camp, cand_h, src, cap):
 
 
 def run4(camp, policy, learner, rng, fieldp=Field(), days=10, lam=0.1, tertile=None, marks_days=(1, 5, 10),
-         cap=5, daily_return=False, absent=0.0):
+         cap=5, daily_return=False, absent=0.0, sweep_after=None, joint=0):
+    """sweep_after: working days after which the team tests the remaining wells door to door (None: never).
+    joint: number of joint draws of the untested wells' status used for the look-ahead terms U and Q instead of the
+    product of marginal probabilities (0: independence, as in the article's main analysis)."""
     n = camp.n
     A, D = camp.A, camp.D
     exposed = ~camp.truth_safe
@@ -76,6 +79,7 @@ def run4(camp, policy, learner, rng, fieldp=Field(), days=10, lam=0.1, tertile=N
     base = int(np.argmin(((camp.X - camp.X.mean(0)) ** 2).sum(1)))
     pos = camp.X[base] if daily_return else camp.X[rng.integers(n)]
     minutes, day = 0.0, 0
+    rng_joint = np.random.default_rng(20261230)       # separate stream: the main draws stay paired
     limit = days * fieldp.day_min
     marks = [m * fieldp.day_min for m in sorted(marks_days) if m <= days]
     out = []
@@ -130,7 +134,7 @@ def run4(camp, policy, learner, rng, fieldp=Field(), days=10, lam=0.1, tertile=N
                     break
                 continue
             cand, walk, cost = cand[ok], walk[ok], cost[ok]
-        if policy == "sweep":
+        if policy == "sweep" or (sweep_after is not None and minutes >= sweep_after * fieldp.day_min):
             jc = int(np.argmin(walk + rng.uniform(0, 1e-6, len(cand))))
         else:
             if policy in ("learning", "uncertainty"):
@@ -163,6 +167,15 @@ def run4(camp, policy, learner, rng, fieldp=Field(), days=10, lam=0.1, tertile=N
                 lq = np.asarray(A[cand] @ (untested * np.log(1 - pc))).ravel() - np.log(1 - pc[cand])
                 Q = 1 - np.exp(lq)
                 pj = pc[cand]
+                if joint and policy == "learning":
+                    S = learner.sample_safe(camp, np.flatnonzero(tested), joint, rng_joint).astype(float)
+                    Sj = S[:, cand].T
+                    ps = Sj.mean(1)
+                    unsafe_nb = A[cand] @ ((untested * (1 - s)) * (1 - S)).T        # self drops out when j is safe
+                    any_safe = (A[cand] @ S.T) > 0                                  # self is unsafe in the Q term
+                    Uj, Qj = (Sj * unsafe_nb).mean(1), ((1 - Sj) * any_safe).mean(1)
+                    U = np.where(ps > 0, Uj / np.maximum(ps, EPS), U)
+                    Q = np.where(ps < 1, Qj / np.maximum(1 - ps, EPS), Q)
                 g = pj * (E + lam * U) + (1 - pj) * (s[cand] + lam * Q)
             jc = int(np.argmax(g / cost + rng.uniform(0, 1e-12, len(cand))))
         j = cand[jc]

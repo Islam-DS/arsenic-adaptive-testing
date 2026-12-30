@@ -84,3 +84,11 @@ The design history is summarised in Table S4 of the article. This file records t
   one author-name match is a different Chipeta, a 2005 Malawi water-sector report).
 - 2012-13 workbook provenance stated in Methods and data/README.md.
 - manuscript/check_submission.py: submission PDF, zip source and figures match the current audited sources.
+
+## First revision (2026-12-30, after peer review)
+- The main analysis (v6_main, v6_bd2012) is unchanged. Added: results/run_rev1.sh (separate deep-well covariance, recalibration, joint look-ahead)
+  and results/run_rev2.sh (kit readings on the laboratory scale, alone and with separate deep-well covariance), policy_calibration.py,
+  experiment_long.py, practice.py (break-even, block features, long-campaign summary), revision_tables.py; Tables S11-S16.
+- The kit-scale correction was tested as a possible cause of the under-prediction at 10 ug/L. It explained part of it, did not separate learning
+  from adaptive in the census at 10 ug/L (0.6 points, p = 0.053) and worsened calibration at 50 ug/L, so it was not adopted.
+- src/phone_test: the step of the learning policy in JavaScript, one page without network requests (results/f1_v6_phone_timing.csv).

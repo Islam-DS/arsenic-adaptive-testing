@@ -6,9 +6,9 @@
    supplementary.md;
 3. every figure in the zip and in submission/figures is byte-identical to manuscript/figures;
 4. the text of submission/manuscript_MDPI_latex.pdf equals that of a fresh compilation of the zip (the version line,
-   which carries the build date, is ignored) and contains every number of Tables 1-2; the text of
+   which carries the build date, is ignored) and contains every number of Tables 1-3; the text of
    submission/supplementary.pdf equals that of manuscript/supplementary/supplementary.pdf and contains every number of
-   Tables S1-S10.
+   Tables S1-S16.
 Exits with status 1 on any failure.
 """
 import hashlib, pathlib, re, subprocess, sys, tempfile, zipfile
@@ -86,11 +86,11 @@ def main():
         fresh = pdf_text(pathlib.Path(d) / "main.pdf")
     main_text = pdf_text(SUB / "manuscript_MDPI_latex.pdf")
     ok(main_text == fresh, "submitted manuscript PDF text = fresh compilation of the submitted source")
-    numbers_in(table_numbers((M / "manuscript.md").read_text(encoding="utf-8")), main_text, "Tables 1-2")
+    numbers_in(table_numbers((M / "manuscript.md").read_text(encoding="utf-8")), main_text, "Tables 1-3")
     supp_text = pdf_text(SUB / "supplementary.pdf")
     ok(supp_text == pdf_text(M / "supplementary" / "supplementary.pdf"), "submitted supplementary PDF = compiled supplementary source")
-    numbers_in(table_numbers(before), supp_text, "Tables S1-S10")
-    for item in ["Text S1", "Figure S1", "Figure S2"] + [f"Table S{i}" for i in range(1, 11)]:
+    numbers_in(table_numbers(before), supp_text, "Tables S1-S16")
+    for item in ["Text S1", "Figure S1", "Figure S2"] + [f"Table S{i}" for i in range(1, 17)]:
         ok(re.search(re.escape(item) + r"(?!\d)", main_text) is not None, f"{item} is cited in the manuscript")
     if fails:
         sys.exit(1)

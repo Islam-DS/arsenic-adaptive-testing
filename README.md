@@ -38,8 +38,11 @@ See [`data/README.md`](data/README.md) for sources, licences and checksums:
 | `figures6.py` | primary endpoint (Holm-adjusted), Tables S1-S3 and Figures 2-6 |
 | `inference.py` | permutation and Wilcoxon tests, confirmatory blocks, super-blocks, Monte Carlo error, costings, sensitivity and bootstrap analyses (Tables S5-S8, S10) and Figure S1 |
 | `calibration.py` | calibration of the predicted probabilities on held-out blocks (Table S9, Figure S2) |
+| `gp_variants.py` | incremental Gaussian process, separate deep-well covariance, recalibration, joint sampling, kit scale (added in revision) |
+| `revision_tables.py`, `policy_calibration.py`, `experiment_long.py`, `practice.py` | analyses added in revision: Tables S11, S12, S13, and S13-S15 (long-campaign summary, break-even, block features) |
+| `../phone_test/` | the step of the learning policy in JavaScript, one page without network requests (Table S16; log in `results/f1_v6_phone_test_log.txt`) |
 | `figures.py` | Figure 1 (map) |
-| `audit.py` | independent recomputation of every cell of Table 2 and Tables S1-S10 and of the numbers in the abstract and selected sentences (Table S9 from the saved per-well predictions; the Gaussian-process predictions are checked against scikit-learn in the tests); exits with an error if any value differs beyond rounding (`results/f1_v6_audit.csv`). Checks that need the raw data are marked SKIPPED when the data are absent, so a pass without the data means that every check that could be run passed; with the data, 3,655 checks pass and none is skipped. |
+| `audit.py` | independent recomputation of every cell of Table 2 and Tables S1-S16 and of the numbers in the abstract and selected sentences (Table S9 from the saved per-well predictions; the Gaussian-process predictions are checked against scikit-learn in the tests); exits with an error if any value differs beyond rounding (`results/f1_v6_audit.csv`). Checks that need the raw data are marked SKIPPED when the data are absent, so a pass without the data means that every check that could be run passed; with the data, 4,786 checks pass and none is skipped. |
 
 Also: `src/verify_data.py` (checks the input files against their SHA-256 checksums); `src/scopus_citations.py` (the
 citation check behind the Scopus statement in the Introduction; the export cannot be redistributed, so record
@@ -67,11 +70,16 @@ bash results/run_v6.sh                  # all campaigns used in the article (abo
 python -X utf8 src/f1/figures6.py       # primary endpoint, Tables S1-S3, Figures 2-6
 python -X utf8 src/f1/inference.py      # further tests, costings, sensitivity and bootstrap, Tables S5-S8, S10, Figure S1
 python -X utf8 src/f1/calibration.py    # Table S9, Figure S2
+bash results/run_rev1.sh && bash results/run_rev2.sh  # campaigns added in revision
+python -X utf8 src/f1/revision_tables.py     # Table S11
+python -X utf8 src/f1/policy_calibration.py  # Table S12
+python -X utf8 src/f1/experiment_long.py     # campaigns for Table S13
+python -X utf8 src/f1/practice.py            # Tables S13-S15
 python -X utf8 -c "import sys; sys.path.insert(0, 'src/f1'); import figures; figures.fig_map()"   # Figure 1
-python -X utf8 manuscript/make_supplementary.py  # Supplementary Materials (Figures S1-S2, Tables S1-S10) from the results
+python -X utf8 manuscript/make_supplementary.py  # Supplementary Materials (Figures S1-S2, Tables S1-S16) from the results
 python -X utf8 src/f1/audit.py          # independent check of the published numbers
 python -X utf8 manuscript/build_latex.py   # LaTeX manuscript (MDPI template) and PDF
-python -X utf8 manuscript/build_supplementary.py  # Supplementary Materials (Text S1, Figures S1-S2, Tables S1-S10), PDF and Word
+python -X utf8 manuscript/build_supplementary.py  # Supplementary Materials (Text S1, Figures S1-S2, Tables S1-S16), PDF and Word
 python -X utf8 manuscript/check_submission.py  # submitted PDF, LaTeX source and figures match the audited sources
 ```
 
