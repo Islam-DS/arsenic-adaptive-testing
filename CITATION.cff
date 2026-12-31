@@ -22,8 +22,8 @@ identifiers:
     value: 10.5281/zenodo.24566074
     description: "Concept DOI: all versions; resolves to the latest release"
   - type: doi
-    value: 10.5281/zenodo.25806947
-    description: "Version DOI of v1.4.0, the release cited in the article"
+    value: 10.5281/zenodo.25825667
+    description: "Version DOI of v1.4.1, the release cited in the article"
 repository-code: "https://github.com/Islam-DS/arsenic-adaptive-testing"
 date-released: 2026-12-31
 keywords: [arsenic, groundwater, tube wells, adaptive sampling, active learning, Gaussian process, Bangladesh, SDG 6.1]
