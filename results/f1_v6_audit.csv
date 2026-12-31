@@ -4773,6 +4773,32 @@ Abstract: cost at about 12 tests per day,0.50,0.496226,OK
 Abstract: cost at about 12 tests per day,0.63,0.630399,OK
 Results: misled at 10 µg/L,1.7,1.701501,OK
 Results: misled at 10 µg/L,0.9,0.910054,OK
+Text S1: relative gain at 5 team-days,57,57.381404,OK
+Text S1: offset at 5 team-days (US$100),39,38.815903,OK
+Text S1: relative gain at 10 team-days,58,58.070192,OK
+Text S1: offset at 10 team-days (US$100),79,78.563673,OK
+Text S1: relative gain at 20 team-days,51,50.709107,OK
+Text S1: offset at 20 team-days (US$100),137,137.209593,OK
+Text S1: relative gain at 30 team-days,41,40.962309,OK
+Text S1: offset at 30 team-days (US$100),166,166.254803,OK
+Text S1: relative gain at 40 team-days,27,26.99034,OK
+Text S1: offset at 40 team-days (US$100),146,146.061875,OK
+Text S1: relative gain at 50 team-days,11,11.332716,OK
+Text S1: offset at 50 team-days (US$100),77,76.660654,OK
+Text S1: relative gain at 60 team-days,0,-0.258613,OK
+Text S1: offset at 60 team-days (US$100),0,0.0,OK
+"Section 3.8: largest offset (US$1,000)",17,16.62548,OK
+Section 3.8: effort at the largest offset,30,30.0,OK
+Section 3.2: blocks without exposed households,1,1.0,OK
+Section 3.2: gain without the block,8.5,8.543269,OK
+Section 3.2: gain with the block,8.4,8.378976,OK
+Section 3.2: pooled gain without the block,53,52.966261,OK
+"Text S1: gain over sweep|-, 52 blocks",8.4,8.378976,OK
+"Text S1: gain over sweep|-, 51 blocks",8.5,8.543269,OK
+"Text S1: gain over static|-, 52 blocks",3.5,3.470483,OK
+"Text S1: gain over static|-, 51 blocks",3.5,3.538531,OK
+"Text S1: gain over adaptive|-, 52 blocks",2.2,2.178405,OK
+"Text S1: gain over adaptive|-, 51 blocks",2.2,2.221119,OK
 Abstract: 61% vs door-to-door (census),61,61.178986,OK
 Abstract: 53% vs door-to-door (upazila),53,52.966261,OK
 Abstract: lower relative gain vs static,33,33.489889,OK

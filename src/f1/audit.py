@@ -598,6 +598,35 @@ def revision_text(md):
         check("Results: misled at 10 µg/L", s, x)
 
 
+def second_revision(md, app):
+    """Break-even by effort and the block without exposed households, recomputed from the campaign files."""
+    d = pd.read_csv(RES / "f1_v6_long.csv").query("area == 'bd2012'")
+    m = d.groupby(["effort", "arm", "block"])[["protected", "exposed"]].mean().groupby(["effort", "arm"]).sum()
+    s = (m.protected / m.exposed).unstack(); rel = s["learning"] / s["sweep"] - 1
+    E = (5, 10, 20, 30, 40, 50, 60)
+    off = {e: 28.80 * e * 46.976 * rel[e] for e in E}
+    g = re.search(r"pooled relative gain was ([\d%, and]+) at 5, 10", app).group(1)
+    o = re.search(r"this offset was (US\$[^.]+)\.", app).group(1)
+    for e, a, b in zip(E, re.findall(r"\d+", g), re.findall(r"US\$([\d,]+)", o), strict=True):
+        check(f"Text S1: relative gain at {e} team-days", a, 100 * rel[e])
+        check(f"Text S1: offset at {e} team-days (US$100)", str(int(b.replace(",", "")) // 100), max(off[e], 0) / 100)
+    k = re.search(r"peak at about US\$(\d+),000, at (\d+) team-days", md)
+    check("Section 3.8: largest offset (US$1,000)", k.group(1), max(off.values()) / 1000)
+    check("Section 3.8: effort at the largest offset", k.group(2), max(off, key=off.get))
+    e = at_effort(load("v6_bd2012").query("thr == 50"))
+    x = load("v6_bd2012").query("thr == 50").groupby("block").exposed.max(); empty = x.index[x == 0]
+    check("Section 3.2: blocks without exposed households", "1", len(empty))
+    w = e[~e.block.isin(empty)]
+    k = re.search(r"would be ([\d.]+) instead of ([\d.]+) points and the pooled gain would still be (\d+)%", md)
+    check("Section 3.2: gain without the block", k.group(1), paired(w, LEARN, "sweep|-")["diff"])
+    check("Section 3.2: gain with the block", k.group(2), paired(e, LEARN, "sweep|-")["diff"])
+    check("Section 3.2: pooled gain without the block", k.group(3), paired(w, LEARN, "sweep|-")["rel"])
+    k = re.search(r"from ([\d.]+) to ([\d.]+) points\. The gains over the static plan \(([\d.]+) points\) and the adaptive policy \(([\d.]+) points\)", app)
+    for c, a, b in (("sweep|-", 1, 2), ("static|-", 3, 3), ("adaptive|-", 4, 4)):
+        check(f"Text S1: gain over {c}, 52 blocks", k.group(a), paired(e, LEARN, c)["diff"])
+        check(f"Text S1: gain over {c}, 51 blocks", k.group(b), paired(w, LEARN, c)["diff"])
+
+
 def text_claims(md, eff, holm_primary, holm_a5, a7):
     abstract = md[md.index("# Abstract"): md.index("**Keywords")]
     rel = {(k, c): paired(eff[k], LEARN, c)["rel"] for k in eff for c in ("sweep|-", "static|-")}
@@ -628,7 +657,7 @@ def main():
     table_a6(app)
     a7 = table_a7(app)
     table_a8(app); boot_truth_rows(app); table_a9(app, md); table_a10(app)
-    table_s11(app); table_s12(app); table_s13(app); table_s14(app); table_s15(app); revision_text(md)
+    table_s11(app); table_s12(app); table_s13(app); table_s14(app); table_s15(app); revision_text(md); second_revision(md, app)
     text_claims(md, eff, holm_primary, holm_a5, a7)
     A = pd.DataFrame(checks)
     A.to_csv(RES / "f1_v6_audit.csv", index=False)

@@ -6,6 +6,10 @@ stays cheaper per person protected while its extra cost per team-day is below c 
 phones, training) is recovered after F / (c (R - 1)) team-days. Writes f1_v6_breakeven.csv.
 Drivers. Spearman correlation over the 52 upazila blocks between the gain over door-to-door testing (percentage points, primary
 effort, 50 ug/L) and features of the block. Writes f1_v6_block_drivers.csv and f1_v6_block_features.csv.
+Break-even by effort (second revision). The gain R - 1 falls as a campaign nears completion. For a campaign over all wells of a
+survey, the fixed cost offset after D team-days is c D (R(D) - 1). Writes f1_v6_breakeven_by_effort.csv.
+Block without exposed households (second revision). One upazila block has none at 50 ug/L and counts as zero for every policy;
+the primary comparisons are repeated without it. Writes f1_v6_zero_block.csv.
 """
 import pathlib, sys
 import numpy as np, pandas as pd
@@ -91,6 +95,28 @@ def long_summary():
     T = pd.DataFrame(rows); T.to_csv(RES / "f1_v6_long_summary.csv", index=False); print(T.round(1).to_string())
 
 
+def breakeven_by_effort():
+    from data import load_wells
+    from data_ext import load_bd2012
+    wells = {"araihazar": len(load_wells()), "bd2012": len(load_bd2012())}
+    d = pd.read_csv(RES / "f1_v6_long.csv")
+    m = d.groupby(["area", "effort", "arm", "block"])[["protected", "exposed"]].mean().groupby(["area", "effort", "arm"]).sum()
+    s = (m.protected / m.exposed).unstack()
+    T = (s["learning"] / s["sweep"] - 1).rename("rel").reset_index()
+    T["wells"] = T.area.map(wells); T["team_days"] = T.effort * T.wells / 1000
+    T["extra_per_day"] = DAY * T.rel; T["offset_usd"] = T.team_days * T.extra_per_day; T["rel_gain"] = 100 * T.pop("rel")
+    T.to_csv(RES / "f1_v6_breakeven_by_effort.csv", index=False); print(T.round(1).to_string())
+
+
+def zero_block():
+    e = effort(load("v6_bd2012")); e = e[e.thr == 50]
+    x = e.groupby("unit").exposed.max(); empty = list(x.index[x == 0]); rows = []
+    for c in ("sweep:-", "static:-", "adaptive:-"):
+        for lab, q in (("all blocks", e), ("without the block", e[~e.unit.isin(empty)])):
+            rows.append(dict(comparator=c, blocks=q.unit.nunique(), set=lab, excluded=" ".join(empty), **compare(q, HEAD, c)))
+    T = pd.DataFrame(rows); T.to_csv(RES / "f1_v6_zero_block.csv", index=False); print(T.round(4).to_string())
+
+
 if __name__ == "__main__":
     pd.set_option("display.width", 250)
-    breakeven(); drivers(); long_summary()
+    breakeven(); drivers(); long_summary(); breakeven_by_effort(); zero_block()
